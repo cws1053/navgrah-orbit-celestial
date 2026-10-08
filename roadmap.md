@@ -12,4 +12,4 @@
 - [x] Verify the selected motion treatment and reduced-motion alternative.
 - [x] Apply Apple spiritual minimal rounded corners and refined spacing without changing the color theme.
 - [x] Verify browsing and screen layouts after the rounded-corner refinement.
-- [ ] Hide bottom navigation on downward scroll, show on upward scroll, and verify smooth and reduced-motion behavior.
+- [x] Hide bottom navigation on downward scroll, show on upward scroll, and verify smooth and reduced-motion behavior.
