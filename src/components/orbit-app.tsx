@@ -123,13 +123,13 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
   const [notifications, setNotifications] = useState(false);
   const browsing = path === "/" || path === "/services";
   const categories = [
-    ["All", "All services"],
-    ["Astrology", "Astrology"],
-    ["Vastu", "Vastu Shastra"],
-    ["Pooja", "Pooja & Hawan"],
-    ["Palmistry", "Palm Reading"],
-    ["Panchang", "Daily Panchang"],
-    ["Katha", "Bhagwad Katha"],
+    { value: "All", label: "All services", icon: Grid2X2 },
+    { value: "Astrology", label: "Astrology", icon: Sparkles },
+    { value: "Vastu", label: "Vastu Shastra", icon: Compass },
+    { value: "Pooja", label: "Pooja & Hawan", icon: Flower2 },
+    { value: "Palmistry", label: "Palm Reading", icon: Hand },
+    { value: "Panchang", label: "Daily Panchang", icon: Sun },
+    { value: "Katha", label: "Bhagwad Katha", icon: MessagesSquare },
   ];
   return (
     <div className="app-shell">
@@ -198,18 +198,19 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
         </header>
         {browsing && (
           <nav className="category-rail" aria-label="Service categories">
-            {categories.map(([value, label]) => (
+            {categories.map(({ value, label, icon: CategoryIcon }) => (
               <Button
                 key={value}
                 variant="navigation"
                 aria-pressed={category === value}
                 className={category === value ? "category-active" : ""}
                 onClick={() => {
-                  setCategory(value ?? "All");
+                  setCategory(value);
                   setSearch("");
                 }}
               >
-                {label}
+                <span className="category-icon"><CategoryIcon aria-hidden="true" /></span>
+                <span>{label}</span>
               </Button>
             ))}
           </nav>
