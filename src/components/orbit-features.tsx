@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Upload, X, Hand, ScanFace, Orbit, Compass, Check, ShieldCheck, Sparkles, House, BriefcaseBusiness, Heart, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import celestial from "@/assets/celestial.jpg";
-import palmistry from "@/assets/palmistry.jpg";
 import vastu from "@/assets/vastu.jpg";
 
 type BookingProps = { onSelect: (service: string) => void };
