@@ -82,12 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Navgrah Orbit" },
       { name: "description", content: "Astrology, Vastu and sacred rituals with Bhaishree." },
       { property: "og:title", content: "Navgrah Orbit" },
-      { property: "og:description", content: "Astrology, Vastu and sacred rituals with Bhaishree." },
+      {
+        property: "og:description",
+        content: "Astrology, Vastu and sacred rituals with Bhaishree.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -121,7 +127,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <OrbitProvider><Outlet /></OrbitProvider>
+      <OrbitProvider>
+        <Outlet />
+      </OrbitProvider>
     </QueryClientProvider>
   );
 }
