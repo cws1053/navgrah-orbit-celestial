@@ -13,3 +13,7 @@
 - [x] Apply Apple spiritual minimal rounded corners and refined spacing without changing the color theme.
 - [x] Verify browsing and screen layouts after the rounded-corner refinement.
 - [x] Hide bottom navigation on downward scroll, show on upward scroll, and verify smooth and reduced-motion behavior.
+- [ ] Review astrology-app patterns and expand home discovery and detailed services.
+- [ ] Add dedicated palm and face reading photo-preview and consultation screens.
+- [ ] Add Kundli chart explorer and Vastu topic and direction explorer.
+- [ ] Verify new screens, browsing, demo booking handoffs and mobile layouts.
