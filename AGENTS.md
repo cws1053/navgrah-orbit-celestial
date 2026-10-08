@@ -17,3 +17,4 @@
 - Manage scroll-responsive bottom navigation in the shared Shell with a passive, cleaned-up listener and CSS transitions; this keeps every screen consistent and honors reduced motion.
 - Keep detailed discovery and reading tools in the browser-safe orbit-features module, with route wrappers in orbit-app passing the shared booking selection; this avoids circular imports and preserves booking handoffs.
 - Keep photo previews local and revoke object URLs; Kundli charts are explicitly fixed educational samples, not calculated readings, so the prototype never implies analysis it does not perform.
+- Derive daily home content from the India calendar date after hydration and refresh it while open; label rotating horoscope copy as editorial samples rather than live astronomical forecasts.

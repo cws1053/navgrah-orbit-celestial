@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Upload, X, Hand, ScanFace, Orbit, Compass, Check, ShieldCheck, Sparkles, House, BriefcaseBusiness, Heart, GraduationCap } from "lucide-react";
+import { ArrowRight, Upload, X, Hand, ScanFace, Orbit, Compass, Check, ShieldCheck, Sparkles, House, BriefcaseBusiness, Heart, GraduationCap, ChevronDown, Sun, Flower2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import vastu from "@/assets/vastu.jpg";
 
@@ -14,18 +14,76 @@ const pathways = [
 const signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 const signGlyphs = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
 const reflections = ["Make room for a thoughtful first step. Patience can be as powerful as momentum.", "Return to the routines that help you feel grounded. Keep your priorities simple.", "Give an important conversation your full attention. Listen before deciding.", "A quieter pace offers space to reflect. Spend time with people who feel like home.", "Let your creativity lead, without rushing recognition. Share something meaningful.", "Choose one useful task rather than many unfinished ones. Leave space for rest.", "Consider both sides, then honor your own needs. Seek balance in your commitments.", "Reflect on what you are ready to release. Give yourself time before a big change.", "Explore a fresh perspective. Curiosity does not require an immediate commitment.", "Celebrate steady progress. A sustainable plan matters more than a perfect one.", "Reconnect with a shared idea. Make space for a perspective different from yours.", "Notice what inspires you. Bring a little creativity into an ordinary moment."];
+const zodiacDetails = [
+  ["Lead with warmth rather than urgency.", "A clear first step can move a stalled task forward.", "Balance an energetic start with a quiet pause."],
+  ["Small gestures may feel more meaningful than grand promises.", "Review the details before committing your resources.", "Make time for a familiar, grounding routine."],
+  ["An honest conversation may bring a fresh perspective.", "Write down your ideas before choosing a direction.", "Give yourself a break from constant notifications."],
+  ["Share what you need instead of expecting others to guess.", "A supportive collaboration may help you find your rhythm.", "Protect a little time for rest and home comforts."],
+  ["Let someone else share the spotlight today.", "Bring creativity to a task that has become routine.", "Choose an activity that feels joyful, not competitive."],
+  ["Kindness matters more than finding the perfect words.", "Finishing one detail may be more useful than starting five tasks.", "Leave room in your schedule to unwind."],
+  ["A balanced conversation may ease a small misunderstanding.", "Consider both viewpoints, then make a clear decision.", "Create a calm corner away from competing demands."],
+  ["Allow trust to grow through patient, open communication.", "Focused work may suit you better than multitasking.", "Take a pause before reacting to an intense feeling."],
+  ["Curiosity can make a familiar relationship feel fresh.", "Explore a new idea without rushing into a commitment.", "A change of scenery may refresh your perspective."],
+  ["Make space for connection alongside responsibilities.", "Steady progress may matter more than immediate recognition.", "Rest is part of a sustainable routine."],
+  ["Listen with openness to a viewpoint different from yours.", "A shared idea may benefit from a practical next step.", "Balance social energy with time to yourself."],
+  ["Express your feelings gently and clearly.", "Give a creative idea a simple, realistic structure.", "A quiet moment may help you reconnect with your priorities."],
+];
+const dailyOutlooks = ["Today favors a thoughtful beginning. Let intention guide your next step.", "Today's theme is connection. A little patience may open a useful conversation.", "Today invites a slower, clearer approach. Focus on what matters most.", "A fresh perspective may make today's familiar tasks feel lighter.", "Today favors steady effort. Give small, meaningful progress your attention.", "Make room for reflection today before deciding what comes next.", "Today's theme is balance. Keep your expectations gentle and your plans flexible."];
+function useSpiritualDay() {
+  const [day, setDay] = useState<{ label: string; index: number } | null>(null);
+  useEffect(() => {
+    const refresh = () => {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+      const part = (type: string) => Number(parts.find(p => p.type === type)?.value ?? 0);
+      setDay({ label: new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric" }).format(now), index: Math.floor(Date.UTC(part("year"), part("month") - 1, part("day")) / 86400000) });
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return day;
+}
+const mantras = [
+  { title: "Ganesha prayer", theme: "A thoughtful beginning", source: "Traditional Ganesha prayer", verse: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥", transliteration: "Vakratunda Mahakaya Suryakoti Samaprabha, Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada.", meaning: "O Lord with a curved trunk and mighty form, radiant like millions of suns, may all my endeavors be free from obstacles, always.", hindi: "हे वक्र सूँड वाले, विशाल शरीर वाले और करोड़ों सूर्यों के समान तेजस्वी देव, मेरे सभी कार्य सदा निर्विघ्न करें।", reflection: "Begin with clarity, humility and a sincere intention." },
+  { title: "Gayatri mantra", theme: "Light & wisdom", source: "Rigveda 3.62.10 · With the traditional opening invocation", verse: "ॐ भूर्भुवः स्वः ।\nतत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि ।\nधियो यो नः प्रचोदयात् ॥", transliteration: "Om Bhur Bhuvah Svah, Tat Savitur Varenyam Bhargo Devasya Dhimahi, Dhiyo Yo Nah Prachodayat.", meaning: "We meditate upon the revered radiance of Savitr, the divine source of light. May that light inspire and guide our understanding.", hindi: "हम सविता देव के वरणीय दिव्य तेज का ध्यान करते हैं। वह प्रकाश हमारी बुद्धि को प्रेरित और प्रकाशित करे।", reflection: "Let your next decision be guided by understanding, not haste." },
+  { title: "Karma yoga shloka", theme: "Purposeful action", source: "Bhagavad Gita 2.47", verse: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥", transliteration: "Karmany Evadhikaras Te Ma Phaleshu Kadachana, Ma Karma-phala-hetur Bhur Ma Te Sango 'stv Akarmani.", meaning: "Your responsibility is to act, not to control the fruits of action. Do not make the results your only motive, and do not become attached to inaction.", hindi: "तुम्हारा अधिकार कर्म करने में है, उसके फलों में कभी नहीं। कर्मफल ही तुम्हारा उद्देश्य न बने और अकर्मण्यता में भी तुम्हारी आसक्ति न हो।", reflection: "Give your effort fully; hold the outcome lightly." },
+];
+export function DailyMantras() {
+  const day = useSpiritualDay();
+  const [open, setOpen] = useState<string | null>(null);
+  const featured = (day?.index ?? 0) % mantras.length;
+  const ordered = [...mantras.slice(featured), ...mantras.slice(0, featured)];
+  return <section className="orbit-section orbit-mantras" aria-labelledby="daily-mantra-title">
+    <div className="orbit-section-title"><div><span className="eyebrow">SANSKRIT WISDOM</span><h2 id="daily-mantra-title">Today's mantra & shloka</h2></div><span className="orbit-caption">A moment of devotion</span></div>
+    <div className="orbit-mantra-grid">{ordered.map((m, i) => {
+      const expanded = open === m.title;
+      const id = `mantra-meaning-${mantras.indexOf(m)}`;
+      return <article className="orbit-mantra" key={m.title}>
+        <div className="orbit-mantra-top"><Flower2 aria-hidden="true" /><span>{i === 0 ? "TODAY'S MANTRA" : m.theme}</span></div>
+        <h3>{m.title}</h3><p className="orbit-sanskrit" lang="sa">{m.verse}</p><small className="orbit-mantra-source">{m.source}</small>
+        <Button variant="celestial" aria-expanded={expanded} aria-controls={id} aria-label={`${expanded ? "Hide" : "Read"} ${m.title} meaning`} onClick={() => setOpen(expanded ? null : m.title)}>{expanded ? "Hide meaning" : "Read meaning"}<ChevronDown className={expanded ? "orbit-chevron-open" : ""} /></Button>
+        <div id={id} className="orbit-mantra-meaning" hidden={!expanded}><span className="eyebrow">PRONUNCIATION</span><p>{m.transliteration}</p><span className="eyebrow">MEANING · ENGLISH</span><p>{m.meaning}</p><span className="eyebrow">अर्थ · हिन्दी</span><p lang="hi">{m.hindi}</p><p className="orbit-mantra-reflection">{m.reflection}</p></div>
+      </article>;
+    })}</div>
+  </section>;
+}
 export function Discovery({ onSelect }: BookingProps) {
   const [sign, setSign] = useState(0);
+  const day = useSpiritualDay();
   return <>
     <section className="orbit-section">
       <div className="orbit-section-title"><div><span className="eyebrow">EXPLORE YOUR ORBIT</span><h2>A little clarity, in every direction</h2></div></div>
       <div className="orbit-pathways">{pathways.map(({ title, sub, to, icon: Icon }) => <Button variant="navigation" asChild key={to}><Link to={to}><span className="orbit-path-icon"><Icon /></span><strong>{title}</strong><small>{sub}</small><ArrowRight /></Link></Button>)}</div>
     </section>
     <section className="orbit-section orbit-horoscope">
-      <div className="orbit-section-title"><div><span className="eyebrow">A MOMENT FOR YOURSELF</span><h2>Your zodiac journal</h2></div><span className="orbit-caption">General reflections · Not a prediction</span></div>
-      <div className="orbit-signs" role="group" aria-label="Zodiac sign">{signs.map((s, i) => <Button key={s} variant="navigation" aria-pressed={sign === i} onClick={() => setSign(i)} className={sign === i ? "orbit-selected" : ""}><span>{signGlyphs[i]}</span>{s}</Button>)}</div>
-      <div className="orbit-reflection"><span className="orbit-zodiac-glyph">{signGlyphs[sign]}</span><div><h3>{signs[sign]}</h3><p>{reflections[sign]}</p></div><Button variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Personal guidance <ArrowRight /></Link></Button></div>
+      <div className="orbit-section-title"><div><span className="eyebrow">YOUR DAILY HOROSCOPE</span><h2>Today's zodiac predictions</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{day ? `${day.label} · IST` : "Today · IST"}</span></div>
+      <div className="orbit-signs" role="group" aria-label="Zodiac sign">{signs.map((s, i) => <Button key={s} variant="navigation" aria-label={s} aria-pressed={sign === i} onClick={() => setSign(i)} className={sign === i ? "orbit-selected" : ""}><span aria-hidden="true">{signGlyphs[i]}</span>{s}</Button>)}</div>
+      <div className="orbit-reflection" aria-live="polite"><span className="orbit-zodiac-glyph" aria-hidden="true">{signGlyphs[sign]}</span><div><h3>{signs[sign]} · Today</h3><p>{dailyOutlooks[((day?.index ?? 0) + sign) % dailyOutlooks.length]} {reflections[sign]}</p></div><Button variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Personal guidance <ArrowRight /></Link></Button></div>
+      <div className="orbit-prediction-grid">{[{ label: "Love & relationships", icon: Heart }, { label: "Career & focus", icon: BriefcaseBusiness }, { label: "Wellbeing & balance", icon: Flower2 }].map(({label, icon: Icon}, i) => <article key={label}><Icon aria-hidden="true" /><h3>{label}</h3><p>{zodiacDetails[sign]?.[i]}</p></article>)}</div>
+      <p className="orbit-caption orbit-daily-note">Sample daily horoscope · Rotating editorial guidance for entertainment, not live planetary calculations or a personalized forecast.</p>
     </section>
+    <DailyMantras />
     <section className="orbit-section"><div className="orbit-section-title"><div><span className="eyebrow">WHAT'S ON YOUR MIND?</span><h2>Guidance for life's turning points</h2></div></div><div className="orbit-concerns">{[{name:"Career & business",icon:BriefcaseBusiness},{name:"Love & marriage",icon:Heart},{name:"Family & home",icon:House},{name:"Education & growth",icon:GraduationCap}].map(({name,icon:Icon}) => <Button key={name} variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}><Icon />{name}<ArrowRight /></Link></Button>)}</div></section>
   </>;
 }

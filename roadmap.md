@@ -17,3 +17,5 @@
 - [x] Add dedicated palm and face reading photo-preview and consultation screens.
 - [x] Add Kundli chart explorer and Vastu topic and direction explorer.
 - [x] Verify new screens, browsing, demo booking handoffs and mobile layouts.
+- [x] Add today's zodiac predictions and Sanskrit mantras with expandable meanings on home.
+- [x] Verify sign switching, mantra meanings and page layout.
