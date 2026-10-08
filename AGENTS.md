@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use TanStack file routes for each Navgrah Orbit screen and shared browser-safe UI in orbit-app; this keeps navigation deep-linkable and coherent.
+- Keep prototype bookings in the root React context without external calls or persistence; requests are illustrative and must not imply real payments or confirmed appointments.
+- Define all app styling and semantic theme roles in src/styles.css and use the shared Button variants for controls; this preserves the visual system across screens.
