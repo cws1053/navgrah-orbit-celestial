@@ -34,7 +34,6 @@ function useSpiritualDay() {
   useEffect(() => {
     const refresh = () => {
       const now = new Date();
-      const indiaDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
       const parts = new Intl.DateTimeFormat("en", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
       const part = (type: string) => Number(parts.find(p => p.type === type)?.value ?? 0);
       setDay({ label: new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric" }).format(now), index: Math.floor(Date.UTC(part("year"), part("month") - 1, part("day")) / 86400000) });
