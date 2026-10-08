@@ -12,8 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingsRouteImport } from './routes/bookings'
 import { Route as ConsultRouteImport } from './routes/consult'
+import { Route as FaceReadingRouteImport } from './routes/face-reading'
+import { Route as KundliRouteImport } from './routes/kundli'
+import { Route as PalmReadingRouteImport } from './routes/palm-reading'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as VastuRouteImport } from './routes/vastu'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,6 +35,21 @@ const ConsultRoute = ConsultRouteImport.update({
   path: '/consult',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaceReadingRoute = FaceReadingRouteImport.update({
+  id: '/face-reading',
+  path: '/face-reading',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KundliRoute = KundliRouteImport.update({
+  id: '/kundli',
+  path: '/kundli',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PalmReadingRoute = PalmReadingRouteImport.update({
+  id: '/palm-reading',
+  path: '/palm-reading',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -39,6 +58,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VastuRoute = VastuRouteImport.update({
+  id: '/vastu',
+  path: '/vastu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WelcomeRoute = WelcomeRouteImport.update({
@@ -51,16 +75,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bookings': typeof BookingsRoute
   '/consult': typeof ConsultRoute
+  '/face-reading': typeof FaceReadingRoute
+  '/kundli': typeof KundliRoute
+  '/palm-reading': typeof PalmReadingRoute
   '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
+  '/vastu': typeof VastuRoute
   '/welcome': typeof WelcomeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bookings': typeof BookingsRoute
   '/consult': typeof ConsultRoute
+  '/face-reading': typeof FaceReadingRoute
+  '/kundli': typeof KundliRoute
+  '/palm-reading': typeof PalmReadingRoute
   '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
+  '/vastu': typeof VastuRoute
   '/welcome': typeof WelcomeRoute
 }
 export interface FileRoutesById {
@@ -68,23 +100,50 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/bookings': typeof BookingsRoute
   '/consult': typeof ConsultRoute
+  '/face-reading': typeof FaceReadingRoute
+  '/kundli': typeof KundliRoute
+  '/palm-reading': typeof PalmReadingRoute
   '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
+  '/vastu': typeof VastuRoute
   '/welcome': typeof WelcomeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/bookings' | '/consult' | '/profile' | '/services' | '/welcome'
+    | '/'
+    | '/bookings'
+    | '/consult'
+    | '/face-reading'
+    | '/kundli'
+    | '/palm-reading'
+    | '/profile'
+    | '/services'
+    | '/vastu'
+    | '/welcome'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bookings' | '/consult' | '/profile' | '/services' | '/welcome'
+  to:
+    | '/'
+    | '/bookings'
+    | '/consult'
+    | '/face-reading'
+    | '/kundli'
+    | '/palm-reading'
+    | '/profile'
+    | '/services'
+    | '/vastu'
+    | '/welcome'
   id:
     | '__root__'
     | '/'
     | '/bookings'
     | '/consult'
+    | '/face-reading'
+    | '/kundli'
+    | '/palm-reading'
     | '/profile'
     | '/services'
+    | '/vastu'
     | '/welcome'
   fileRoutesById: FileRoutesById
 }
@@ -92,8 +151,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingsRoute: typeof BookingsRoute
   ConsultRoute: typeof ConsultRoute
+  FaceReadingRoute: typeof FaceReadingRoute
+  KundliRoute: typeof KundliRoute
+  PalmReadingRoute: typeof PalmReadingRoute
   ProfileRoute: typeof ProfileRoute
   ServicesRoute: typeof ServicesRoute
+  VastuRoute: typeof VastuRoute
   WelcomeRoute: typeof WelcomeRoute
 }
 
@@ -120,6 +183,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsultRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/face-reading': {
+      id: '/face-reading'
+      path: '/face-reading'
+      fullPath: '/face-reading'
+      preLoaderRoute: typeof FaceReadingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kundli': {
+      id: '/kundli'
+      path: '/kundli'
+      fullPath: '/kundli'
+      preLoaderRoute: typeof KundliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/palm-reading': {
+      id: '/palm-reading'
+      path: '/palm-reading'
+      fullPath: '/palm-reading'
+      preLoaderRoute: typeof PalmReadingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -132,6 +216,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vastu': {
+      id: '/vastu'
+      path: '/vastu'
+      fullPath: '/vastu'
+      preLoaderRoute: typeof VastuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/welcome': {
@@ -148,8 +239,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingsRoute: BookingsRoute,
   ConsultRoute: ConsultRoute,
+  FaceReadingRoute: FaceReadingRoute,
+  KundliRoute: KundliRoute,
+  PalmReadingRoute: PalmReadingRoute,
   ProfileRoute: ProfileRoute,
   ServicesRoute: ServicesRoute,
+  VastuRoute: VastuRoute,
   WelcomeRoute: WelcomeRoute,
 }
 export const routeTree = rootRouteImport
