@@ -29,7 +29,7 @@
   --radius-xl: 8px;
 }
 :root {
-  --background: oklch(from #e9edf4 l c h);
+  --background: oklch(from #ffffff l c h);
   --card: oklch(from #11233b l c h);
   --foreground: oklch(from #f5f7fb l c h);
   --navy: oklch(from #0b192c l c h);
@@ -47,6 +47,17 @@
   --royal: var(--navy);
   --destructive: oklch(0.55 0.18 25);
   --surface-deep: var(--navy);
+  --navy-lit: oklch(from #0a1628 l c h);
+  --navy-night: oklch(from #060e1a l c h);
+  --navy-gradient: linear-gradient(145deg, var(--navy-lit) 0%, var(--navy-night) 100%);
+  --gold-highlight: oklch(from #fde68a l c h);
+  --gold-text-gradient: linear-gradient(to bottom right, var(--gold-highlight), var(--primary));
+  --paper-muted: oklch(from #f8fafc l c h);
+  --paper-border: oklch(from #e2e8f0 l c h);
+  --ink-muted: oklch(0.48 0.025 255);
+  --gold-ink: oklch(0.5 0.095 88);
+  --breath-low: 0 0 4px color-mix(in oklch, var(--primary) 30%, transparent);
+  --breath-high: 0 0 12px color-mix(in oklch, var(--primary) 60%, transparent);
   --gold-gradient: linear-gradient(105deg, var(--gold-soft), var(--primary));
   --glow: 0 8px 32px color-mix(in oklch, var(--navy) 6%, transparent);
   --shadow-card: 0 2px 8px color-mix(in oklch, var(--navy) 3%, transparent);
@@ -945,7 +956,7 @@ svg {
 }
 .calendar-day.day-selected {
   background: var(--gold-gradient);
-  color: var(--background);
+  color: var(--navy);
 }
 .time-label {
   display: flex;
@@ -1680,7 +1691,229 @@ svg {
     font-size: 11px;
   }
 }
+/* Gold-lit navy: white canvas, dark framed tools, living gold accents. */
+body {
+  color: var(--navy);
+}
+.app-shell {
+  background: var(--background);
+}
+.market-header,
+.bottom-nav,
+.market-expert-banner,
+.market-service-card {
+  background: var(--navy-gradient);
+  color: var(--on-navy);
+}
+.market-header {
+  border-bottom-color: var(--border);
+}
+.brand-symbol {
+  animation: gold-breathe 4s ease-in-out infinite;
+}
+.market-search {
+  border-radius: 8px;
+  border-color: var(--border);
+  transition: border-color 240ms, box-shadow 240ms;
+}
+.market-search:focus-within {
+  box-shadow: var(--breath-low);
+}
+.category-rail {
+  background: var(--background);
+  border-color: var(--paper-border);
+}
+.category-rail > .navigation-button {
+  color: var(--ink-muted);
+}
+.category-rail > .navigation-button:hover {
+  background: var(--paper-muted);
+  color: var(--navy);
+}
+.category-rail > .category-active {
+  color: var(--navy);
+}
+.category-active .category-icon {
+  background: var(--navy-gradient);
+  color: var(--primary);
+  animation: gold-breathe 4s ease-in-out infinite;
+}
+.category-icon {
+  transition: transform 240ms, background 240ms, border-color 240ms;
+}
+.category-rail > .navigation-button:active .category-icon {
+  transform: scale(0.92);
+}
+.page-content {
+  color: var(--navy);
+  background: var(--background);
+  animation: gentle-arrival 650ms ease-out both;
+}
+.panchang-strip {
+  background: var(--paper-muted);
+  border-color: var(--paper-border);
+  color: var(--navy);
+}
+.panchang-date svg {
+  color: var(--gold-ink);
+}
+.panchang-strip > .celestial-button {
+  color: var(--gold-ink);
+  background: var(--background);
+}
+.market-banner-copy h1 em {
+  background: var(--gold-text-gradient);
+  background-clip: text;
+  color: transparent;
+}
+.market-expert-banner {
+  border-color: var(--border);
+  animation: border-breathe 6s ease-in-out infinite;
+}
+.market-banner-cosmos {
+  animation: cosmic-breathe 8s ease-in-out infinite;
+}
+.market-section-heading h2,
+.page-heading h1,
+.empty-state h2 {
+  color: var(--navy);
+}
+.market-section-heading > span,
+.demo-note,
+.page-heading > p,
+.empty-state p,
+.market-footer {
+  color: var(--ink-muted);
+}
+.eyebrow,
+.market-footer em {
+  color: var(--gold-ink);
+}
+.market-sort select {
+  color-scheme: light;
+  color: var(--navy);
+  background: var(--paper-muted);
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.market-filters .celestial-button:not(.filter-selected) {
+  background: var(--paper-muted);
+  color: var(--navy);
+  border-color: var(--paper-border);
+}
+.market-service-card {
+  animation: gentle-arrival 650ms ease-out both;
+}
+.market-service-card:nth-child(2) { animation-delay: 60ms; }
+.market-service-card:nth-child(3) { animation-delay: 120ms; }
+.market-service-card:nth-child(4) { animation-delay: 180ms; }
+.market-service-card:nth-child(5) { animation-delay: 240ms; }
+.market-service-card:nth-child(6) { animation-delay: 300ms; }
+.market-card-image img {
+  transition: transform 500ms ease-out;
+}
+.market-service-card:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--breath-low);
+}
+.market-book-button {
+  background: transparent;
+  color: var(--primary);
+  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  animation: gold-breathe 4s ease-in-out infinite;
+}
+.market-book-button:hover {
+  background: var(--primary);
+  color: var(--navy);
+}
+.gold-button,
+.celestial-button,
+.navigation-button {
+  transition: transform 180ms, background 240ms, border-color 240ms, box-shadow 240ms;
+}
+.gold-button:active,
+.celestial-button:active {
+  transform: scale(0.97);
+}
+.gold-button:focus-visible,
+.celestial-button:focus-visible,
+.navigation-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.market-footer {
+  border-color: var(--paper-border);
+}
+.market-footer .inline-flex {
+  color: var(--navy);
+}
+.expert-profile,
+.booking-tool,
+.profile-form,
+.appointment-card {
+  color: var(--foreground);
+}
+.booking-tool .demo-note,
+.profile-form .demo-note,
+.expert-profile .eyebrow {
+  color: var(--muted-foreground);
+}
+.booking-tool .mode-selected,
+.time-grid .time-selected {
+  box-shadow: var(--breath-low);
+  transition: box-shadow 240ms, border-color 240ms;
+}
+.welcome-content > .eyebrow {
+  color: var(--primary);
+}
+@keyframes gold-breathe {
+  0%, 100% { filter: drop-shadow(var(--breath-low)); }
+  50% { filter: drop-shadow(var(--breath-high)); }
+}
+@keyframes border-breathe {
+  0%, 100% { box-shadow: var(--shadow-banner); }
+  50% { box-shadow: var(--breath-high); }
+}
+@keyframes cosmic-breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.58; }
+}
+@keyframes gentle-arrival {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .market-service-card:hover .market-card-image img { transform: scale(1.035); }
+}
+@media (max-width: 600px) {
+  .market-header { padding: 12px 18px; }
+  .category-rail > .navigation-button { height: 84px; padding: 8px 3px; gap: 5px; }
+  .category-icon { width: 38px; height: 38px; }
+  .category-icon svg { width: 20px; height: 20px; }
+  .market-expert-banner { min-height: 235px; }
+  .market-banner-copy { padding: 20px 18px; }
+  .market-banner-copy h1 { font-size: 26px; }
+  .market-banner-copy p { font-size: 10px; max-width: 210px; }
+  .market-banner-portrait { bottom: 18px; }
+  .market-card-image { height: 160px; }
+  .bottom-nav {
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    height: 64px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .bottom-nav .nav-active { background: transparent; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .market-service-card:hover,
+  .gold-button:hover,
+  .gold-button:active,
+  .celestial-button:active,
+  .category-rail > .navigation-button:active .category-icon {
+    transform: none;
+  }
   * {
     transition: none !important;
     animation: none !important;
