@@ -30,24 +30,24 @@
 }
 :root {
   --background: oklch(from #e9edf4 l c h);
-  --card: oklch(from #ffffff l c h);
-  --foreground: oklch(from #0b192c l c h);
+  --card: oklch(from #11233b l c h);
+  --foreground: oklch(from #f5f7fb l c h);
   --navy: oklch(from #0b192c l c h);
   --on-navy: oklch(from #ffffff l c h);
   --primary: oklch(from #d4af37 l c h);
   --primary-foreground: var(--navy);
-  --secondary: oklch(from #e9edf4 l c h);
+  --secondary: oklch(from #1b314e l c h);
   --muted: color-mix(in oklch, var(--secondary) 45%, var(--card));
-  --muted-foreground: oklch(0.48 0.025 255);
+  --muted-foreground: oklch(0.78 0.022 255);
   --accent: var(--secondary);
-  --border: color-mix(in oklch, var(--secondary) 75%, var(--card));
-  --gold-soft: oklch(0.53 0.1 88);
+  --border: color-mix(in oklch, var(--primary) 22%, var(--card));
+  --gold-soft: oklch(from #e7c96b l c h);
   --gold-deep: var(--gold-soft);
-  --positive: oklch(0.45 0.08 155);
+  --positive: oklch(0.77 0.1 155);
   --royal: var(--navy);
   --destructive: oklch(0.55 0.18 25);
   --surface-deep: var(--navy);
-  --gold-gradient: linear-gradient(105deg, var(--primary), var(--primary));
+  --gold-gradient: linear-gradient(105deg, var(--gold-soft), var(--primary));
   --glow: 0 8px 32px color-mix(in oklch, var(--navy) 6%, transparent);
   --shadow-card: 0 2px 8px color-mix(in oklch, var(--navy) 3%, transparent);
   --shadow-lift: 0 12px 26px color-mix(in oklch, var(--navy) 10%, transparent);
@@ -94,7 +94,7 @@ button {
 }
 input,
 select {
-  color-scheme: light;
+  color-scheme: dark;
   color: var(--foreground);
   min-width: 0;
   outline: none;
@@ -107,7 +107,7 @@ svg {
   color: var(--navy);
 }
 .gold-button {
-  background: var(--primary);
+  background: var(--gold-gradient);
   color: var(--navy);
   border: 1px solid var(--primary);
   height: 44px;
@@ -144,7 +144,7 @@ svg {
   max-width: 1200px;
   min-height: calc(100vh - 64px);
   margin: 32px auto;
-  background: var(--card);
+  background: var(--navy);
   box-shadow: var(--glow);
 }
 .workspace {
@@ -160,7 +160,7 @@ svg {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: var(--card);
+  background: var(--navy);
   z-index: 25;
 }
 .brand {
@@ -169,7 +169,7 @@ svg {
   gap: 9px;
   flex-shrink: 0;
   font: 700 20px/1.05 var(--font-serif);
-  color: var(--navy);
+  color: var(--gold-soft);
 }
 .brand b {
   display: inline;
@@ -229,7 +229,7 @@ svg {
   padding: 0 9px;
 }
 .header-navigation .nav-active {
-  color: var(--foreground);
+  color: var(--primary);
   font-weight: 700;
 }
 .header-actions {
@@ -249,6 +249,7 @@ svg {
 .header-actions svg {
   width: 17px;
   height: 17px;
+  color: var(--gold-soft);
 }
 .header-page-title {
   flex: 1;
@@ -271,26 +272,53 @@ svg {
 }
 .category-rail {
   display: flex;
-  gap: 24px;
+  gap: 18px;
   overflow: auto;
   white-space: nowrap;
   border-bottom: 1px solid var(--border);
   padding: 0 32px;
   scrollbar-width: none;
+  background: var(--navy);
 }
 .category-rail > .navigation-button {
-  padding: 0;
-  height: 54px;
+  padding: 14px 8px;
+  height: 108px;
+  min-width: 110px;
+  flex-direction: column;
+  gap: 8px;
   border-radius: 0;
   font-size: 13px;
   flex-shrink: 0;
   border-bottom: 2px solid transparent;
 }
 .category-rail > .category-active {
-  color: var(--navy);
+  color: var(--gold-soft);
   font-weight: 700;
   border-bottom-color: var(--primary);
   background: transparent;
+}
+.category-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--gold-soft);
+  transition: background 180ms, color 180ms, border-color 180ms;
+}
+.category-icon svg {
+  width: 23px;
+  height: 23px;
+}
+.category-active .category-icon {
+  background: var(--gold-gradient);
+  color: var(--navy);
+  border-color: var(--primary);
+}
+.category-rail > .navigation-button:hover .category-icon {
+  border-color: var(--primary);
 }
 .page-content {
   padding: 24px 32px 30px;
@@ -342,6 +370,7 @@ svg {
   min-height: 286px;
   margin-bottom: 32px;
   box-shadow: var(--shadow-banner);
+  border: 1px solid var(--border);
 }
 .market-banner-cosmos {
   position: absolute;
@@ -380,7 +409,7 @@ svg {
 .market-banner-copy p {
   font-size: 13px;
   line-height: 1.7;
-  color: var(--secondary);
+  color: var(--muted-foreground);
   margin-bottom: 22px;
 }
 .market-banner-copy > .gold-button {
@@ -432,9 +461,9 @@ svg {
   flex-shrink: 0;
 }
 .market-filters > .filter-selected {
-  background: var(--navy);
-  color: var(--on-navy);
-  border-color: var(--navy);
+  background: var(--gold-gradient);
+  color: var(--navy);
+  border-color: var(--primary);
 }
 .market-filters svg {
   width: 13px;
@@ -465,6 +494,7 @@ svg {
 }
 .market-section-heading h2 {
   font-size: 28px;
+  color: var(--gold-soft);
   overflow-wrap: anywhere;
 }
 .market-section-heading > span {
@@ -514,7 +544,7 @@ svg {
   font-size: 10px;
   font-weight: 700;
   border-radius: 4px;
-  background: var(--card);
+  background: var(--gold-soft);
   color: var(--navy);
   padding: 5px 9px;
   box-shadow: var(--shadow-card);
@@ -564,16 +594,18 @@ svg {
 .market-book-button {
   height: 40px;
   width: 100%;
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--primary);
+  background: var(--gold-gradient);
+  color: var(--navy);
   border-radius: 6px;
   font-size: 11px;
   font-weight: 700;
   margin-top: 17px;
 }
 .market-book-button:hover {
-  background: var(--navy);
-  color: var(--on-navy);
-  border-color: var(--navy);
+  background: var(--gold-soft);
+  color: var(--navy);
+  border-color: var(--gold-soft);
 }
 .market-book-button svg {
   width: 14px;
@@ -1050,7 +1082,7 @@ svg {
 }
 .form-grid input {
   border: 1px solid var(--border);
-  background: var(--background);
+  background: var(--muted);
   height: 42px;
   border-radius: 5px;
   padding: 0 12px;
@@ -1195,7 +1227,7 @@ svg {
   color: var(--muted-foreground);
 }
 
-/* Appointment and profile controls share the marketplace's white surfaces. */
+/* Appointment and profile controls share the navy-and-gold surfaces. */
 .consult-service-select {
   display: grid;
   gap: 8px;
@@ -1233,12 +1265,12 @@ svg {
 }
 .communication-options .mode-selected,
 .time-selected {
-  border-color: var(--navy);
+  border-color: var(--primary);
   background: var(--muted);
 }
 .calendar-day.day-selected {
-  background: var(--navy);
-  color: var(--on-navy);
+  background: var(--gold-gradient);
+  color: var(--navy);
 }
 .weekday {
   font-size: 11px;
@@ -1265,14 +1297,14 @@ svg {
   font-size: 13px;
 }
 .welcome-screen {
-  background: var(--card);
+  background: var(--navy);
   color: var(--foreground);
 }
 .welcome-sky {
-  opacity: 0.08;
+  opacity: 0.3;
 }
 .welcome-content h1 {
-  color: var(--navy);
+  color: var(--gold-soft);
 }
 .welcome-content h1 span {
   color: var(--gold-soft);
@@ -1372,11 +1404,13 @@ svg {
   }
   .category-rail {
     padding: 0 18px;
-    gap: 24px;
+    gap: 10px;
   }
   .category-rail > .navigation-button {
-    height: 48px;
-    font-size: 12px;
+    height: 94px;
+    min-width: 82px;
+    padding: 10px 3px;
+    font-size: 10px;
   }
   .page-content {
     padding: 18px 18px 100px;
@@ -1513,7 +1547,7 @@ svg {
     left: 0;
     right: 0;
     height: 74px;
-    background: var(--card);
+    background: var(--navy);
     border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1534,7 +1568,7 @@ svg {
     height: 20px;
   }
   .bottom-nav .nav-active {
-    color: var(--navy);
+    color: var(--gold-soft);
     font-weight: 700;
     border-top: 2px solid var(--primary);
     background: var(--muted);
