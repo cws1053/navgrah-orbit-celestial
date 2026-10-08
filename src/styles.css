@@ -2227,6 +2227,7 @@ body {
   .orbit-pathways > a > svg { top: 25px; right: 14px; width: 14px; }
   .orbit-path-icon { width: 42px; height: 42px; }
   .orbit-reflection { gap: 16px; }
+  .orbit-reflection > div { flex: 1 0 calc(100% - 88px); }
   .orbit-reflection > .celestial-button { margin-left: 0; }
   .orbit-concerns > a, .orbit-explore-links > a { font-size: 12px; padding: 12px; min-height: 64px; height: auto; }
   .orbit-concerns > a > svg:last-child, .orbit-explore-links > a > svg:last-child { display: none; }
