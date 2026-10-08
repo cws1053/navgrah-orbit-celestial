@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -121,6 +121,24 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
   const { search, setSearch, category, setCategory, bookings } = useContext(AppContext);
   const [menu, setMenu] = useState(false);
   const [notifications, setNotifications] = useState(false);
+  const [bottomNavHidden, setBottomNavHidden] = useState(false);
+  useEffect(() => {
+    setBottomNavHidden(false);
+    let anchor = Math.max(0, window.scrollY);
+    const onScroll = () => {
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      if (y <= 32) {
+        setBottomNavHidden(false);
+        anchor = y;
+        return;
+      }
+      if (Math.abs(y - anchor) < 10) return;
+      setBottomNavHidden(y > anchor);
+      anchor = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [path]);
   const browsing = path === "/" || path === "/services";
   const categories = [
     { value: "All", label: "All services", icon: Grid2X2 },
@@ -216,7 +234,13 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
           </nav>
         )}
         <main className="page-content">{children}</main>
-        <nav className="bottom-nav" aria-label="Mobile navigation">
+        <nav
+          className={`bottom-nav${bottomNavHidden ? " bottom-nav-hidden" : ""}`}
+          aria-label="Mobile navigation"
+          aria-hidden={bottomNavHidden}
+          inert={bottomNavHidden}
+          onFocusCapture={() => setBottomNavHidden(false)}
+        >
           {nav.map((n) => (
             <Button variant="navigation" asChild key={n.label}>
               <Link to={n.to} className={path === n.to ? "nav-active" : ""}>

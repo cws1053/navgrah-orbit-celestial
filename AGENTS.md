@@ -14,3 +14,4 @@
 - Keep marketplace search, category and selected service in the root React context so browsing selections carry into the demo appointment flow without persistence.
 - Define all app styling and semantic theme roles in src/styles.css and use the shared Button variants for controls; this preserves the visual system across screens.
 - Implement decorative motion using CSS keyframes and disable animations and movement under prefers-reduced-motion; this keeps the prototype lightweight and accessible.
+- Manage scroll-responsive bottom navigation in the shared Shell with a passive, cleaned-up listener and CSS transitions; this keeps every screen consistent and honors reduced motion.
