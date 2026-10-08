@@ -2107,6 +2107,29 @@ body {
 .orbit-section-title h2 { font-size: 32px; color: var(--navy); line-height: 1.15; }
 .orbit-section .eyebrow, .orbit-detail-intro .eyebrow { color: var(--gold-ink); margin-bottom: 10px; display: block; }
 .orbit-caption { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+.orbit-section-title > .orbit-caption { display: flex; align-items: center; gap: 8px; }
+.orbit-section-title > .orbit-caption svg { width: 16px; height: 16px; color: var(--gold-ink); flex-shrink: 0; }
+.orbit-prediction-grid, .orbit-mantra-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; align-items: start; }
+.orbit-prediction-grid article { background: var(--paper-muted); border: 1px solid var(--paper-border); padding: 22px; border-radius: var(--radius-lg); }
+.orbit-prediction-grid svg { color: var(--gold-ink); width: 22px; height: 22px; margin-bottom: 14px; }
+.orbit-prediction-grid h3 { color: var(--navy); font-size: 23px; line-height: 1.2; margin-bottom: 10px; }
+.orbit-prediction-grid p { color: var(--ink-muted); font-size: 14px; line-height: 1.7; }
+.orbit-daily-note { margin-top: 16px; }
+.orbit-mantra { min-width: 0; padding: 26px; background: var(--navy-gradient); color: var(--on-navy); border: 1px solid var(--border); border-radius: var(--radius-surface); box-shadow: var(--shadow-soft); }
+.orbit-mantra-top { display: flex; align-items: center; gap: 10px; color: var(--gold-soft); font-size: 10px; text-transform: uppercase; margin-bottom: 20px; }
+.orbit-mantra-top svg { width: 22px; height: 22px; flex-shrink: 0; }
+.orbit-mantra h3 { font-size: 28px; line-height: 1.2; margin-bottom: 18px; }
+.orbit-sanskrit { white-space: pre-line; font-family: var(--font-sans); font-size: 19px; line-height: 1.9; color: var(--gold-highlight); min-height: 180px; overflow-wrap: anywhere; }
+.orbit-mantra-source { display: block; color: var(--muted-foreground); line-height: 1.6; font-size: 11px; min-height: 40px; margin: 18px 0; }
+.orbit-mantra > .celestial-button { width: 100%; justify-content: space-between; }
+.orbit-mantra-meaning { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 22px; }
+.orbit-mantra-meaning .eyebrow { color: var(--gold-soft); font-size: 10px; margin: 20px 0 10px; }
+.orbit-mantra-meaning p { font-size: 13px; line-height: 1.85; color: var(--on-navy); overflow-wrap: anywhere; }
+.orbit-mantra-meaning .orbit-mantra-reflection { color: var(--gold-highlight); border-left: 2px solid var(--primary); padding-left: 12px; margin-top: 20px; }
+.orbit-chevron-open { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .orbit-mantra > .celestial-button svg { transition: transform 240ms ease; } }
+@media (max-width: 1000px) { .orbit-mantra-grid { grid-template-columns: 1fr; } .orbit-sanskrit { min-height: 0; } .orbit-mantra-source { min-height: 0; } }
+@media (max-width: 600px) { .orbit-prediction-grid { grid-template-columns: 1fr; gap: 10px; } .orbit-prediction-grid article { padding: 18px; } .orbit-mantra { padding: 24px; } }
 .orbit-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .orbit-pathways > a { position: relative; display: flex; align-items: flex-start; flex-direction: column; gap: 12px; padding: 24px; min-height: 210px; white-space: normal; background: var(--navy-gradient); color: var(--on-navy); border: 1px solid var(--border); border-radius: var(--radius-surface); box-shadow: var(--shadow-soft); }
 .orbit-pathways strong { font-family: var(--font-serif); font-size: 25px; line-height: 1.1; }
