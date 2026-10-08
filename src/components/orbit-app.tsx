@@ -64,7 +64,17 @@ const AppContext = createContext<{
   setSearch: (search: string) => void;
   category: string;
   setCategory: (category: string) => void;
-}>({ bookings: [], addBooking: () => {}, cancelBooking: () => {}, selectedService: "Consultation with Bhaishree", selectService: () => {}, search: "", setSearch: () => {}, category: "All", setCategory: () => {} });
+}>({
+  bookings: [],
+  addBooking: () => {},
+  cancelBooking: () => {},
+  selectedService: "Consultation with Bhaishree",
+  selectService: () => {},
+  search: "",
+  setSearch: () => {},
+  category: "All",
+  setCategory: () => {},
+});
 export function OrbitProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [selectedService, selectService] = useState("Consultation with Bhaishree");
@@ -73,7 +83,13 @@ export function OrbitProvider({ children }: { children: ReactNode }) {
   return (
     <AppContext.Provider
       value={{
-        bookings, selectedService, selectService, search, setSearch, category, setCategory,
+        bookings,
+        selectedService,
+        selectService,
+        search,
+        setSearch,
+        category,
+        setCategory,
         addBooking: (b) => setBookings((v) => [...v, { ...b, id: Date.now() }]),
         cancelBooking: (id) => setBookings((v) => v.filter((b) => b.id !== id)),
       }}
@@ -107,34 +123,138 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
   const [notifications, setNotifications] = useState(false);
   const browsing = path === "/" || path === "/services";
   const categories = [
-    ["All", "All services"], ["Astrology", "Astrology"], ["Vastu", "Vastu Shastra"],
-    ["Pooja", "Pooja & Hawan"], ["Palmistry", "Palm Reading"], ["Panchang", "Daily Panchang"], ["Katha", "Bhagwad Katha"],
+    ["All", "All services"],
+    ["Astrology", "Astrology"],
+    ["Vastu", "Vastu Shastra"],
+    ["Pooja", "Pooja & Hawan"],
+    ["Palmistry", "Palm Reading"],
+    ["Panchang", "Daily Panchang"],
+    ["Katha", "Bhagwad Katha"],
   ];
   return (
     <div className="app-shell">
       <div className="workspace">
         <header className="market-header">
           <Logo />
-          {browsing ? <div className="market-search">
-            <Search />
-            <input aria-label="Search services, poojas" placeholder="Search for poojas, consultations..." value={search} onChange={(e) => setSearch(e.target.value)} />
-            {search && <Button variant="ghost" size="icon" aria-label="Clear search" onClick={() => setSearch("")}><X /></Button>}
-          </div> : <span className="header-page-title">{title}</span>}
+          {browsing ? (
+            <div className="market-search">
+              <Search />
+              <input
+                aria-label="Search services, poojas"
+                placeholder="Search for poojas, consultations..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Clear search"
+                  onClick={() => setSearch("")}
+                >
+                  <X />
+                </Button>
+              )}
+            </div>
+          ) : (
+            <span className="header-page-title">{title}</span>
+          )}
           <nav className="header-navigation" aria-label="Main navigation">
-            {nav.slice(0, 4).map((n) => <Button key={n.label} variant="navigation" asChild><Link to={n.to} className={path === n.to ? "nav-active" : ""}>{n.label}{n.label === "Bookings" && bookings.length > 0 && <span className="booking-count">{bookings.length}</span>}</Link></Button>)}
+            {nav.slice(0, 4).map((n) => (
+              <Button key={n.label} variant="navigation" asChild>
+                <Link to={n.to} className={path === n.to ? "nav-active" : ""}>
+                  {n.label}
+                  {n.label === "Bookings" && bookings.length > 0 && (
+                    <span className="booking-count">{bookings.length}</span>
+                  )}
+                </Link>
+              </Button>
+            ))}
           </nav>
           <div className="header-actions">
-            <Button variant="ghost" size="icon" aria-label="Notifications" onClick={() => setNotifications(true)}><Bell /></Button>
-            <Button variant="celestial" size="icon" asChild aria-label="Your profile"><Link to="/profile"><UserRound /></Link></Button>
-            <Button variant="ghost" size="icon" className="menu-toggle" aria-label="Open menu" onClick={() => setMenu(true)}><Menu /></Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Notifications"
+              onClick={() => setNotifications(true)}
+            >
+              <Bell />
+            </Button>
+            <Button variant="celestial" size="icon" asChild aria-label="Your profile">
+              <Link to="/profile">
+                <UserRound />
+              </Link>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="menu-toggle"
+              aria-label="Open menu"
+              onClick={() => setMenu(true)}
+            >
+              <Menu />
+            </Button>
           </div>
         </header>
-        {browsing && <nav className="category-rail" aria-label="Service categories">{categories.map(([value, label]) => <Button key={value} variant="navigation" aria-pressed={category === value} className={category === value ? "category-active" : ""} onClick={() => { setCategory(value ?? "All"); setSearch(""); }}>{label}</Button>)}</nav>}
+        {browsing && (
+          <nav className="category-rail" aria-label="Service categories">
+            {categories.map(([value, label]) => (
+              <Button
+                key={value}
+                variant="navigation"
+                aria-pressed={category === value}
+                className={category === value ? "category-active" : ""}
+                onClick={() => {
+                  setCategory(value ?? "All");
+                  setSearch("");
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </nav>
+        )}
         <main className="page-content">{children}</main>
-        <nav className="bottom-nav" aria-label="Mobile navigation">{nav.map((n) => <Button variant="navigation" asChild key={n.label}><Link to={n.to} className={path === n.to ? "nav-active" : ""}><n.icon /><span>{n.label}</span></Link></Button>)}</nav>
+        <nav className="bottom-nav" aria-label="Mobile navigation">
+          {nav.map((n) => (
+            <Button variant="navigation" asChild key={n.label}>
+              <Link to={n.to} className={path === n.to ? "nav-active" : ""}>
+                <n.icon />
+                <span>{n.label}</span>
+              </Link>
+            </Button>
+          ))}
+        </nav>
       </div>
-      <Dialog open={menu} onOpenChange={setMenu}><DialogContent><DialogTitle>Navgrah Orbit</DialogTitle><DialogDescription>Your spiritual journey</DialogDescription><nav className="menu-links">{nav.map((n) => <Button variant="celestial" asChild key={n.label}><Link to={n.to} onClick={() => setMenu(false)}><n.icon />{n.label}</Link></Button>)}</nav></DialogContent></Dialog>
-      <Dialog open={notifications} onOpenChange={setNotifications}><DialogContent><DialogTitle>Your cosmic updates</DialogTitle><DialogDescription>Thursday, 8 October · Illustrative daily guide</DialogDescription><div className="notice"><Sun /><div><strong>Auspicious moments await</strong><p>Abhijit Muhurat · 11:58 AM – 12:45 PM</p></div></div></DialogContent></Dialog>
+      <Dialog open={menu} onOpenChange={setMenu}>
+        <DialogContent>
+          <DialogTitle>Navgrah Orbit</DialogTitle>
+          <DialogDescription>Your spiritual journey</DialogDescription>
+          <nav className="menu-links">
+            {nav.map((n) => (
+              <Button variant="celestial" asChild key={n.label}>
+                <Link to={n.to} onClick={() => setMenu(false)}>
+                  <n.icon />
+                  {n.label}
+                </Link>
+              </Button>
+            ))}
+          </nav>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={notifications} onOpenChange={setNotifications}>
+        <DialogContent>
+          <DialogTitle>Your cosmic updates</DialogTitle>
+          <DialogDescription>Thursday, 8 October · Illustrative daily guide</DialogDescription>
+          <div className="notice">
+            <Sun />
+            <div>
+              <strong>Auspicious moments await</strong>
+              <p>Abhijit Muhurat · 11:58 AM – 12:45 PM</p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -189,19 +309,114 @@ function SectionTitle({
   );
 }
 const marketplaceServices = [
-  { name: "Personalized Astrology", category: "Astrology", price: "₹20 / min", cost: 20, duration: "Voice consultation", image: celestial, description: "Personal guidance through your birth chart and planetary influences." },
-  { name: "Vedic Vastu Consultation", category: "Vastu", price: "₹2,500", cost: 2500, duration: "60 min", image: vastu, description: "Bring balance to your home or workspace with Vedic Vastu guidance." },
-  { name: "Palmistry Reading", category: "Palmistry", price: "₹20 / min", cost: 20, duration: "Voice consultation", image: palmistry, description: "Explore the lines of your hands with thoughtful guidance from Bhaishree." },
-  { name: "Laxmi Pooja", category: "Pooja", price: "₹2,100", cost: 2100, duration: "45–60 min", image: pooja, description: "A traditional sacred ritual for prosperity and divine blessings." },
-  { name: "Diwali Pooja", category: "Pooja", price: "₹3,100", cost: 3100, duration: "60–90 min", image: havan, description: "Celebrate the festival of light with a meaningful family ritual." },
-  { name: "Kundli Pooja", category: "Pooja", price: "₹1,500", cost: 1500, duration: "45 min", image: celestial, description: "Personalized rituals for balance and harmony in planetary energies." },
+  {
+    name: "Personalized Astrology",
+    category: "Astrology",
+    price: "₹20 / min",
+    cost: 20,
+    duration: "Voice consultation",
+    image: celestial,
+    description: "Personal guidance through your birth chart and planetary influences.",
+  },
+  {
+    name: "Vedic Vastu Consultation",
+    category: "Vastu",
+    price: "₹2,500",
+    cost: 2500,
+    duration: "60 min",
+    image: vastu,
+    description: "Bring balance to your home or workspace with Vedic Vastu guidance.",
+  },
+  {
+    name: "Palmistry Reading",
+    category: "Palmistry",
+    price: "₹20 / min",
+    cost: 20,
+    duration: "Voice consultation",
+    image: palmistry,
+    description: "Explore the lines of your hands with thoughtful guidance from Bhaishree.",
+  },
+  {
+    name: "Laxmi Pooja",
+    category: "Pooja",
+    price: "₹2,100",
+    cost: 2100,
+    duration: "45–60 min",
+    image: pooja,
+    description: "A traditional sacred ritual for prosperity and divine blessings.",
+  },
+  {
+    name: "Diwali Pooja",
+    category: "Pooja",
+    price: "₹3,100",
+    cost: 3100,
+    duration: "60–90 min",
+    image: havan,
+    description: "Celebrate the festival of light with a meaningful family ritual.",
+  },
+  {
+    name: "Kundli Pooja",
+    category: "Pooja",
+    price: "₹1,500",
+    cost: 1500,
+    duration: "45 min",
+    image: celestial,
+    description: "Personalized rituals for balance and harmony in planetary energies.",
+  },
 ];
 const additionalServices = [
-  { name: "Bhagwad Katha", category: "Katha", price: "On request", cost: 0, duration: "By consultation", image: havan, description: "Sacred stories, timeless wisdom and spiritual connection." },
-  ...services.filter((s) => ["Face Reading", "Horoscope", "Gems Stone", "Rudraksha"].includes(s.name)).map((s) => ({ name: s.name, category: "Astrology", price: "On request", cost: 0, duration: "By consultation", image: celestial, description: s.sub })),
+  {
+    name: "Bhagwad Katha",
+    category: "Katha",
+    price: "On request",
+    cost: 0,
+    duration: "By consultation",
+    image: havan,
+    description: "Sacred stories, timeless wisdom and spiritual connection.",
+  },
+  ...services
+    .filter((s) => ["Face Reading", "Horoscope", "Gems Stone", "Rudraksha"].includes(s.name))
+    .map((s) => ({
+      name: s.name,
+      category: "Astrology",
+      price: "On request",
+      cost: 0,
+      duration: "By consultation",
+      image: celestial,
+      description: s.sub,
+    })),
 ];
-function PanchangDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
-  return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent><DialogTitle>Daily Panchang & Muhurat</DialogTitle><DialogDescription>Illustrative guide · Thursday, 8 October 2026 · IST</DialogDescription><div className="panchang-rows">{[["Tithi", "Krishna Trayodashi"], ["Nakshatra", "Purva Phalguni"], ["Yoga", "Shukla"], ["Sunrise · Sunset", "06:31 AM · 06:18 PM"], ["Abhijit Muhurat", "11:58 AM – 12:45 PM"], ["Amrit Kaal", "04:32 PM – 06:10 PM"], ["Rahu Kaal", "01:30 PM – 03:00 PM"]].map(([a,b]) => <div key={a}><span>{a}</span><strong>{b}</strong></div>)}</div></DialogContent></Dialog>;
+function PanchangDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogTitle>Daily Panchang & Muhurat</DialogTitle>
+        <DialogDescription>Illustrative guide · Thursday, 8 October 2026 · IST</DialogDescription>
+        <div className="panchang-rows">
+          {[
+            ["Tithi", "Krishna Trayodashi"],
+            ["Nakshatra", "Purva Phalguni"],
+            ["Yoga", "Shukla"],
+            ["Sunrise · Sunset", "06:31 AM · 06:18 PM"],
+            ["Abhijit Muhurat", "11:58 AM – 12:45 PM"],
+            ["Amrit Kaal", "04:32 PM – 06:10 PM"],
+            ["Rahu Kaal", "01:30 PM – 03:00 PM"],
+          ].map(([a, b]) => (
+            <div key={a}>
+              <span>{a}</span>
+              <strong>{b}</strong>
+            </div>
+          ))}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 }
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
@@ -210,31 +425,260 @@ function Marketplace({ full = false }: { full?: boolean }) {
   const [short, setShort] = useState(false);
   const [sort, setSort] = useState("featured");
   const [selected, setSelected] = useState<(typeof marketplaceServices)[number] | null>(null);
-  const catalog = full || category !== "All" || search ? [...marketplaceServices, ...additionalServices] : marketplaceServices;
-  const filtered = catalog.filter((s) => (category === "All" || s.category === category) && `${s.name} ${s.description}`.toLowerCase().includes(search.trim().toLowerCase()) && (!budget || (s.cost > 0 && s.cost < 2000)) && (!short || s.duration.includes("45") || s.duration.includes("Voice")));
-  if (sort === "price") filtered.sort((a,b) => (a.cost || Infinity) - (b.cost || Infinity));
-  if (sort === "name") filtered.sort((a,b) => a.name.localeCompare(b.name));
-  const clear = () => { setSearch(""); setCategory("All"); setBudget(false); setShort(false); setSort("featured"); };
-  return <Shell title={full ? "Services & Pooja" : "Home"}>
-    <div className="panchang-strip"><span className="panchang-date"><Sun /> Thursday, 8 Oct 2026</span><span>Tithi: <strong>Krishna Trayodashi</strong></span><span className="strip-nakshatra">Nakshatra: <strong>Purva Phalguni</strong></span><Button variant="celestial" onClick={() => setPanchang(true)}>Abhijit Muhurat: 11:58 AM – 12:45 PM <ChevronRight /></Button></div>
-    <section className="market-expert-banner">
-      <img className="market-banner-cosmos" src={celestial} alt="Golden zodiac wheel" width={1536} height={768} />
-      <div className="market-banner-copy"><span className="eyebrow">YOUR SPIRITUAL GUIDE</span><h1>Private Consultation<br />with <em>Bhaishree</em></h1><p>Shastri Shri Manojbhai Shukal<br />Astrologer, Palmist & Vedic Vastu Consultant</p><Button variant="gold" asChild><Link to="/consult" onClick={() => selectService("Consultation with Bhaishree")}>Book Appointment <ArrowRight /></Link></Button></div>
-      <div className="market-banner-portrait"><img src={expert.url} alt="Shastri Shri Manojbhai Shukal (Bhaishree)" /><span>Bhaishree</span></div>
-    </section>
-    {full && <div className="primary-services">{[["Bhagwad Katha", "Katha"], ["VASTU Consultation", "Vastu"], ["ALL RELIGIOUS POOJA", "Pooja"]].map(([label,c]) => <Button variant="celestial" key={label} onClick={() => { setCategory(c ?? "All"); setSearch(""); }}><Flower2 />{label}<ChevronRight /></Button>)}</div>}
-    <div className="market-filterbar"><div className="market-filters"><Button variant="celestial" className={!budget && !short ? "filter-selected" : ""} onClick={clear}>All Categories</Button><Button variant="celestial" aria-pressed={budget} className={budget ? "filter-selected" : ""} onClick={() => setBudget(!budget)}>{budget && <Check />}Under ₹2,000</Button><Button variant="celestial" aria-pressed={short} className={short ? "filter-selected" : ""} onClick={() => setShort(!short)}><Clock3 />Short sessions</Button><Button variant="celestial" onClick={() => setPanchang(true)}><Sun />Today's Muhurat</Button></div><label className="market-sort">Sort by:<select aria-label="Sort services" value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="price">Price: low to high</option><option value="name">Name: A to Z</option></select></label></div>
-    <div className="market-section-heading"><h2>{category === "Panchang" ? "Daily Panchang" : search ? `Results for “${search}”` : full ? "Services & Pooja" : "Sacred services, personal guidance"}</h2><span aria-live="polite">{category === "Panchang" ? "Daily guide" : `${filtered.length} services`}</span></div>
-    {category === "Panchang" ? <section className="daily-guide"><Sun /><h2>Today's auspicious moments</h2><p>Abhijit Muhurat · 11:58 AM – 12:45 PM</p><p>Amrit Kaal · 04:32 PM – 06:10 PM</p><Button variant="gold" onClick={() => setPanchang(true)}>View full Panchang <ArrowRight /></Button></section> : <div className="marketplace-grid">{filtered.map((s) => <article className="market-service-card" key={s.name}><div className="market-card-image"><img src={s.image} alt={s.name} width={1200} height={768} loading="lazy" /><span>{s.category}</span></div><div className="market-card-body"><div className="market-card-title"><h2>{s.name}</h2><strong>{s.price}</strong></div><p>{s.description}</p><span className="duration"><Clock3 />{s.duration}</span><Button variant="celestial" className="market-book-button" onClick={() => setSelected(s)}>{s.category === "Pooja" ? "Book Pooja" : "Book Consultation"}<ArrowUpRight /></Button></div></article>)}</div>}
-    {filtered.length === 0 && category !== "Panchang" && <div className="empty-state"><Search /><h2>No services found</h2><p>Try another search or category.</p><Button variant="gold" onClick={clear}>Clear filters</Button></div>}
-    <p className="demo-note">Illustrative services and rates · Requests are demos, not confirmed appointments · No payment required</p>
-    <footer className="market-footer"><Button variant="link" asChild><Link to="/services">All services <ArrowRight /></Link></Button><span>Navigate Your Life With <em>power of the Planets.....</em></span><Button variant="link" asChild><Link to="/bookings">My bookings <CalendarDays /></Link></Button></footer>
-    <PanchangDialog open={panchang} onOpenChange={setPanchang} />
-    <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}><DialogContent><DialogTitle>{selected?.name}</DialogTitle><DialogDescription>Discuss your service and arrangements with Bhaishree. Prices and availability are illustrative.</DialogDescription>{selected && <div className="service-detail-summary"><Clock3 /><span>{selected.duration}</span><strong>{selected.price}</strong></div>}<Button variant="gold" asChild><Link to="/consult" onClick={() => { if (selected) selectService(selected.name); }}>Select date & time <ArrowRight /></Link></Button></DialogContent></Dialog>
-  </Shell>;
+  const catalog =
+    full || category !== "All" || search
+      ? [...marketplaceServices, ...additionalServices]
+      : marketplaceServices;
+  const filtered = catalog.filter(
+    (s) =>
+      (category === "All" || s.category === category) &&
+      `${s.name} ${s.description}`.toLowerCase().includes(search.trim().toLowerCase()) &&
+      (!budget || (s.cost > 0 && s.cost < 2000)) &&
+      (!short || s.duration.includes("45") || s.duration.includes("Voice")),
+  );
+  if (sort === "price") filtered.sort((a, b) => (a.cost || Infinity) - (b.cost || Infinity));
+  if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+  const clear = () => {
+    setSearch("");
+    setCategory("All");
+    setBudget(false);
+    setShort(false);
+    setSort("featured");
+  };
+  return (
+    <Shell title={full ? "Services & Pooja" : "Home"}>
+      <div className="panchang-strip">
+        <span className="panchang-date">
+          <Sun /> Thursday, 8 Oct 2026
+        </span>
+        <span>
+          Tithi: <strong>Krishna Trayodashi</strong>
+        </span>
+        <span className="strip-nakshatra">
+          Nakshatra: <strong>Purva Phalguni</strong>
+        </span>
+        <Button variant="celestial" onClick={() => setPanchang(true)}>
+          Abhijit Muhurat: 11:58 AM – 12:45 PM <ChevronRight />
+        </Button>
+      </div>
+      <section className="market-expert-banner">
+        <img
+          className="market-banner-cosmos"
+          src={celestial}
+          alt="Golden zodiac wheel"
+          width={1536}
+          height={768}
+        />
+        <div className="market-banner-copy">
+          <span className="eyebrow">YOUR SPIRITUAL GUIDE</span>
+          <h1>
+            Private Consultation
+            <br />
+            with <em>Bhaishree</em>
+          </h1>
+          <p>
+            Shastri Shri Manojbhai Shukal
+            <br />
+            Astrologer, Palmist & Vedic Vastu Consultant
+          </p>
+          <Button variant="gold" asChild>
+            <Link to="/consult" onClick={() => selectService("Consultation with Bhaishree")}>
+              Book Appointment <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        <div className="market-banner-portrait">
+          <img src={expert.url} alt="Shastri Shri Manojbhai Shukal (Bhaishree)" />
+          <span>Bhaishree</span>
+        </div>
+      </section>
+      {full && (
+        <div className="primary-services">
+          {[
+            ["Bhagwad Katha", "Katha"],
+            ["VASTU Consultation", "Vastu"],
+            ["ALL RELIGIOUS POOJA", "Pooja"],
+          ].map(([label, c]) => (
+            <Button
+              variant="celestial"
+              key={label}
+              onClick={() => {
+                setCategory(c ?? "All");
+                setSearch("");
+              }}
+            >
+              <Flower2 />
+              {label}
+              <ChevronRight />
+            </Button>
+          ))}
+        </div>
+      )}
+      <div className="market-filterbar">
+        <div className="market-filters">
+          <Button
+            variant="celestial"
+            className={!budget && !short ? "filter-selected" : ""}
+            onClick={clear}
+          >
+            All Categories
+          </Button>
+          <Button
+            variant="celestial"
+            aria-pressed={budget}
+            className={budget ? "filter-selected" : ""}
+            onClick={() => setBudget(!budget)}
+          >
+            {budget && <Check />}Under ₹2,000
+          </Button>
+          <Button
+            variant="celestial"
+            aria-pressed={short}
+            className={short ? "filter-selected" : ""}
+            onClick={() => setShort(!short)}
+          >
+            <Clock3 />
+            Short sessions
+          </Button>
+          <Button variant="celestial" onClick={() => setPanchang(true)}>
+            <Sun />
+            Today's Muhurat
+          </Button>
+        </div>
+        <label className="market-sort">
+          Sort by:
+          <select aria-label="Sort services" value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="featured">Featured</option>
+            <option value="price">Price: low to high</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div className="market-section-heading">
+        <h2>
+          {category === "Panchang"
+            ? "Daily Panchang"
+            : search
+              ? `Results for “${search}”`
+              : full
+                ? "Services & Pooja"
+                : "Sacred services, personal guidance"}
+        </h2>
+        <span aria-live="polite">
+          {category === "Panchang" ? "Daily guide" : `${filtered.length} services`}
+        </span>
+      </div>
+      {category === "Panchang" ? (
+        <section className="daily-guide">
+          <Sun />
+          <h2>Today's auspicious moments</h2>
+          <p>Abhijit Muhurat · 11:58 AM – 12:45 PM</p>
+          <p>Amrit Kaal · 04:32 PM – 06:10 PM</p>
+          <Button variant="gold" onClick={() => setPanchang(true)}>
+            View full Panchang <ArrowRight />
+          </Button>
+        </section>
+      ) : (
+        <div className="marketplace-grid">
+          {filtered.map((s) => (
+            <article className="market-service-card" key={s.name}>
+              <div className="market-card-image">
+                <img src={s.image} alt={s.name} width={1200} height={768} loading="lazy" />
+                <span>{s.category}</span>
+              </div>
+              <div className="market-card-body">
+                <div className="market-card-title">
+                  <h2>{s.name}</h2>
+                  <strong>{s.price}</strong>
+                </div>
+                <p>{s.description}</p>
+                <span className="duration">
+                  <Clock3 />
+                  {s.duration}
+                </span>
+                <Button
+                  variant="celestial"
+                  className="market-book-button"
+                  onClick={() => setSelected(s)}
+                >
+                  {s.category === "Pooja" ? "Book Pooja" : "Book Consultation"}
+                  <ArrowUpRight />
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+      {filtered.length === 0 && category !== "Panchang" && (
+        <div className="empty-state">
+          <Search />
+          <h2>No services found</h2>
+          <p>Try another search or category.</p>
+          <Button variant="gold" onClick={clear}>
+            Clear filters
+          </Button>
+        </div>
+      )}
+      <p className="demo-note">
+        Illustrative services and rates · Requests are demos, not confirmed appointments · No
+        payment required
+      </p>
+      <footer className="market-footer">
+        <Button variant="link" asChild>
+          <Link to="/services">
+            All services <ArrowRight />
+          </Link>
+        </Button>
+        <span>
+          Navigate Your Life With <em>power of the Planets.....</em>
+        </span>
+        <Button variant="link" asChild>
+          <Link to="/bookings">
+            My bookings <CalendarDays />
+          </Link>
+        </Button>
+      </footer>
+      <PanchangDialog open={panchang} onOpenChange={setPanchang} />
+      <Dialog
+        open={selected !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+      >
+        <DialogContent>
+          <DialogTitle>{selected?.name}</DialogTitle>
+          <DialogDescription>
+            Discuss your service and arrangements with Bhaishree. Prices and availability are
+            illustrative.
+          </DialogDescription>
+          {selected && (
+            <div className="service-detail-summary">
+              <Clock3 />
+              <span>{selected.duration}</span>
+              <strong>{selected.price}</strong>
+            </div>
+          )}
+          <Button variant="gold" asChild>
+            <Link
+              to="/consult"
+              onClick={() => {
+                if (selected) selectService(selected.name);
+              }}
+            >
+              Select date & time <ArrowRight />
+            </Link>
+          </Button>
+        </DialogContent>
+      </Dialog>
+    </Shell>
+  );
 }
-export function HomePage() { return <Marketplace />; }
-export function ServicesPage() { return <Marketplace full />; }
+export function HomePage() {
+  return <Marketplace />;
+}
+export function ServicesPage() {
+  return <Marketplace full />;
+}
 export function ConsultPage() {
   const { addBooking, selectedService, selectService } = useContext(AppContext);
   const [month, setMonth] = useState(new Date(2026, 9, 1));
@@ -300,7 +744,19 @@ export function ConsultPage() {
         <section className="booking-tool">
           <h2>Your time for clarity</h2>
           <p>Choose how you would like to connect.</p>
-          <label className="consult-service-select">Service<select aria-label="Selected service" value={selectedService} onChange={(e) => selectService(e.target.value)}><option>Consultation with Bhaishree</option>{[...marketplaceServices, ...additionalServices].map((s) => <option key={s.name}>{s.name}</option>)}</select></label>
+          <label className="consult-service-select">
+            Service
+            <select
+              aria-label="Selected service"
+              value={selectedService}
+              onChange={(e) => selectService(e.target.value)}
+            >
+              <option>Consultation with Bhaishree</option>
+              {[...marketplaceServices, ...additionalServices].map((s) => (
+                <option key={s.name}>{s.name}</option>
+              ))}
+            </select>
+          </label>
           <div className="communication-options">
             {[
               { name: "Voice Call", icon: Phone, price: "₹20 / min" },
