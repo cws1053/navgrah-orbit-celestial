@@ -10,3 +10,5 @@
 - [x] Verify category filtering and color readability across screen sizes.
 - [x] Select and apply gentle breathing-glow interactions with a white background and prominent navy-and-gold elements.
 - [x] Verify the selected motion treatment and reduced-motion alternative.
+- [ ] Apply Apple spiritual minimal rounded corners and refined spacing without changing the color theme.
+- [ ] Verify browsing and screen layouts after the rounded-corner refinement.

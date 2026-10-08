@@ -23,10 +23,10 @@
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--primary);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
 }
 :root {
   --background: oklch(from #ffffff l c h);
@@ -64,7 +64,14 @@
   --shadow-lift: 0 12px 26px color-mix(in oklch, var(--navy) 10%, transparent);
   --shadow-banner: 0 8px 20px color-mix(in oklch, var(--navy) 12%, transparent);
   --overlay: color-mix(in oklch, var(--navy) 70%, transparent);
-  --radius: 8px;
+  --radius: 24px;
+  --radius-control: 18px;
+  --radius-surface: 32px;
+  --radius-feature: 44px;
+  --radius-header: 48px;
+  --shadow-soft: 0 8px 40px color-mix(in oklch, var(--navy) 5%, transparent);
+  --shadow-dock: 0 12px 32px color-mix(in oklch, var(--navy) 24%, transparent);
+  --glass-navy: color-mix(in oklch, var(--navy) 92%, transparent);
 }
 * {
   box-sizing: border-box;
@@ -1905,6 +1912,171 @@ body {
     border-radius: 8px;
   }
   .bottom-nav .nav-active { background: transparent; }
+}
+/* Apple spiritual minimal: softly curved surfaces, precise spacing. */
+.app-shell {
+  border-radius: var(--radius-surface);
+}
+.market-header {
+  border-radius: var(--radius-surface) var(--radius-surface) 0 0;
+}
+.market-search {
+  height: 48px;
+  border-radius: 20px;
+  background: color-mix(in oklch, var(--on-navy) 8%, var(--navy));
+  border-color: color-mix(in oklch, var(--on-navy) 10%, transparent);
+}
+.header-actions > .inline-flex {
+  border-radius: 16px;
+}
+.category-rail {
+  gap: 20px;
+  padding-top: 16px;
+  padding-bottom: 8px;
+  border-bottom: 0;
+}
+.category-rail > .navigation-button {
+  height: 100px;
+  gap: 10px;
+  border-bottom: 0;
+  border-radius: 20px;
+}
+.category-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 26px;
+  background: var(--background);
+  color: var(--navy);
+  border-color: var(--paper-border);
+  box-shadow: var(--shadow-soft);
+}
+.category-icon svg {
+  width: 25px;
+  height: 25px;
+}
+.category-active .category-icon {
+  border-color: var(--primary);
+  background: var(--navy);
+  color: var(--primary);
+}
+.panchang-strip {
+  background: var(--background);
+  border-radius: var(--radius-surface);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 32px;
+}
+.panchang-strip > .celestial-button {
+  border-radius: 20px;
+  background: var(--paper-muted);
+  height: 40px;
+  padding: 0 16px;
+  border-color: var(--paper-border);
+}
+.market-expert-banner {
+  border-radius: var(--radius-feature);
+  margin-bottom: 32px;
+}
+.market-banner-copy {
+  padding: 38px 40px;
+}
+.market-banner-copy h1 {
+  font-weight: 600;
+}
+.market-banner-copy h1 em {
+  font-style: italic;
+}
+.gold-button,
+.market-book-button,
+.primary-services > .celestial-button {
+  border-radius: var(--radius-control);
+}
+.market-service-card,
+.expert-profile,
+.booking-tool,
+.profile-form,
+.appointment-card {
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-soft);
+}
+.market-card-body {
+  padding: 24px;
+}
+.market-card-image > span {
+  border-radius: 10px;
+}
+.market-filterbar {
+  margin: 30px 0;
+}
+.market-sort select {
+  border-radius: 12px;
+}
+.communication-options > .celestial-button,
+.time-grid > .celestial-button,
+.consult-service-select select,
+.form-grid input,
+.notice {
+  border-radius: 14px;
+}
+.calendar-day {
+  border-radius: 12px;
+}
+.page-heading {
+  padding-top: 12px;
+}
+@media (max-width: 1200px) {
+  .app-shell { border-radius: 0; }
+  .market-header { border-radius: 0; }
+}
+@media (max-width: 600px) {
+  .market-header {
+    padding: 24px 24px 28px;
+    border-radius: 0 0 var(--radius-header) var(--radius-header);
+    border-bottom: 0;
+    box-shadow: var(--shadow-soft);
+    gap: 14px;
+  }
+  .market-search { height: 50px; margin-top: 8px; padding: 0 18px; }
+  .header-actions > .inline-flex { width: 32px; height: 36px; }
+  .brand { font-size: 19px; }
+  .brand-symbol { font-size: 27px; }
+  .category-rail { padding: 24px 24px 8px; gap: 14px; }
+  .category-rail > .navigation-button {
+    min-width: 78px;
+    height: 92px;
+    padding: 0 2px;
+    gap: 9px;
+    font-size: 11px;
+  }
+  .category-icon { width: 60px; height: 60px; border-radius: 26px; }
+  .category-icon svg { width: 24px; height: 24px; }
+  .page-content { padding: 24px 24px 120px; }
+  .panchang-strip { padding: 20px; gap: 12px; margin-bottom: 28px; }
+  .panchang-strip > .celestial-button { height: 44px; font-size: 10px; padding: 0 12px; }
+  .market-expert-banner { min-height: 258px; }
+  .market-banner-copy { padding: 26px 24px; width: 72%; }
+  .market-banner-copy h1 { font-size: 26px; line-height: 1.1; margin: 12px 0; }
+  .market-banner-copy > .eyebrow { font-size: 8px; }
+  .market-banner-copy p { max-width: 170px; margin-bottom: 22px; }
+  .market-banner-copy > .gold-button { padding: 0 16px; height: 44px; }
+  .market-banner-portrait { right: 4px; bottom: 22px; width: 105px; }
+  .market-section-heading h2 { font-size: 25px; line-height: 1.2; }
+  .market-card-body { padding: 22px; }
+  .market-card-image { height: 180px; }
+  .marketplace-grid { gap: 24px; }
+  .bottom-nav {
+    left: 20px;
+    right: 20px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    height: 72px;
+    border-radius: var(--radius-surface);
+    background: var(--glass-navy);
+    backdrop-filter: blur(24px);
+    box-shadow: var(--shadow-dock);
+    padding: 4px 8px;
+  }
+  .bottom-nav .inline-flex { border-radius: 20px; }
+  .bottom-nav .nav-active { border-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .market-service-card:hover,
