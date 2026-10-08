@@ -956,7 +956,7 @@ svg {
 }
 .calendar-day.day-selected {
   background: var(--gold-gradient);
-  color: var(--background);
+  color: var(--navy);
 }
 .time-label {
   display: flex;
@@ -1907,6 +1907,13 @@ body {
   .bottom-nav .nav-active { background: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .market-service-card:hover,
+  .gold-button:hover,
+  .gold-button:active,
+  .celestial-button:active,
+  .category-rail > .navigation-button:active .category-icon {
+    transform: none;
+  }
   * {
     transition: none !important;
     animation: none !important;

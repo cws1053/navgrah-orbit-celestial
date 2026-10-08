@@ -13,3 +13,4 @@
 - Keep prototype bookings in the root React context without external calls or persistence; requests are illustrative and must not imply real payments or confirmed appointments.
 - Keep marketplace search, category and selected service in the root React context so browsing selections carry into the demo appointment flow without persistence.
 - Define all app styling and semantic theme roles in src/styles.css and use the shared Button variants for controls; this preserves the visual system across screens.
+- Implement decorative motion using CSS keyframes and disable animations and movement under prefers-reduced-motion; this keeps the prototype lightweight and accessible.
