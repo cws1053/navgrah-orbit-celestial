@@ -15,3 +15,5 @@
 - Define all app styling and semantic theme roles in src/styles.css and use the shared Button variants for controls; this preserves the visual system across screens.
 - Implement decorative motion using CSS keyframes and disable animations and movement under prefers-reduced-motion; this keeps the prototype lightweight and accessible.
 - Manage scroll-responsive bottom navigation in the shared Shell with a passive, cleaned-up listener and CSS transitions; this keeps every screen consistent and honors reduced motion.
+- Keep detailed discovery and reading tools in the browser-safe orbit-features module, with route wrappers in orbit-app passing the shared booking selection; this avoids circular imports and preserves booking handoffs.
+- Keep photo previews local and revoke object URLs; Kundli charts are explicitly fixed educational samples, not calculated readings, so the prototype never implies analysis it does not perform.

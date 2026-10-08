@@ -12,6 +12,7 @@ import {
   CalendarDays,
   UserRound,
   Sparkles,
+  Orbit as OrbitIcon,
   Sun,
   Moon,
   Compass,
