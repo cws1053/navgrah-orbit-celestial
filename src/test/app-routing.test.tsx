@@ -14,7 +14,7 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
-  it.each(["/services", "/consult", "/bookings", "/profile", "/welcome"])(
+  it.each(["/services", "/consult", "/bookings", "/profile", "/welcome", "/palm-reading", "/face-reading", "/kundli", "/vastu"])(
     "keeps %s directly accessible",
     (path) => {
       const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

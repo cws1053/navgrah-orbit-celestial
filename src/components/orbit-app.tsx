@@ -12,6 +12,7 @@ import {
   CalendarDays,
   UserRound,
   Sparkles,
+  Orbit as OrbitIcon,
   Sun,
   Moon,
   Compass,
@@ -40,6 +41,7 @@ import havan from "@/assets/havan.jpg";
 import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
+import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
 export function pageHead(title: string, description: string) {
   return {
@@ -140,6 +142,12 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [path]);
   const browsing = path === "/" || path === "/services";
+  const featureNav = [
+    { label: "Kundli & charts", to: "/kundli", icon: OrbitIcon },
+    { label: "Palm reading", to: "/palm-reading", icon: Hand },
+    { label: "Face reading", to: "/face-reading", icon: ScanFace },
+    { label: "Vastu Shastra", to: "/vastu", icon: Compass },
+  ] as const;
   const categories = [
     { value: "All", label: "All services", icon: Grid2X2 },
     { value: "Astrology", label: "Astrology", icon: Sparkles },
@@ -256,7 +264,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
           <DialogTitle>Navgrah Orbit</DialogTitle>
           <DialogDescription>Your spiritual journey</DialogDescription>
           <nav className="menu-links">
-            {nav.map((n) => (
+            {[...nav, ...featureNav].map((n) => (
               <Button variant="celestial" asChild key={n.label}>
                 <Link to={n.to} onClick={() => setMenu(false)}>
                   <n.icon />
@@ -391,6 +399,15 @@ const marketplaceServices = [
 ];
 const additionalServices = [
   {
+    name: "Kundli & Birth Chart Consultation",
+    category: "Astrology",
+    price: "On request",
+    cost: 0,
+    duration: "By consultation",
+    image: celestial,
+    description: "Lagna, divisional charts, planetary periods and traditional compatibility guidance.",
+  },
+  {
     name: "Bhagwad Katha",
     category: "Katha",
     price: "On request",
@@ -517,6 +534,8 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <span>Bhaishree</span>
         </div>
       </section>
+      {!full && !search && category === "All" && <Discovery onSelect={selectService} />}
+      {full && <ExploreLinks />}
       {full && (
         <div className="primary-services">
           {[
@@ -677,11 +696,11 @@ function Marketplace({ full = false }: { full?: boolean }) {
             illustrative.
           </DialogDescription>
           {selected && (
-            <div className="service-detail-summary">
+            <><div className="service-detail-summary">
               <Clock3 />
               <span>{selected.duration}</span>
               <strong>{selected.price}</strong>
-            </div>
+            </div><div className="orbit-service-inclusions"><h3>Your consultation can cover</h3><ul>{(selected.category === "Vastu" ? ["Home or office floor-plan review", "Room placement and directional guidance", "Practical, non-demolition options"] : selected.category === "Palmistry" ? ["Major palm lines and mounts", "Traditional interpretation and your questions", "A considered discussion, without guaranteed predictions"] : selected.category === "Pooja" || selected.category === "Katha" ? ["Purpose and traditional ritual process", "Materials, duration and arrangements", "Final scope and charges with Bhaishree"] : ["Your birth details and questions", "Traditional chart and planetary interpretation", "Optional spiritual practices without guarantees"]).map(item => <li key={item}>{item}</li>)}</ul></div></>
           )}
           <Button variant="gold" asChild>
             <Link
@@ -703,6 +722,22 @@ export function HomePage() {
 }
 export function ServicesPage() {
   return <Marketplace full />;
+}
+export function PalmReadingPage() {
+  const { selectService } = useContext(AppContext);
+  return <Shell title="Palm Reading"><ReadingExperience kind="palm" onSelect={selectService} /></Shell>;
+}
+export function FaceReadingPage() {
+  const { selectService } = useContext(AppContext);
+  return <Shell title="Face Reading"><ReadingExperience kind="face" onSelect={selectService} /></Shell>;
+}
+export function KundliPage() {
+  const { selectService } = useContext(AppContext);
+  return <Shell title="Kundli & Charts"><KundliExperience onSelect={selectService} /></Shell>;
+}
+export function VastuPage() {
+  const { selectService } = useContext(AppContext);
+  return <Shell title="Vastu Shastra"><VastuExperience onSelect={selectService} /></Shell>;
 }
 export function ConsultPage() {
   const { addBooking, selectedService, selectService } = useContext(AppContext);
