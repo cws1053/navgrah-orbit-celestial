@@ -8,3 +8,5 @@
 - [x] Verify updated browsing and demo bookings on desktop and mobile.
 - [x] Add category icons and restore dominant navy-and-gold styling with small white supporting backgrounds.
 - [x] Verify category filtering and color readability across screen sizes.
+- [ ] Select and apply gentle breathing-glow interactions with a white background and prominent navy-and-gold elements.
+- [ ] Verify the selected motion treatment and reduced-motion alternative.
