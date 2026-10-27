@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -237,7 +237,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
           <nav className="category-rail" aria-label="Service categories">
             {categories.map(({ value, label, icon: CategoryIcon, to, hash }) => to ? (
               <Button key={value} variant="navigation" asChild>
-                <Link to={to} hash={hash}>
+                <Link to={to} {...(hash ? { hash } : {})}>
                   <span className="category-icon"><CategoryIcon aria-hidden="true" /></span>
                   <span>{label}</span>
                 </Link>
@@ -517,7 +517,7 @@ function ExpertBanner() {
 
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
-  const navigate = useNavigate();
+
   const [panchang, setPanchang] = useState(false);
   const local = useLocalSky();
   const [budget, setBudget] = useState(false);
