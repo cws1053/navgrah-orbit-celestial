@@ -51,7 +51,7 @@ export function skyFor(date: Date, c: Coords) {
   const illum = SunCalc.getMoonIllumination(date);
   return {
     sunrise: fmtTime(s.sunrise), sunset: fmtTime(s.sunset),
-    moonrise: fmtTime(m.rise), moonset: fmtTime(m.set),
+    moonrise: fmtTime(m.rise ?? undefined), moonset: fmtTime(m.set ?? undefined),
     sunriseMin: rise, sunsetMin: set,
     rahu: range(rahuSeg[wd] ?? 0), yamaganda: range(yamaSeg[wd] ?? 0), gulika: range(gulikaSeg[wd] ?? 0),
     abhijit: `${fmtMin(noon - muhurta / 2)} – ${fmtMin(noon + muhurta / 2)}`,
