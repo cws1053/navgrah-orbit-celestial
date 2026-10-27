@@ -117,7 +117,7 @@ function ToolBody({ tool }: { tool: Tool }) {
 export function FreeTools({ onSelect }: Props) {
   const [open, setOpen] = useState<Tool | null>(null);
   const [all, setAll] = useState(false);
-  const shown = all ? tools : tools.slice(0, 12);
+  const shown = all ? tools : tools.slice(0, 9);
   return <section className="orbit-section" aria-labelledby="free-tools-title">
     <div className="orbit-section-title"><div><span className="eyebrow">100% FREE</span><h2 id="free-tools-title">Free horoscope & astrology tools</h2></div><span className="orbit-caption">{tools.length} tools · no sign-up</span></div>
     <div className="free-grid">{shown.map(t => {
