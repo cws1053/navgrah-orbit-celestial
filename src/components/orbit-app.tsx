@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -32,6 +32,7 @@ import {
   ShieldCheck,
   MapPin,
   LogOut,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -42,7 +43,7 @@ import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
-import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
+import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, MuhuratCountdown, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
@@ -234,7 +235,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             </div>
           </div>
         )}
-        {browsing && (
+        {path === "/services" && (
           <nav className="category-rail" aria-label="Service categories">
             {categories.map(({ value, label, icon: CategoryIcon }) => (
               <Button
@@ -509,9 +510,64 @@ function ExpertBanner() {
   );
 }
 
+type OrbitRoute = "/services" | "/kundli" | "/palm-reading" | "/face-reading" | "/vastu" | "/muhurat";
+
+const chipClass = (active: boolean) => `orbit-chip${active ? " orbit-chip-active" : ""}`;
+
+/** Slim pill that filters the marketplace by category. */
+function FilterChip({ label, icon: Icon, value }: { label: string; icon: LucideIcon; value: string }) {
+  const { category, setCategory, search, setSearch } = useContext(AppContext);
+  const active = category === value && !search;
+  return (
+    <Button
+      variant="navigation"
+      className={chipClass(active)}
+      aria-pressed={active}
+      onClick={() => {
+        setCategory(value);
+        setSearch("");
+      }}
+    >
+      <Icon aria-hidden="true" />
+      {label}
+    </Button>
+  );
+}
+
+/** Slim pill that searches the catalogue for one topic. */
+function SearchChip({ label, icon: Icon, term }: { label: string; icon: LucideIcon; term: string }) {
+  const { search, setSearch, setCategory } = useContext(AppContext);
+  const active = search.toLowerCase() === term;
+  return (
+    <Button
+      variant="navigation"
+      className={chipClass(active)}
+      aria-pressed={active}
+      onClick={() => {
+        setCategory("All");
+        setSearch(active ? "" : term);
+      }}
+    >
+      <Icon aria-hidden="true" />
+      {label}
+    </Button>
+  );
+}
+
+/** Slim pill that opens one of the dedicated tools. */
+function RouteChip<T extends OrbitRoute>({ to, label, icon: Icon }: { to: T; label: string; icon: LucideIcon }) {
+  return (
+    <Button variant="navigation" className="orbit-chip" asChild>
+      <Link to={to}>
+        <Icon aria-hidden="true" />
+        {label}
+      </Link>
+    </Button>
+  );
+}
+
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
-  const navigate = useNavigate();
   const [panchang, setPanchang] = useState(false);
   const local = useLocalSky();
   const [budget, setBudget] = useState(false);
@@ -557,70 +613,25 @@ function Marketplace({ full = false }: { full?: boolean }) {
         </Button>
       </div>
       )}
-      {home && (
-        <nav className="orbit-shortcuts" aria-label="Home shortcuts">
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/services">
-              <Grid2X2 aria-hidden="true" />
-              <span>
-                <b>All Services</b>
-                <small>Poojas, consultations, gems</small>
-              </span>
-            </Link>
-          </Button>
-          <Button
-            variant="celestial"
-            className="orbit-shortcut"
-            onClick={() => {
-              setCategory("Astrology");
-              setSearch("");
-              navigate({ to: "/services" });
-            }}
-          >
-            <Sparkles aria-hidden="true" />
-            <span>
-              <b>Astrology</b>
-              <small>Kundli, horoscope, doshas</small>
-            </span>
-          </Button>
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/muhurat">
-              <Sun aria-hidden="true" />
-              <span>
-                <b>Pandit's Daily Desk</b>
-                <small>Muhurat, kaal, panchang</small>
-              </span>
-            </Link>
-          </Button>
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/muhurat">
-              <CalendarDays aria-hidden="true" />
-              <span>
-                <b>Festivals &amp; Events</b>
-                <small>Dates, reminders, sharing</small>
-              </span>
-            </Link>
-          </Button>
+      {!full && (
+        <nav className="orbit-chips" aria-label="Quick browse">
+          <RouteChip to="/services" label="All services" icon={Grid2X2} />
+          <FilterChip label="Astrology" icon={Sparkles} value="Astrology" />
+          <RouteChip to="/kundli" label="Kundli & charts" icon={OrbitIcon} />
+          <SearchChip label="Horoscope" icon={Moon} term="horoscope" />
+          <FilterChip label="Pooja & hawan" icon={Flower2} value="Pooja" />
+          <RouteChip to="/vastu" label="Vastu shastra" icon={Compass} />
+          <RouteChip to="/palm-reading" label="Palm reading" icon={Hand} />
+          <RouteChip to="/face-reading" label="Face reading" icon={ScanFace} />
+          <SearchChip label="Gems" icon={Gem} term="gem" />
+          <SearchChip label="Rudraksha" icon={CircleDot} term="rudraksha" />
+          <FilterChip label="Daily panchang" icon={Sun} value="Panchang" />
+          <RouteChip to="/muhurat" label="Muhurat & kaal" icon={Clock3} />
+          <FilterChip label="Bhagwad katha" icon={MessagesSquare} value="Katha" />
+          <RouteChip to="/muhurat" label="Festivals" icon={CalendarDays} />
         </nav>
       )}
-      {home && (
-        <div className="panchang-strip" aria-label="Today's muhurat at a glance">
-          <span className="panchang-date">
-            <Sun /> {local.sky ? local.sky.tithi : "Today"}
-          </span>
-          <span>
-            Nakshatra: <strong>{local.sky?.nakshatra ?? "—"}</strong>
-          </span>
-          <span className="strip-nakshatra">
-            Moon in <strong>{local.sky?.rashi.split(" ")[0] ?? "—"}</strong>
-          </span>
-          <Button variant="celestial" asChild>
-            <Link to="/muhurat">
-              Abhijit Muhurat: {local.sky?.abhijit ?? "—"} <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      )}
+      {home && <MuhuratCountdown />}
       {home && <FreeTools onSelect={selectService} />}
       {full && <ExpertBanner />}
       {full && <ExploreLinks />}
