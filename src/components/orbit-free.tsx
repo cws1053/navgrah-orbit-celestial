@@ -157,17 +157,21 @@ export function FestivalStrip() {
     <p className="orbit-caption">Dates follow the common North Indian calendar; regional observance can differ by a day.</p></section>;
 }
 
-export function BrahminDaily({ onSelect }: Props) {
+export type LocalTimes = { sunriseMin: number; sunsetMin: number; rahu: string; yamaganda: string; gulika: string; abhijit: string; brahma: string };
+export function BrahminDaily({ onSelect, local }: Props & { local?: LocalTimes | null }) {
   const day = useSpiritualDay();
-  const now = useIstMinutes();
-  const wd = day ? (day.index + 4) % 7 : 0;
-  const sunrise = 6 * 60 + 30, sunset = 17 * 60 + 50, slot = (sunset - sunrise) / 8, horaLen = (sunset - sunrise) / 12;
+  const ist = useIstMinutes();
+  const [deviceNow, setDeviceNow] = useState<number | null>(null);
+  useEffect(() => { const r = () => { const d = new Date(); setDeviceNow(d.getHours() * 60 + d.getMinutes()); }; r(); const t = window.setInterval(r, 60000); return () => window.clearInterval(t); }, []);
+  const now = local ? deviceNow : ist;
+  const wd = local ? new Date().getDay() : day ? (day.index + 4) % 7 : 0;
+  const sunrise = local?.sunriseMin ?? 6 * 60 + 30, sunset = local?.sunsetMin ?? 17 * 60 + 50, slot = (sunset - sunrise) / 8, horaLen = (sunset - sunrise) / 12;
   const chog = Array.from({ length: 8 }, (_, i) => ({ name: choghadiyaCycle[((choghadiyaStart[wd] ?? 0) + i) % 7] ?? "", from: sunrise + i * slot, to: sunrise + (i + 1) * slot }));
   const horas = Array.from({ length: 12 }, (_, i) => ({ lord: horaOrder[((horaStart[wd] ?? 0) + i) % 7] ?? "", from: sunrise + i * horaLen, to: sunrise + (i + 1) * horaLen }));
   const active = (f: number, t: number) => now !== null && now >= f && now < t;
   return <section className="orbit-section" aria-labelledby="pandit-title">
     <div className="orbit-section-title"><div><span className="eyebrow">PANDIT'S DAILY DESK</span><h2 id="pandit-title">Muhurat, Choghadiya & Hora</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{weekdays[wd]}</span></div>
-    <div className="free-kaal">{[{ l: "Rahu Kaal", v: rahu[wd] }, { l: "Yamaganda", v: yamaganda[wd] }, { l: "Gulika Kaal", v: gulika[wd] }, { l: "Abhijit Muhurat", v: "11:47 AM – 12:33 PM" }, { l: "Brahma Muhurat", v: "4:54 – 5:42 AM" }].map(k => <article key={k.l} className={k.l.includes("Muhurat") ? "free-good" : ""}><ShieldAlert aria-hidden="true" /><small>{k.l}</small><strong>{k.v}</strong></article>)}</div>
+    <div className="free-kaal">{[{ l: "Rahu Kaal", v: local?.rahu ?? rahu[wd] }, { l: "Yamaganda", v: local?.yamaganda ?? yamaganda[wd] }, { l: "Gulika Kaal", v: local?.gulika ?? gulika[wd] }, { l: "Abhijit Muhurat", v: local?.abhijit ?? "11:47 AM – 12:33 PM" }, { l: "Brahma Muhurat", v: local?.brahma ?? "4:54 – 5:42 AM" }].map(k => <article key={k.l} className={k.l.includes("Muhurat") ? "free-good" : ""}><ShieldAlert aria-hidden="true" /><small>{k.l}</small><strong>{k.v}</strong></article>)}</div>
     <h3 className="free-sub">Day Choghadiya</h3>
     <div className="free-chog">{chog.map((c, i) => <div key={i} className={`${goodChoghadiya.includes(c.name) ? "free-good" : "free-avoid"}${active(c.from, c.to) ? " free-now" : ""}`}><strong>{c.name}</strong><small>{fmt(c.from)} – {fmt(c.to)}</small>{active(c.from, c.to) && <em>NOW</em>}</div>)}</div>
     <h3 className="free-sub">Planetary Hora</h3>
