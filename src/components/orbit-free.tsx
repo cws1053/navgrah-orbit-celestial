@@ -138,6 +138,35 @@ export function FreeTools({ onSelect }: Props) {
   </section>;
 }
 
+// The Astrology shortcut: every free tool explained in a detailed 2-column card.
+export function AstrologyTools({ onSelect }: Props) {
+  const [open, setOpen] = useState<Tool | null>(null);
+  const kindOf = (t: Tool) => (t.calc ? "Try it now" : t.to ? "Open guide" : "Know more");
+  return <section className="orbit-section" aria-labelledby="astro-tools-title">
+    <div className="orbit-section-title"><div><span className="eyebrow">FREE &amp; OPEN TO ALL</span><h2 id="astro-tools-title">All free horoscope &amp; astrology tools</h2></div><span className="orbit-caption">{tools.length} tools · no sign-up</span></div>
+    <div className="astro-grid">{tools.map(t => {
+      const Icon = t.icon;
+      const inner = <>
+        <span className="astro-card-top"><span className="astro-icon"><Icon aria-hidden="true" /></span><span className="astro-kind">{t.calc ? "Calculator" : t.to ? "Guide" : "Reading guide"}</span></span>
+        <strong>{t.name}</strong>
+        <span className="astro-about">{t.about}</span>
+        <span className="astro-foot"><em>FREE</em><span>{kindOf(t)}<ArrowRight /></span></span>
+      </>;
+      return t.to
+        ? <Button key={t.name} variant="navigation" asChild className="astro-card"><Link to={t.to}>{inner}</Link></Button>
+        : <Button key={t.name} variant="navigation" className="astro-card" onClick={() => setOpen(t)}>{inner}</Button>;
+    })}</div>
+    <p className="orbit-caption orbit-daily-note">Free educational guides · Traditional information and sample timings, not a personal reading or live calculation.</p>
+    <Dialog open={!!open} onOpenChange={o => !o && setOpen(null)}>
+      <DialogContent>
+        {open && <><DialogTitle>{open.name}</DialogTitle><DialogDescription>{open.about}</DialogDescription><ToolBody tool={open} />
+          <p className="orbit-caption">Free educational guide · Traditional information, not a personal reading.</p>
+          <Button variant="gold" asChild><Link to="/consult" onClick={() => { onSelect("Personalized Astrology"); setOpen(null); }}>Ask Bhaishree personally <ArrowRight /></Link></Button></>}
+      </DialogContent>
+    </Dialog>
+  </section>;
+}
+
 const periods = ["Daily", "Weekly", "Monthly", "Yearly"] as const;
 const periodLines: Record<(typeof periods)[number], string[]> = {
   Daily: [],
