@@ -170,7 +170,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
   return (
     <div className="app-shell">
       <div className="workspace">
-        <header className={`market-header${browsing && bottomNavHidden ? " market-header-compact" : ""}`}>
+        <header className={`market-header${browsing ? " market-header-merged" : ""}${browsing && bottomNavHidden ? " market-header-compact" : ""}`}>
           <Logo />
           {!browsing && <span className="header-page-title">{title}</span>}
           <nav className="header-navigation" aria-label="Main navigation">
