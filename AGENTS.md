@@ -18,3 +18,4 @@
 - Keep detailed discovery and reading tools in the browser-safe orbit-features module, with route wrappers in orbit-app passing the shared booking selection; this avoids circular imports and preserves booking handoffs.
 - Keep photo previews local and revoke object URLs; Kundli charts are explicitly fixed educational samples, not calculated readings, so the prototype never implies analysis it does not perform.
 - Derive daily home content from the India calendar date after hydration and refresh it while open; label rotating horoscope copy as editorial samples rather than live astronomical forecasts.
+- Keep free tools and the pandit daily desk in the browser-safe orbit-free module (no imports from other orbit modules); timings are approximate weekday tables, not live calculations.
