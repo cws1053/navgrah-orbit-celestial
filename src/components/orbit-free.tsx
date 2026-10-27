@@ -151,10 +151,51 @@ export function PeriodHoroscope({ sign, signName }: { sign: number; signName: st
     {p !== "Daily" && <div className="free-result" aria-live="polite"><strong>{signName} · {p} horoscope</strong><p>{periodLines[p][sign % 3]} {periodLines[p][(sign + 1) % 3]}</p></div>}</>;
 }
 
-export function FestivalStrip() {
-  return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS</span><h2 id="festival-title">Vrat & festival calendar</h2></div></div>
-    <div className="free-festivals">{festivals.map(f => <article key={f.name}><Flower2 aria-hidden="true" /><strong>{f.name}</strong><small>{f.date}</small></article>)}</div>
-    <p className="orbit-caption">Dates follow the common North Indian calendar; regional observance can differ by a day.</p></section>;
+// Approximate key muhurat in IST for each festival (moonrise for Karva Chauth is recalculated locally when available).
+export const festivalEvents = [
+  { name: "Karva Chauth · Moonrise", iso: "2026-10-29T20:15:00+05:30", mins: 60, note: "Moon darshan and arghya, then break the fast.", moon: true },
+  { name: "Dhanteras Puja", iso: "2026-11-06T18:05:00+05:30", mins: 90, note: "Pradosh kaal puja of Dhanvantari, Kubera and Lakshmi." },
+  { name: "Narak Chaturdashi · Abhyang Snan", iso: "2026-11-07T05:10:00+05:30", mins: 75, note: "Pre-dawn oil bath and Yama deepam." },
+  { name: "Diwali · Lakshmi Puja", iso: "2026-11-08T17:55:00+05:30", mins: 120, note: "Pradosh kaal with Sthir Lagna for Lakshmi–Ganesh puja." },
+  { name: "Govardhan Puja", iso: "2026-11-09T06:35:00+05:30", mins: 120, note: "Morning Annakut and Govardhan parikrama." },
+  { name: "Bhai Dooj", iso: "2026-11-10T13:10:00+05:30", mins: 135, note: "Afternoon tilak muhurat for brothers." },
+  { name: "Chhath Puja · Sandhya Arghya", iso: "2026-11-15T17:25:00+05:30", mins: 30, note: "Evening arghya to the setting Sun." },
+  { name: "Dev Uthani Ekadashi", iso: "2026-11-20T06:40:00+05:30", mins: 120, note: "Tulsi vivah and Vishnu prabodhan." },
+  { name: "Kartik Purnima", iso: "2026-11-24T05:00:00+05:30", mins: 120, note: "Sacred bath and Dev Deepawali lamps." },
+];
+type FestivalEvent = (typeof festivalEvents)[number];
+const icsStamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+function eventStart(e: FestivalEvent, moonrise?: (d: Date) => Date | undefined) {
+  const base = new Date(e.iso);
+  if (e.moon && moonrise) { const r = moonrise(new Date(base.getTime() - 6 * 3600000)); if (r && Math.abs(r.getTime() - base.getTime()) < 6 * 3600000) return r; }
+  return base;
+}
+function downloadIcs(e: FestivalEvent, start: Date) {
+  const end = new Date(start.getTime() + e.mins * 60000);
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Navgrah Orbit//Muhurat//EN", "BEGIN:VEVENT", `UID:${icsStamp(start)}-${e.name.length}@navgrah-orbit`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`, `SUMMARY:${e.name}`, `DESCRIPTION:${e.note} Approximate muhurat — confirm with Bhaishree.`, "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${e.name} in 1 hour`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  const a = document.createElement("a"); a.href = url; a.download = `${e.name.split(" ·")[0]?.replace(/\s+/g, "-").toLowerCase()}.ics`; a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const googleLink = (e: FestivalEvent, start: Date) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.name)}&dates=${icsStamp(start)}/${icsStamp(new Date(start.getTime() + e.mins * 60000))}&details=${encodeURIComponent(e.note)}`;
+const when = (d: Date) => d.toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+export function FestivalStrip({ moonrise }: { moonrise?: (d: Date) => Date | undefined }) {
+  const [ready, setReady] = useState(false);
+  const [msg, setMsg] = useState("");
+  useEffect(() => setReady(true), []);
+  const share = async (e: FestivalEvent, start: Date) => {
+    const text = `${e.name} — ${when(start)}. ${e.note} (via Navgrah Orbit)`;
+    try { if (navigator.share) await navigator.share({ title: e.name, text }); else { await navigator.clipboard.writeText(text); setMsg("Muhurat details copied — paste to share."); } } catch { /* cancelled */ }
+  };
+  return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS & MUHURAT</span><h2 id="festival-title">Add to your calendar</h2></div><span className="orbit-caption"><CalendarDays aria-hidden="true" />Reminder 1 hour before</span></div>
+    <div className="fest-list">{festivalEvents.map(e => {
+      const start = ready ? eventStart(e, moonrise) : new Date(e.iso);
+      return <article key={e.name}><Flower2 aria-hidden="true" /><div><strong>{e.name}</strong><small>{ready ? when(start) : e.iso.slice(0, 10)}{e.moon && " · at your location"}</small><p>{e.note}</p></div>
+        <div className="fest-actions"><Button variant="gold" size="sm" onClick={() => downloadIcs(e, start)}>Add + remind</Button><Button variant="celestial" size="sm" asChild><a href={googleLink(e, start)} target="_blank" rel="noreferrer">Google</a></Button><Button variant="celestial" size="sm" onClick={() => share(e, start)}>Share</Button></div></article>;
+    })}</div>
+    {msg && <p className="orbit-caption" role="status">{msg}</p>}
+    <p className="orbit-caption">"Add + remind" works with iPhone, Android, Outlook and other calendars and sets an alert 1 hour before. Times are approximate (IST); regional observance can differ by a day.</p></section>;
 }
 
 export type LocalTimes = { sunriseMin: number; sunsetMin: number; rahu: string; yamaganda: string; gulika: string; abhijit: string; brahma: string };
