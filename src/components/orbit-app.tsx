@@ -607,67 +607,8 @@ function Marketplace({ full = false }: { full?: boolean }) {
     setShort(false);
     setSort("featured");
   };
-  return (
-    <Shell title={full ? "Services & Pooja" : "Home"}>
-      {!home && (
-      <div className="panchang-strip">
-        <span className="panchang-date">
-          <Sun /> Thursday, 8 Oct 2026
-        </span>
-        <span>
-          Tithi: <strong>Krishna Trayodashi</strong>
-        </span>
-        <span className="strip-nakshatra">
-          Nakshatra: <strong>Purva Phalguni</strong>
-        </span>
-        <Button variant="celestial" onClick={() => setPanchang(true)}>
-          Abhijit Muhurat: 11:58 AM – 12:45 PM <ChevronRight />
-        </Button>
-      </div>
-      )}
-      {home && (
-        <div className="panchang-strip" aria-label="Today's muhurat at a glance">
-          <span className="panchang-date">
-            <Sun /> {local.sky ? local.sky.tithi : "Today"}
-          </span>
-          <span>
-            Nakshatra: <strong>{local.sky?.nakshatra ?? "—"}</strong>
-          </span>
-          <span className="strip-nakshatra">
-            Moon in <strong>{local.sky?.rashi.split(" ")[0] ?? "—"}</strong>
-          </span>
-          <Button variant="celestial" asChild>
-            <Link to="/muhurat">
-              Abhijit Muhurat: {local.sky?.abhijit ?? "—"} <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      )}
-      {home && <FreeTools onSelect={selectService} />}
-      {full && <ExpertBanner />}
-      {full && <ExploreLinks />}
-      {full && (
-        <div className="primary-services">
-          {[
-            ["Bhagwad Katha", "Katha"],
-            ["VASTU Consultation", "Vastu"],
-            ["ALL RELIGIOUS POOJA", "Pooja"],
-          ].map(([label, c]) => (
-            <Button
-              variant="celestial"
-              key={label}
-              onClick={() => {
-                setCategory(c ?? "All");
-                setSearch("");
-              }}
-            >
-              <Flower2 />
-              {label}
-              <ChevronRight />
-            </Button>
-          ))}
-        </div>
-      )}
+  const servicesBlock = (
+    <>
       <div className="market-filterbar">
         <div className="market-filters">
           <Button
@@ -749,6 +690,70 @@ function Marketplace({ full = false }: { full?: boolean }) {
           </Button>
         </div>
       )}
+    </>
+  );
+  return (
+    <Shell title={full ? "Services & Pooja" : "Home"}>
+      {!home && (
+      <div className="panchang-strip">
+        <span className="panchang-date">
+          <Sun /> Thursday, 8 Oct 2026
+        </span>
+        <span>
+          Tithi: <strong>Krishna Trayodashi</strong>
+        </span>
+        <span className="strip-nakshatra">
+          Nakshatra: <strong>Purva Phalguni</strong>
+        </span>
+        <Button variant="celestial" onClick={() => setPanchang(true)}>
+          Abhijit Muhurat: 11:58 AM – 12:45 PM <ChevronRight />
+        </Button>
+      </div>
+      )}
+      {home && (
+        <div className="panchang-strip" aria-label="Today's muhurat at a glance">
+          <span className="panchang-date">
+            <Sun /> {local.sky ? local.sky.tithi : "Today"}
+          </span>
+          <span>
+            Nakshatra: <strong>{local.sky?.nakshatra ?? "—"}</strong>
+          </span>
+          <span className="strip-nakshatra">
+            Moon in <strong>{local.sky?.rashi.split(" ")[0] ?? "—"}</strong>
+          </span>
+          <Button variant="celestial" asChild>
+            <Link to="/muhurat">
+              Abhijit Muhurat: {local.sky?.abhijit ?? "—"} <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      )}
+      {home && <FreeTools onSelect={selectService} />}
+      {full && <ExpertBanner />}
+      {full && <ExploreLinks />}
+      {full && (
+        <div className="primary-services">
+          {[
+            ["Bhagwad Katha", "Katha"],
+            ["VASTU Consultation", "Vastu"],
+            ["ALL RELIGIOUS POOJA", "Pooja"],
+          ].map(([label, c]) => (
+            <Button
+              variant="celestial"
+              key={label}
+              onClick={() => {
+                setCategory(c ?? "All");
+                setSearch("");
+              }}
+            >
+              <Flower2 />
+              {label}
+              <ChevronRight />
+            </Button>
+          ))}
+        </div>
+      )}
+      {!home && servicesBlock}
       {home && (
         <>
           <nav className="quick-menu" aria-label="Quick tools">
@@ -772,6 +777,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <FestivalStrip moonrise={(d) => moonriseOn(d, local.coords)} />
           <BlogTeaser />
           <HomeFeatureServices onBook={setSelected} />
+          {servicesBlock}
         </>
       )}
       <p className="demo-note">
