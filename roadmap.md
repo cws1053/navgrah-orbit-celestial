@@ -18,4 +18,4 @@
 - [x] Add Kundli chart explorer and Vastu topic and direction explorer.
 - [x] Verify new screens, browsing, demo booking handoffs and mobile layouts.
 - [x] Add today's zodiac predictions and Sanskrit mantras with expandable meanings on home.
-- [x] Verify sign switching, mantra meanings and page layout.
+- [x] Verify sign switching, mantra meanings and page layout.- [x] Add free astrology tools, period horoscopes, festivals, pandit daily desk (muhurat, choghadiya, hora) and new bottom menu.

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Upload, X, Hand, ScanFace, Orbit, Compass, Check, ShieldCheck, Sparkles, House, BriefcaseBusiness, Heart, GraduationCap, ChevronDown, Sun, Flower2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PeriodHoroscope } from "@/components/orbit-free";
 import vastu from "@/assets/vastu.jpg";
 
 type BookingProps = { onSelect: (service: string) => void };
@@ -79,6 +80,7 @@ export function Discovery({ onSelect }: BookingProps) {
     <section className="orbit-section orbit-horoscope">
       <div className="orbit-section-title"><div><span className="eyebrow">YOUR DAILY HOROSCOPE</span><h2>Today's zodiac predictions</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{day ? `${day.label} · IST` : "Today · IST"}</span></div>
       <div className="orbit-signs" role="group" aria-label="Zodiac sign">{signs.map((s, i) => <Button key={s} variant="navigation" aria-label={s} aria-pressed={sign === i} onClick={() => setSign(i)} className={sign === i ? "orbit-selected" : ""}><span aria-hidden="true">{signGlyphs[i]}</span>{s}</Button>)}</div>
+      <PeriodHoroscope sign={sign} signName={signs[sign]} />
       <div className="orbit-reflection" aria-live="polite"><span className="orbit-zodiac-glyph" aria-hidden="true">{signGlyphs[sign]}</span><div><h3>{signs[sign]} · Today</h3><p>{dailyOutlooks[((day?.index ?? 0) + sign) % dailyOutlooks.length]} {reflections[sign]}</p></div><Button variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Personal guidance <ArrowRight /></Link></Button></div>
       <div className="orbit-prediction-grid">{[{ label: "Love & relationships", icon: Heart }, { label: "Career & focus", icon: BriefcaseBusiness }, { label: "Wellbeing & balance", icon: Flower2 }].map(({label, icon: Icon}, i) => <article key={label}><Icon aria-hidden="true" /><h3>{label}</h3><p>{zodiacDetails[sign]?.[i]}</p></article>)}</div>
       <p className="orbit-caption orbit-daily-note">Sample daily horoscope · Rotating editorial guidance for entertainment, not live planetary calculations or a personalized forecast.</p>
