@@ -1,0 +1,173 @@
+import { useEffect, useState, type ComponentType } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowRight, Orbit, Heart, HelpCircle, BriefcaseBusiness, BookOpen, CalendarRange, Baby, Globe2,
+  FileText, Languages, Hash, Star, Lightbulb, Gem, Flame, Clock, Sunrise, Compass, Hand, ScanFace,
+  Moon, Sparkles, Infinity as InfinityIcon, Sun, Flower2, Timer, CalendarDays, ShieldAlert, Gift,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { useSpiritualDay } from "@/components/orbit-features";
+
+type Props = { onSelect: (service: string) => void };
+type Tool = { name: string; icon: ComponentType<{ className?: string }>; about: string; to?: string; calc?: "numerology" | "love" | "baby" | "rahu" };
+
+const tools: Tool[] = [
+  { name: "Kundli (Birth Chart)", icon: Orbit, to: "/kundli", about: "Explore sample Vedic birth charts and divisional charts." },
+  { name: "Horoscope Matching", icon: Heart, to: "/kundli", about: "Ashtakoota 36-point Gun Milan guide." },
+  { name: "Ask a Question", icon: HelpCircle, about: "Write one clear question about career, family or health and Bhaishree can guide you in a consultation." },
+  { name: "Career Counselling", icon: BriefcaseBusiness, about: "The 10th house, its lord and the D10 chart traditionally describe profession and growth." },
+  { name: "Brihat Kundli", icon: BookOpen, to: "/kundli", about: "A detailed Kundli guide with planets, dashas and doshas." },
+  { name: "Horoscope 2026", icon: CalendarRange, about: "2026 brings Jupiter's movement through Gemini and Cancer — a year to learn, travel and rebuild routines. Sample guidance." },
+  { name: "Lal Kitab Horoscope", icon: BookOpen, about: "Lal Kitab offers simple traditional remedies such as feeding birds, donating and keeping silver with you." },
+  { name: "Sade Sati Report", icon: Moon, about: "Sade Sati is Saturn's 7½-year transit over the 12th, 1st and 2nd houses from your Moon sign. In 2026 it is traditionally active for Aquarius, Pisces and Aries Moon signs." },
+  { name: "Varshphal", icon: CalendarDays, about: "The annual solar-return chart, cast for the moment the Sun returns to its birth position each year." },
+  { name: "Baby Name Suggestion", icon: Baby, calc: "baby", about: "Traditional first syllables by Nakshatra." },
+  { name: "Gochar Phal", icon: Globe2, about: "Transit report: Saturn in Pisces, Rahu in Aquarius and Ketu in Leo through 2026 (traditional sidereal positions)." },
+  { name: "Life Report", icon: FileText, about: "A full reading of temperament, career, relationships and life phases from your chart." },
+  { name: "Hindi Kundli", icon: Languages, to: "/kundli", about: "हिन्दी में जन्म कुंडली मार्गदर्शन।" },
+  { name: "Numerology Calculator", icon: Hash, calc: "numerology", about: "Find your Mulank (root number) from your birth date." },
+  { name: "Love Horoscope", icon: Heart, calc: "love", about: "A light-hearted sign compatibility check." },
+  { name: "Learn Astrology", icon: Lightbulb, about: "Start with the 12 signs, 12 houses, 9 grahas and 27 Nakshatras — the four pillars of Jyotish." },
+  { name: "Gemstones Report", icon: Gem, about: "Ruby for Sun, Pearl for Moon, Red Coral for Mars, Emerald for Mercury, Yellow Sapphire for Jupiter, Diamond for Venus, Blue Sapphire for Saturn. Wear only after consultation." },
+  { name: "Mangal Dosha", icon: Flame, about: "Mars in the 1st, 4th, 7th, 8th or 12th house of the Lagna or Moon chart is traditionally called Manglik." },
+  { name: "Dasha Phal Analysis", icon: Timer, to: "/kundli", about: "Vimshottari Mahadasha and Antardasha guidance." },
+  { name: "Ascendant Calculator", icon: Sunrise, about: "Your Lagna changes about every two hours and needs exact birth time and place. Share them in a consultation." },
+  { name: "Today's Rahu Kaal", icon: Clock, calc: "rahu", about: "Approximate Rahu Kaal for today." },
+  { name: "Kaalsarp Dosha", icon: InfinityIcon, about: "When all seven planets fall between Rahu and Ketu, it is traditionally called Kaal Sarp Yoga. Remedies include puja at Trimbakeshwar." },
+  { name: "Vastu Guide", icon: Compass, to: "/vastu", about: "Directions, rooms and remedies." },
+  { name: "Palm Reading", icon: Hand, to: "/palm-reading", about: "Palm lines and mounts." },
+  { name: "Face Reading", icon: ScanFace, to: "/face-reading", about: "Samudrika Shastra." },
+  { name: "Celebrity Horoscope", icon: Star, about: "Famous charts are studied to learn how yogas work in real lives. Coming soon." },
+];
+
+const signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const nakshatraSyllables: [string, string][] = [["Ashwini", "Chu, Che, Cho, La"], ["Bharani", "Li, Lu, Le, Lo"], ["Krittika", "A, I, U, E"], ["Rohini", "O, Va, Vi, Vu"], ["Mrigashira", "Ve, Vo, Ka, Ki"], ["Ardra", "Ku, Gha, Na, Chha"], ["Punarvasu", "Ke, Ko, Ha, Hi"], ["Pushya", "Hu, He, Ho, Da"], ["Ashlesha", "Di, Du, De, Do"], ["Magha", "Ma, Mi, Mu, Me"], ["Purva Phalguni", "Mo, Ta, Ti, Tu"], ["Uttara Phalguni", "Te, To, Pa, Pi"], ["Hasta", "Pu, Sha, Na, Tha"], ["Chitra", "Pe, Po, Ra, Ri"], ["Swati", "Ru, Re, Ro, Ta"], ["Vishakha", "Ti, Tu, Te, To"], ["Anuradha", "Na, Ni, Nu, Ne"], ["Jyeshtha", "No, Ya, Yi, Yu"], ["Mula", "Ye, Yo, Bha, Bhi"], ["Purva Ashadha", "Bhu, Dha, Pha, Dha"], ["Uttara Ashadha", "Bhe, Bho, Ja, Ji"], ["Shravana", "Ju, Je, Jo, Gha"], ["Dhanishta", "Ga, Gi, Gu, Ge"], ["Shatabhisha", "Go, Sa, Si, Su"], ["Purva Bhadrapada", "Se, So, Da, Di"], ["Uttara Bhadrapada", "Du, Tha, Jha, Da"], ["Revati", "De, Do, Cha, Chi"]];
+const numberMeaning = ["", "Sun · Leadership and independence", "Moon · Sensitivity and care", "Jupiter · Wisdom and teaching", "Rahu · Original, unconventional thinking", "Mercury · Communication and business", "Venus · Beauty, harmony and family", "Ketu · Spiritual insight", "Saturn · Patience and discipline", "Mars · Courage and energy"];
+
+// Weekday tables (0 = Sunday), traditional 1½-hour segments from a 6:00 AM sunrise.
+const rahu = ["4:30 – 6:00 PM", "7:30 – 9:00 AM", "3:00 – 4:30 PM", "12:00 – 1:30 PM", "1:30 – 3:00 PM", "10:30 AM – 12:00 PM", "9:00 – 10:30 AM"];
+const yamaganda = ["12:00 – 1:30 PM", "10:30 AM – 12:00 PM", "9:00 – 10:30 AM", "7:30 – 9:00 AM", "6:00 – 7:30 AM", "3:00 – 4:30 PM", "1:30 – 3:00 PM"];
+const gulika = ["3:00 – 4:30 PM", "1:30 – 3:00 PM", "12:00 – 1:30 PM", "10:30 AM – 12:00 PM", "9:00 – 10:30 AM", "7:30 – 9:00 AM", "6:00 – 7:30 AM"];
+const weekdays = ["Sunday · Ravivar", "Monday · Somvar", "Tuesday · Mangalvar", "Wednesday · Budhvar", "Thursday · Guruvar", "Friday · Shukravar", "Saturday · Shanivar"];
+const choghadiyaCycle = ["Udveg", "Char", "Labh", "Amrit", "Kaal", "Shubh", "Rog"];
+const choghadiyaStart = [0, 3, 6, 2, 5, 1, 4];
+const goodChoghadiya = ["Amrit", "Shubh", "Labh", "Char"];
+const horaOrder = ["Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter", "Mars"];
+const horaStart = [0, 3, 6, 2, 5, 1, 4];
+const vratByDay = ["Surya puja · offer water to the Sun", "Somvar vrat · Shiva abhishek", "Hanuman Chalisa · Mangal shanti", "Ganesh puja · green offerings", "Guruvar vrat · Vishnu & Brihaspati", "Lakshmi puja · white sweets", "Shani puja · mustard-oil lamp"];
+const festivals = [
+  { name: "Karva Chauth", date: "29 Oct 2026" }, { name: "Dhanteras", date: "6 Nov 2026" }, { name: "Narak Chaturdashi", date: "7 Nov 2026" },
+  { name: "Diwali · Lakshmi Puja", date: "8 Nov 2026" }, { name: "Govardhan Puja", date: "9 Nov 2026" }, { name: "Bhai Dooj", date: "10 Nov 2026" },
+  { name: "Chhath Puja", date: "15 Nov 2026" }, { name: "Dev Uthani Ekadashi", date: "20 Nov 2026" }, { name: "Kartik Purnima", date: "24 Nov 2026" },
+];
+const muhurats = [
+  { name: "Vivah (marriage)", icon: Heart, dates: "21, 22, 25, 26 Nov · 2, 3, 4 Dec 2026" },
+  { name: "Griha Pravesh", icon: Flower2, dates: "21, 25 Nov · 3, 9 Dec 2026" },
+  { name: "Vehicle purchase", icon: Sparkles, dates: "30 Oct · 6, 13, 20 Nov 2026" },
+  { name: "Property purchase", icon: Compass, dates: "6, 13 Nov · 4 Dec 2026" },
+  { name: "Mundan sanskar", icon: Baby, dates: "23, 26 Nov · 2 Dec 2026" },
+  { name: "Naamkaran", icon: Gift, dates: "29 Oct · 5, 12, 23 Nov 2026" },
+];
+
+const fmt = (mins: number) => { const h = Math.floor(mins / 60) % 24, m = Math.round(mins % 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+
+function useIstMinutes() {
+  const [mins, setMins] = useState<number | null>(null);
+  useEffect(() => {
+    const read = () => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()); setMins(Number(p.find(x => x.type === "hour")?.value) * 60 + Number(p.find(x => x.type === "minute")?.value)); };
+    read(); const t = window.setInterval(read, 60000); return () => window.clearInterval(t);
+  }, []);
+  return mins;
+}
+
+function ToolBody({ tool }: { tool: Tool }) {
+  const [date, setDate] = useState("");
+  const [a, setA] = useState(0);
+  const [b, setB] = useState(6);
+  const [nak, setNak] = useState(0);
+  const day = useSpiritualDay();
+  if (tool.calc === "numerology") {
+    const digits = date.replace(/\D/g, "").slice(-2);
+    let n = digits ? Number(digits) : 0;
+    while (n > 9) n = String(n).split("").reduce((s, d) => s + Number(d), 0);
+    return <div className="free-calc"><label>Birth date<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>{n > 0 && <div className="free-result"><strong>Mulank {n}</strong><p>{numberMeaning[n]}</p></div>}</div>;
+  }
+  if (tool.calc === "love") {
+    const score = 55 + (((a * 7 + b * 5 + Math.abs(a - b) * 3) % 9) * 5);
+    return <div className="free-calc"><div className="free-calc-row"><label>Your sign<select value={a} onChange={e => setA(Number(e.target.value))}>{signs.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label><label>Partner's sign<select value={b} onChange={e => setB(Number(e.target.value))}>{signs.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label></div><div className="free-result"><strong>{score}% harmony</strong><p>{signs[a]} & {signs[b]} · For fun only. Real matching uses full Kundli Gun Milan.</p></div></div>;
+  }
+  if (tool.calc === "baby") {
+    return <div className="free-calc"><label>Baby's Nakshatra<select value={nak} onChange={e => setNak(Number(e.target.value))}>{nakshatraSyllables.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select></label><div className="free-result"><strong>{nakshatraSyllables[nak][1]}</strong><p>Traditional starting syllables for a name.</p></div></div>;
+  }
+  if (tool.calc === "rahu") {
+    const wd = day ? (day.index + 4) % 7 : 0;
+    return <div className="free-result"><strong>{rahu[wd]}</strong><p>{weekdays[wd]} · approximate, from a 6:00 AM sunrise. Local times vary with your city.</p></div>;
+  }
+  return null;
+}
+
+export function FreeTools({ onSelect }: Props) {
+  const [open, setOpen] = useState<Tool | null>(null);
+  const [all, setAll] = useState(false);
+  const shown = all ? tools : tools.slice(0, 12);
+  return <section className="orbit-section" aria-labelledby="free-tools-title">
+    <div className="orbit-section-title"><div><span className="eyebrow">100% FREE</span><h2 id="free-tools-title">Free horoscope & astrology tools</h2></div><span className="orbit-caption">{tools.length} tools · no sign-up</span></div>
+    <div className="free-grid">{shown.map(t => {
+      const Icon = t.icon;
+      const inner = <><span className="free-icon"><Icon /></span><span>{t.name}</span><em>FREE</em></>;
+      return t.to
+        ? <Button key={t.name} variant="navigation" asChild className="free-tile"><Link to={t.to}>{inner}</Link></Button>
+        : <Button key={t.name} variant="navigation" className="free-tile" onClick={() => setOpen(t)}>{inner}</Button>;
+    })}</div>
+    <div className="free-more"><Button variant="celestial" onClick={() => setAll(!all)}>{all ? "Show fewer tools" : `View all ${tools.length} free tools`}<ArrowRight /></Button></div>
+    <Dialog open={!!open} onOpenChange={o => !o && setOpen(null)}>
+      <DialogContent>
+        {open && <><DialogTitle>{open.name}</DialogTitle><DialogDescription>{open.about}</DialogDescription><ToolBody tool={open} />
+          <p className="orbit-caption">Free educational guide · Traditional information, not a personal reading.</p>
+          <Button variant="gold" asChild><Link to="/consult" onClick={() => { onSelect("Personalized Astrology"); setOpen(null); }}>Ask Bhaishree personally <ArrowRight /></Link></Button></>}
+      </DialogContent>
+    </Dialog>
+  </section>;
+}
+
+const periods = ["Daily", "Weekly", "Monthly", "Yearly"] as const;
+const periodLines: Record<(typeof periods)[number], string[]> = {
+  Daily: [],
+  Weekly: ["This week rewards planning early and finishing what you start.", "Midweek brings a helpful conversation; the weekend favours family.", "Keep spending modest this week and give time to health routines."],
+  Monthly: ["This month opens doors through people you already know.", "Work may feel busy in the first half; rest well in the second.", "A good month to start a spiritual practice or learning habit."],
+  Yearly: ["2026 is a year of steady growth — build slowly and keep promises.", "Relationships deepen when you lead with patience this year.", "Travel, study and new skills are favoured in the second half."],
+};
+export function PeriodHoroscope({ sign, signName }: { sign: number; signName: string }) {
+  const [p, setP] = useState<(typeof periods)[number]>("Daily");
+  return <><div className="orbit-topic-tabs free-period-tabs" role="tablist" aria-label="Horoscope period">{periods.map(x => <Button key={x} role="tab" aria-selected={p === x} variant="celestial" className={p === x ? "orbit-selected" : ""} onClick={() => setP(x)}>{x}</Button>)}</div>
+    {p !== "Daily" && <div className="free-result" aria-live="polite"><strong>{signName} · {p} horoscope</strong><p>{periodLines[p][sign % 3]} {periodLines[p][(sign + 1) % 3]}</p></div>}</>;
+}
+
+export function FestivalStrip() {
+  return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS</span><h2 id="festival-title">Vrat & festival calendar</h2></div></div>
+    <div className="free-festivals">{festivals.map(f => <article key={f.name}><Flower2 aria-hidden="true" /><strong>{f.name}</strong><small>{f.date}</small></article>)}</div>
+    <p className="orbit-caption">Dates follow the common North Indian calendar; regional observance can differ by a day.</p></section>;
+}
+
+export function BrahminDaily({ onSelect }: Props) {
+  const day = useSpiritualDay();
+  const now = useIstMinutes();
+  const wd = day ? (day.index + 4) % 7 : 0;
+  const sunrise = 6 * 60 + 30, sunset = 17 * 60 + 50, slot = (sunset - sunrise) / 8, horaLen = (sunset - sunrise) / 12;
+  const chog = Array.from({ length: 8 }, (_, i) => ({ name: choghadiyaCycle[(choghadiyaStart[wd] + i) % 7], from: sunrise + i * slot, to: sunrise + (i + 1) * slot }));
+  const horas = Array.from({ length: 12 }, (_, i) => ({ lord: horaOrder[(horaStart[wd] + i) % 7], from: sunrise + i * horaLen, to: sunrise + (i + 1) * horaLen }));
+  const active = (f: number, t: number) => now !== null && now >= f && now < t;
+  return <section className="orbit-section" aria-labelledby="pandit-title">
+    <div className="orbit-section-title"><div><span className="eyebrow">PANDIT'S DAILY DESK</span><h2 id="pandit-title">Muhurat, Choghadiya & Hora</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{weekdays[wd]}</span></div>
+    <div className="free-kaal">{[{ l: "Rahu Kaal", v: rahu[wd] }, { l: "Yamaganda", v: yamaganda[wd] }, { l: "Gulika Kaal", v: gulika[wd] }, { l: "Abhijit Muhurat", v: "11:47 AM – 12:33 PM" }, { l: "Brahma Muhurat", v: "4:54 – 5:42 AM" }].map(k => <article key={k.l} className={k.l.includes("Muhurat") ? "free-good" : ""}><ShieldAlert aria-hidden="true" /><small>{k.l}</small><strong>{k.v}</strong></article>)}</div>
+    <h3 className="free-sub">Day Choghadiya</h3>
+    <div className="free-chog">{chog.map((c, i) => <div key={i} className={`${goodChoghadiya.includes(c.name) ? "free-good" : "free-avoid"}${active(c.from, c.to) ? " free-now" : ""}`}><strong>{c.name}</strong><small>{fmt(c.from)} – {fmt(c.to)}</small>{active(c.from, c.to) && <em>NOW</em>}</div>)}</div>
+    <h3 className="free-sub">Planetary Hora</h3>
+    <div className="free-chog free-hora">{horas.map((h, i) => <div key={i} className={active(h.from, h.to) ? "free-now" : ""}><strong>{h.lord}</strong><small>{fmt(h.from)}</small>{active(h.from, h.to) && <em>NOW</em>}</div>)}</div>
+    <h3 className="free-sub">Shubh Muhurat · Nov – Dec 2026</h3>
+    <div className="free-muhurat">{muhurats.map(({ name, icon: Icon, dates }) => <article key={name}><Icon aria-hidden="true" /><div><strong>{name}</strong><small>{dates}</small></div><Button variant="celestial" size="sm" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Confirm</Link></Button></article>)}</div>
+    <div className="free-result"><strong>Today's vrat & puja</strong><p>{vratByDay[wd]}</p></div>
+    <p className="orbit-caption">Approximate times for an Indian sunrise of 6:30 AM. Confirm exact local muhurat with Bhaishree before any sanskar.</p>
+  </section>;
+}
