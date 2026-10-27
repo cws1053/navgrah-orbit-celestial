@@ -33,7 +33,7 @@ export function moonInfo(date: Date) {
   return { rashi: rashis[Math.floor(sid / 30)] ?? "", nakshatra: nakshatras[Math.floor(sid / (360 / 27))] ?? "", tithi, paksha };
 }
 
-const mins = (d: Date | undefined) => (d && !isNaN(d.getTime()) ? d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 : null);
+const mins = (d: Date | null | undefined) => (d && !isNaN(d.getTime()) ? d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 : null);
 export const fmtMin = (m: number | null) => {
   if (m === null) return "—";
   const v = ((m % 1440) + 1440) % 1440, h = Math.floor(v / 60), mm = Math.floor(v % 60);
