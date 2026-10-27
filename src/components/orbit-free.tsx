@@ -162,8 +162,8 @@ export function BrahminDaily({ onSelect }: Props) {
   const now = useIstMinutes();
   const wd = day ? (day.index + 4) % 7 : 0;
   const sunrise = 6 * 60 + 30, sunset = 17 * 60 + 50, slot = (sunset - sunrise) / 8, horaLen = (sunset - sunrise) / 12;
-  const chog = Array.from({ length: 8 }, (_, i) => ({ name: choghadiyaCycle[(choghadiyaStart[wd] + i) % 7], from: sunrise + i * slot, to: sunrise + (i + 1) * slot }));
-  const horas = Array.from({ length: 12 }, (_, i) => ({ lord: horaOrder[(horaStart[wd] + i) % 7], from: sunrise + i * horaLen, to: sunrise + (i + 1) * horaLen }));
+  const chog = Array.from({ length: 8 }, (_, i) => ({ name: choghadiyaCycle[((choghadiyaStart[wd] ?? 0) + i) % 7] ?? "", from: sunrise + i * slot, to: sunrise + (i + 1) * slot }));
+  const horas = Array.from({ length: 12 }, (_, i) => ({ lord: horaOrder[((horaStart[wd] ?? 0) + i) % 7] ?? "", from: sunrise + i * horaLen, to: sunrise + (i + 1) * horaLen }));
   const active = (f: number, t: number) => now !== null && now >= f && now < t;
   return <section className="orbit-section" aria-labelledby="pandit-title">
     <div className="orbit-section-title"><div><span className="eyebrow">PANDIT'S DAILY DESK</span><h2 id="pandit-title">Muhurat, Choghadiya & Hora</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{weekdays[wd]}</span></div>
