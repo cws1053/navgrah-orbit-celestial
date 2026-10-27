@@ -14,11 +14,14 @@ import { Route as BookingsRouteImport } from './routes/bookings'
 import { Route as ConsultRouteImport } from './routes/consult'
 import { Route as FaceReadingRouteImport } from './routes/face-reading'
 import { Route as KundliRouteImport } from './routes/kundli'
+import { Route as MuhuratRouteImport } from './routes/muhurat'
 import { Route as PalmReadingRouteImport } from './routes/palm-reading'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VastuRouteImport } from './routes/vastu'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +46,11 @@ const FaceReadingRoute = FaceReadingRouteImport.update({
 const KundliRoute = KundliRouteImport.update({
   id: '/kundli',
   path: '/kundli',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuhuratRoute = MuhuratRouteImport.update({
+  id: '/muhurat',
+  path: '/muhurat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PalmReadingRoute = PalmReadingRouteImport.update({
@@ -70,6 +78,16 @@ const WelcomeRoute = WelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -77,11 +95,14 @@ export interface FileRoutesByFullPath {
   '/consult': typeof ConsultRoute
   '/face-reading': typeof FaceReadingRoute
   '/kundli': typeof KundliRoute
+  '/muhurat': typeof MuhuratRoute
   '/palm-reading': typeof PalmReadingRoute
   '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/vastu': typeof VastuRoute
   '/welcome': typeof WelcomeRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -89,11 +110,14 @@ export interface FileRoutesByTo {
   '/consult': typeof ConsultRoute
   '/face-reading': typeof FaceReadingRoute
   '/kundli': typeof KundliRoute
+  '/muhurat': typeof MuhuratRoute
   '/palm-reading': typeof PalmReadingRoute
   '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/vastu': typeof VastuRoute
   '/welcome': typeof WelcomeRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -102,11 +126,14 @@ export interface FileRoutesById {
   '/consult': typeof ConsultRoute
   '/face-reading': typeof FaceReadingRoute
   '/kundli': typeof KundliRoute
+  '/muhurat': typeof MuhuratRoute
   '/palm-reading': typeof PalmReadingRoute
   '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/vastu': typeof VastuRoute
   '/welcome': typeof WelcomeRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,11 +143,14 @@ export interface FileRouteTypes {
     | '/consult'
     | '/face-reading'
     | '/kundli'
+    | '/muhurat'
     | '/palm-reading'
     | '/profile'
     | '/services'
     | '/vastu'
     | '/welcome'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,11 +158,14 @@ export interface FileRouteTypes {
     | '/consult'
     | '/face-reading'
     | '/kundli'
+    | '/muhurat'
     | '/palm-reading'
     | '/profile'
     | '/services'
     | '/vastu'
     | '/welcome'
+    | '/blog/$slug'
+    | '/blog'
   id:
     | '__root__'
     | '/'
@@ -140,11 +173,14 @@ export interface FileRouteTypes {
     | '/consult'
     | '/face-reading'
     | '/kundli'
+    | '/muhurat'
     | '/palm-reading'
     | '/profile'
     | '/services'
     | '/vastu'
     | '/welcome'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -153,11 +189,14 @@ export interface RootRouteChildren {
   ConsultRoute: typeof ConsultRoute
   FaceReadingRoute: typeof FaceReadingRoute
   KundliRoute: typeof KundliRoute
+  MuhuratRoute: typeof MuhuratRoute
   PalmReadingRoute: typeof PalmReadingRoute
   ProfileRoute: typeof ProfileRoute
   ServicesRoute: typeof ServicesRoute
   VastuRoute: typeof VastuRoute
   WelcomeRoute: typeof WelcomeRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -197,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KundliRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/muhurat': {
+      id: '/muhurat'
+      path: '/muhurat'
+      fullPath: '/muhurat'
+      preLoaderRoute: typeof MuhuratRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/palm-reading': {
       id: '/palm-reading'
       path: '/palm-reading'
@@ -232,6 +278,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -241,11 +301,14 @@ const rootRouteChildren: RootRouteChildren = {
   ConsultRoute: ConsultRoute,
   FaceReadingRoute: FaceReadingRoute,
   KundliRoute: KundliRoute,
+  MuhuratRoute: MuhuratRoute,
   PalmReadingRoute: PalmReadingRoute,
   ProfileRoute: ProfileRoute,
   ServicesRoute: ServicesRoute,
   VastuRoute: VastuRoute,
   WelcomeRoute: WelcomeRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
