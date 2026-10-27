@@ -29,7 +29,7 @@ const zodiacDetails = [
   ["Express your feelings gently and clearly.", "Give a creative idea a simple, realistic structure.", "A quiet moment may help you reconnect with your priorities."],
 ];
 const dailyOutlooks = ["Today favors a thoughtful beginning. Let intention guide your next step.", "Today's theme is connection. A little patience may open a useful conversation.", "Today invites a slower, clearer approach. Focus on what matters most.", "A fresh perspective may make today's familiar tasks feel lighter.", "Today favors steady effort. Give small, meaningful progress your attention.", "Make room for reflection today before deciding what comes next.", "Today's theme is balance. Keep your expectations gentle and your plans flexible."];
-function useSpiritualDay() {
+export function useSpiritualDay() {
   const [day, setDay] = useState<{ label: string; index: number } | null>(null);
   useEffect(() => {
     const refresh = () => {
