@@ -66,7 +66,7 @@ describe("Loading screen", () => {
 
     const wrap = document.querySelector<HTMLElement>(".orbit-splash-wrap");
     expect(wrap).not.toBeNull();
-    expect(wrap?.dataset.state).toBe("show");
+    expect(wrap?.dataset["state"]).toBe("show");
 
     await flush(RETURN_HOLD + FADE + 50);
 
