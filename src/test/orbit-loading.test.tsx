@@ -19,7 +19,7 @@ function mountApp() {
   return render(<RouterProvider router={router} />);
 }
 
-async let_(ms: number) {
+async function advance(ms: number) {
   await act(async () => {
     await vi.advanceTimersByTimeAsync(ms);
   });
@@ -52,7 +52,7 @@ describe("Loading screen", () => {
   it("finishes the first loading screen and remembers the device", async () => {
     mountApp();
 
-    await let_(FIRST_VISIT_HOLD + FADE + 50);
+    await advance(FIRST_VISIT_HOLD + FADE + 50);
 
     expect(document.querySelector(".orbit-splash-wrap")).toBeNull();
     expect(window.localStorage.getItem(BOOT_FLAG)).toBe("1");
@@ -66,7 +66,7 @@ describe("Loading screen", () => {
     expect(document.querySelector(".orbit-splash-wrap")).not.toBeNull();
     expect(document.querySelector(".orbit-splash-wrap")?.dataset.state).toBe("show");
 
-    await let_(RETURN_HOLD + FADE + 50);
+    await advance(RETURN_HOLD + FADE + 50);
 
     expect(document.querySelector(".orbit-splash-wrap")).toBeNull();
     expect(window.localStorage.getItem(BOOT_FLAG)).toBe("1");
