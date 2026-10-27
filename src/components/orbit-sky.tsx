@@ -56,6 +56,12 @@ export function skyFor(date: Date, c: Coords) {
     rahu: range(rahuSeg[wd] ?? 0), yamaganda: range(yamaSeg[wd] ?? 0), gulika: range(gulikaSeg[wd] ?? 0),
     abhijit: `${fmtMin(noon - muhurta / 2)} – ${fmtMin(noon + muhurta / 2)}`,
     brahma: `${fmtMin(rise - 96)} – ${fmtMin(rise - 48)}`,
+    windows: [
+      { name: "Brahma Muhurat", good: true, from: rise - 96, to: rise - 48 },
+      { name: "Abhijit Muhurat", good: true, from: noon - muhurta / 2, to: noon + muhurta / 2 },
+      { name: "Rahu Kaal", good: false, from: rise + seg * (rahuSeg[wd] ?? 0), to: rise + seg * ((rahuSeg[wd] ?? 0) + 1) },
+      { name: "Yamaganda", good: false, from: rise + seg * (yamaSeg[wd] ?? 0), to: rise + seg * ((yamaSeg[wd] ?? 0) + 1) },
+    ],
     illumination: Math.round(illum.fraction * 100),
     ...moonInfo(date),
   };
