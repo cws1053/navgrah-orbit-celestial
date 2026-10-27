@@ -39,15 +39,19 @@ const grahas: Graha[] = [
 const color = (id: string) => `var(--graha-${id})`;
 const glow = (id: string) => `var(--graha-${id}-glow)`;
 
-/** True only while this device has never opened the app before (read safely after hydration). */
-function useFirstVisit() {
+/**
+ * Whether this device has opened the app before. The server always answers
+ * "not seen" so the loading screen is in the very first HTML the browser
+ * receives, then the browser's own answer takes over as soon as it loads.
+ */
+function useBootSeen() {
   return useSyncExternalStore(
     () => () => {},
     () => {
       try {
-        return window.localStorage.getItem(BOOT_FLAG) !== "1";
+        return window.localStorage.getItem(BOOT_FLAG) === "1";
       } catch {
-        return false;
+        return true;
       }
     },
     () => false,
