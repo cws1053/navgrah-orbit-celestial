@@ -2747,3 +2747,45 @@ html {
 .market-search-row { transition: transform 360ms ease, opacity 280ms ease, max-height 360ms ease, padding 360ms ease; max-height: 90px; }
 .market-search-row-hidden { max-height: 0; padding-bottom: 0; opacity: 0; overflow: hidden; pointer-events: none; transform: translateY(-8px); border-bottom-width: 0; }
 @media (prefers-reduced-motion: reduce) { .market-search-row { transition: none; } }
+
+/* ---------- Home feature services (Vastu · Palmistry · Pooja at the bottom of home) ---------- */
+.home-feature-services {
+  margin: 56px 0 8px;
+  padding: 34px 30px 28px;
+  border-radius: 34px;
+  border: 1px solid color-mix(in oklch, var(--primary) 22%, var(--border));
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in oklch, var(--primary) 8%, white), transparent 62%),
+    var(--card);
+}
+.home-feature-services .orbit-section-title {
+  margin-bottom: 24px;
+}
+.home-feature-services .orbit-section-title h2 {
+  font-size: 30px;
+}
+.home-feature-services .market-service-card {
+  border-radius: 26px;
+}
+.home-feature-services .market-card-image {
+  height: 165px;
+}
+.home-feature-services .orbit-caption {
+  margin-top: 20px;
+}
+@media (max-width: 900px) {
+  .home-feature-services {
+    margin: 40px 0 4px;
+    padding: 22px 16px 20px;
+    border-radius: 26px;
+  }
+  .home-feature-services .orbit-section-title {
+    margin-bottom: 18px;
+  }
+  .home-feature-services .orbit-section-title h2 {
+    font-size: 23px;
+  }
+  .home-feature-services .market-service-card {
+    border-radius: 22px;
+  }
+}
