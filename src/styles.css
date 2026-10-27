@@ -2619,26 +2619,19 @@ body {
   margin-left: auto;
 }
 .market-search-row {
+  position: sticky;
+  z-index: 24;
+  top: 82px;
   display: flex;
   gap: 10px;
   align-items: center;
-  max-height: 76px;
   padding: 0 32px 14px;
   background: var(--navy-gradient);
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
-  transition: max-height 320ms ease, opacity 320ms ease, padding 320ms ease;
 }
 .market-search-row > .market-search {
   flex: 1;
   min-width: 0;
-}
-.market-search-hidden {
-  max-height: 0;
-  opacity: 0;
-  padding-bottom: 0;
-  border-bottom-width: 0;
-  pointer-events: none;
 }
 .header-actions > .header-sky {
   width: auto;
@@ -2710,7 +2703,7 @@ body {
   .orbit-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .market-search-row { padding: 0 18px 12px; }
+  .market-search-row { top: 0; padding: 0 18px 12px; }
   .header-actions > .header-sky { display: inline-flex; }
   .header-sky { height: 30px; padding: 0 9px; font-size: 10px; }
   .orbit-shortcuts { gap: 9px; margin-bottom: 16px; }
@@ -2719,6 +2712,5 @@ body {
   .orbit-shortcut small { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .market-search-row { transition: none; }
   .orbit-shortcut { transition: none; }
 }

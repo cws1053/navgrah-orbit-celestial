@@ -212,7 +212,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
           </div>
         </header>
         {browsing && (
-          <div className={`market-search-row${bottomNavHidden ? " market-search-hidden" : ""}`}>
+          <div className="market-search-row">
             <div className="market-search">
               <Search />
               <input
