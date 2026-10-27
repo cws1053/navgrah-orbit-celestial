@@ -253,7 +253,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             ))}
           </nav>
         )}
-        <main className="page-content">{children}</main>
+        <main className="page-content" key={path}>{children}</main>
         <nav
           className={`bottom-nav${bottomNavHidden ? " bottom-nav-hidden" : ""}`}
           aria-label="Mobile navigation"
