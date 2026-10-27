@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  BookOpen,
+  BookOpenText,
   ArrowRight,
   ArrowUpRight,
   Bell,
@@ -115,7 +115,7 @@ const bottomNav = [
   { label: "Home", to: "/", icon: House },
   { label: "Kundli", to: "/kundli", icon: OrbitIcon },
   { label: "Consult", to: "/consult", icon: MessagesSquare },
-  { label: "Books", to: "/books", icon: BookOpen },
+  { label: "Books", to: "/books", icon: BookOpenText },
   { label: "Calendar", to: "/calendar", icon: CalendarDays },
 ] as const;
 function Logo() {
@@ -1316,5 +1316,5 @@ export function CalendarPage() {
 }
 
 export function BooksPage() {
-  return <Shell title="Books"><section className="orbit-section orbit-mind" style={{ textAlign: "center" }}><BookOpen aria-hidden="true" /><h3>Coming soon</h3><p>Sacred books and spiritual reading will be available here shortly.</p></section></Shell>;
+  return <Shell title="Books"><section className="orbit-section orbit-mind" style={{ textAlign: "center" }}><BookOpenText aria-hidden="true" /><h3>Coming soon</h3><p>Sacred books and spiritual reading will be available here shortly.</p></section></Shell>;
 }
