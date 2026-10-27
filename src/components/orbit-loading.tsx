@@ -320,11 +320,17 @@ export function OrbitSplash({ loop = false, ms = BOOT_MS }: { loop?: boolean; ms
   }, []);
 
   useEffect(() => {
+    const started = performance.now();
     const id = window.setInterval(() => {
-      setStep((s) => (s + 1) % steps.length);
-      setProgress((p) => (loop ? (p >= 100 ? 14 : p + 3.4) : Math.min(100, p + (100 * 110) / ms)));
+      setProgress((p) =>
+        loop ? (p >= 100 ? 14 : p + 3.4) : Math.min(100, ((performance.now() - started) / ms) * 100),
+      );
     }, 110);
-    return () => window.clearInterval(id);
+    const words = window.setInterval(() => setStep((s) => (s + 1) % steps.length), 900);
+    return () => {
+      window.clearInterval(id);
+      window.clearInterval(words);
+    };
   }, [loop, ms]);
 
   return (
