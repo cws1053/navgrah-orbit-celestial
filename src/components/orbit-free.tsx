@@ -180,7 +180,7 @@ function downloadIcs(e: FestivalEvent, start: Date) {
 const googleLink = (e: FestivalEvent, start: Date) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.name)}&dates=${icsStamp(start)}/${icsStamp(new Date(start.getTime() + e.mins * 60000))}&details=${encodeURIComponent(e.note)}`;
 const when = (d: Date) => d.toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
-export function FestivalStrip({ moonrise }: { moonrise?: (d: Date) => Date | undefined }) {
+export function FestivalStrip({ moonrise, compact }: { moonrise?: (d: Date) => Date | undefined; compact?: boolean }) {
   const [ready, setReady] = useState(false);
   const [msg, setMsg] = useState("");
   useEffect(() => setReady(true), []);
@@ -191,11 +191,11 @@ export function FestivalStrip({ moonrise }: { moonrise?: (d: Date) => Date | und
   return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS & MUHURAT</span><h2 id="festival-title">Add to your calendar</h2></div><span className="orbit-caption"><CalendarDays aria-hidden="true" />Reminder 1 hour before</span></div>
     <div className="fest-list">{festivalEvents.map(e => {
       const start = ready ? eventStart(e, moonrise) : new Date(e.iso);
-      return <article key={e.name}><Flower2 aria-hidden="true" /><div><strong>{e.name}</strong><small>{ready ? when(start) : e.iso.slice(0, 10)}{e.moon && " · at your location"}</small><p>{e.note}</p></div>
-        <div className="fest-actions"><Button variant="gold" size="sm" onClick={() => downloadIcs(e, start)}>Add + remind</Button><Button variant="celestial" size="sm" asChild><a href={googleLink(e, start)} target="_blank" rel="noreferrer">Google</a></Button><Button variant="celestial" size="sm" onClick={() => share(e, start)}>Share</Button></div></article>;
+      return <article key={e.name}><Flower2 aria-hidden="true" /><div><strong>{e.name}</strong><small>{ready ? when(start) : e.iso.slice(0, 10)}{e.moon && " · at your location"}</small>{!compact && <p>{e.note}</p>}</div>
+        <div className="fest-actions"><Button variant="gold" size="sm" onClick={() => downloadIcs(e, start)}>{compact ? "Set reminder" : "Add + remind"}</Button>{!compact && <><Button variant="celestial" size="sm" asChild><a href={googleLink(e, start)} target="_blank" rel="noreferrer">Google</a></Button><Button variant="celestial" size="sm" onClick={() => share(e, start)}>Share</Button></>}</div></article>;
     })}</div>
     {msg && <p className="orbit-caption" role="status">{msg}</p>}
-    <p className="orbit-caption">"Add + remind" works with iPhone, Android, Outlook and other calendars and sets an alert 1 hour before. Times are approximate (IST); regional observance can differ by a day.</p></section>;
+    {!compact && <p className="orbit-caption">"Add + remind" works with iPhone, Android, Outlook and other calendars and sets an alert 1 hour before. Times are approximate (IST); regional observance can differ by a day.</p>}</section>;
 }
 
 export type LocalTimes = { sunriseMin: number; sunsetMin: number; rahu: string; yamaganda: string; gulika: string; abhijit: string; brahma: string };
@@ -221,5 +221,44 @@ export function BrahminDaily({ onSelect, local }: Props & { local?: LocalTimes |
     <div className="free-muhurat">{muhurats.map(({ name, icon: Icon, dates }) => <article key={name}><Icon aria-hidden="true" /><div><strong>{name}</strong><small>{dates}</small></div><Button variant="celestial" size="sm" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Confirm</Link></Button></article>)}</div>
     <div className="free-result"><strong>Today's vrat & puja</strong><p>{vratByDay[wd]}</p></div>
     <p className="orbit-caption">{local ? "Calculated from sunrise and sunset at your location." : "Approximate times for an Indian sunrise of 6:30 AM."} Confirm exact local muhurat with Bhaishree before any sanskar.</p>
+  </section>;
+}
+
+// Approximate Hindu calendar observances (IST, 2026–27). Sample table, not live Panchang calculation.
+const hinduDays: Record<string, string[]> = {
+  "2026-10-20": ["Dussehra"], "2026-10-26": ["Papankusha Ekadashi"], "2026-10-28": ["Pradosh Vrat"], "2026-10-29": ["Karva Chauth"],
+  "2026-10-25": ["Sharad Purnima"], "2026-11-02": ["Ahoi Ashtami"], "2026-11-05": ["Rama Ekadashi"], "2026-11-06": ["Dhanteras"], "2026-11-07": ["Narak Chaturdashi"],
+  "2026-11-08": ["Diwali · Lakshmi Puja", "Amavasya"], "2026-11-09": ["Govardhan Puja"], "2026-11-10": ["Bhai Dooj"], "2026-11-15": ["Chhath Puja"],
+  "2026-11-20": ["Dev Uthani Ekadashi"], "2026-11-24": ["Kartik Purnima", "Dev Deepawali"], "2026-12-05": ["Utpanna Ekadashi"], "2026-12-08": ["Amavasya"],
+  "2026-12-16": ["Dhanu Sankranti"], "2026-12-20": ["Mokshada Ekadashi · Gita Jayanti"], "2026-12-23": ["Margashirsha Purnima"],
+  "2027-01-04": ["Saphala Ekadashi"], "2027-01-07": ["Amavasya"], "2027-01-14": ["Makar Sankranti"], "2027-01-19": ["Putrada Ekadashi"], "2027-01-22": ["Paush Purnima"],
+};
+const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const ymd = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+export function HinduCalendar() {
+  const [today, setToday] = useState<string | null>(null);
+  const [view, setView] = useState({ y: 2026, m: 9 });
+  const [sel, setSel] = useState<string | null>(null);
+  useEffect(() => {
+    const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+    const [y, m] = t.split("-").map(Number);
+    setToday(t); setSel(t); setView({ y: y!, m: m! - 1 });
+  }, []);
+  const first = new Date(view.y, view.m, 1).getDay();
+  const days = new Date(view.y, view.m + 1, 0).getDate();
+  const move = (n: number) => setView(v => { const d = new Date(v.y, v.m + n, 1); return { y: d.getFullYear(), m: d.getMonth() }; });
+  const title = new Date(view.y, view.m, 1).toLocaleString("en-IN", { month: "long", year: "numeric" });
+  const monthEvents = Object.entries(hinduDays).filter(([k]) => k.startsWith(ymd(view.y, view.m, 1).slice(0, 7))).sort();
+  return <section className="orbit-section hcal" aria-labelledby="hcal-title">
+    <div className="hcal-head"><Button variant="celestial" size="sm" onClick={() => move(-1)} aria-label="Previous month">‹</Button><h2 id="hcal-title">{title}</h2><Button variant="celestial" size="sm" onClick={() => move(1)} aria-label="Next month">›</Button></div>
+    <div className="hcal-grid" role="grid">
+      {weekDays.map(w => <span key={w} className="hcal-wd">{w}</span>)}
+      {Array.from({ length: first }, (_, i) => <span key={`b${i}`} />)}
+      {Array.from({ length: days }, (_, i) => { const k = ymd(view.y, view.m, i + 1); const ev = hinduDays[k];
+        return <button key={k} type="button" className={`hcal-day${k === today ? " hcal-today" : ""}${ev ? " hcal-event" : ""}${k === sel ? " hcal-sel" : ""}`} onClick={() => setSel(k)} aria-label={`${k}${ev ? `: ${ev.join(", ")}` : ""}${k === today ? " (today)" : ""}`}>{i + 1}{ev && <i aria-hidden="true" />}</button>; })}
+    </div>
+    {sel && <div className="free-result" aria-live="polite"><strong>{new Date(sel + "T12:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}{sel === today && " · Today"}</strong><p>{hinduDays[sel]?.join(" · ") ?? "No major observance listed."}</p></div>}
+    <div className="fest-list">{monthEvents.map(([k, v]) => <article key={k}><Flower2 aria-hidden="true" /><div><strong>{v.join(" · ")}</strong><small>{new Date(k + "T12:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</small></div></article>)}</div>
+    <p className="orbit-caption">Dates are approximate (IST) from a sample table; regional observance can differ by a day.</p>
   </section>;
 }
