@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { OrbitProvider } from "@/components/orbit-app";
+import { OrbitGate } from "@/components/orbit-loading";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -127,7 +128,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <OrbitProvider>
-        <Outlet />
+        <OrbitGate>
+          <Outlet />
+        </OrbitGate>
       </OrbitProvider>
     </QueryClientProvider>
   );
