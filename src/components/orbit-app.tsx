@@ -446,6 +446,65 @@ const additionalServices = [
       description: s.sub,
     })),
 ];
+type OrbitService = (typeof marketplaceServices)[number];
+const homeBottomServiceNames = [
+  "Vedic Vastu Consultation",
+  "Palmistry Reading",
+  "Laxmi Pooja",
+  "Diwali Pooja",
+  "Kundli Pooja",
+];
+function ServiceCard({ service, onBook }: { service: OrbitService; onBook: () => void }) {
+  return (
+    <article className="market-service-card">
+      <div className="market-card-image">
+        <img src={service.image} alt={service.name} width={1200} height={768} loading="lazy" />
+        <span>{service.category}</span>
+      </div>
+      <div className="market-card-body">
+        <div className="market-card-title">
+          <h2>{service.name}</h2>
+          <strong>{service.price}</strong>
+        </div>
+        <p>{service.description}</p>
+        <span className="duration">
+          <Clock3 />
+          {service.duration}
+        </span>
+        <Button variant="celestial" className="market-book-button" onClick={onBook}>
+          {service.category === "Pooja" ? "Book Pooja" : "Book Consultation"}
+          <ArrowUpRight />
+        </Button>
+      </div>
+    </article>
+  );
+}
+function HomeFeatureServices({ onBook }: { onBook: (s: OrbitService) => void }) {
+  const featured = marketplaceServices.filter((s) => homeBottomServiceNames.includes(s.name));
+  return (
+    <section className="orbit-section home-feature-services" aria-labelledby="home-feature-title">
+      <div className="orbit-section-title">
+        <div>
+          <span className="eyebrow">VASTU · PALMISTRY · POOJA</span>
+          <h2 id="home-feature-title">Traditional guidance, blessings &amp; remedies</h2>
+        </div>
+        <Button variant="link" asChild>
+          <Link to="/services">
+            All services <ArrowUpRight />
+          </Link>
+        </Button>
+      </div>
+      <div className="marketplace-grid home-feature-grid">
+        {featured.map((s) => (
+          <ServiceCard key={s.name} service={s} onBook={() => onBook(s)} />
+        ))}
+      </div>
+      <p className="orbit-caption">
+        Pooja dates, samagri and charges are confirmed with Bhaishree before any arrangement.
+      </p>
+    </section>
+  );
+}
 function PanchangDialog({
   open,
   onOpenChange,
@@ -527,7 +586,10 @@ function Marketplace({ full = false }: { full?: boolean }) {
   const catalog =
     full || category !== "All" || search
       ? [...marketplaceServices, ...additionalServices]
-      : marketplaceServices;
+      : [
+          ...marketplaceServices.filter((s) => !homeBottomServiceNames.includes(s.name)),
+          ...additionalServices,
+        ];
   const filtered = catalog.filter(
     (s) =>
       (category === "All" || s.category === category) &&
@@ -673,31 +735,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
       ) : (
         <div className="marketplace-grid">
           {filtered.map((s) => (
-            <article className="market-service-card" key={s.name}>
-              <div className="market-card-image">
-                <img src={s.image} alt={s.name} width={1200} height={768} loading="lazy" />
-                <span>{s.category}</span>
-              </div>
-              <div className="market-card-body">
-                <div className="market-card-title">
-                  <h2>{s.name}</h2>
-                  <strong>{s.price}</strong>
-                </div>
-                <p>{s.description}</p>
-                <span className="duration">
-                  <Clock3 />
-                  {s.duration}
-                </span>
-                <Button
-                  variant="celestial"
-                  className="market-book-button"
-                  onClick={() => setSelected(s)}
-                >
-                  {s.category === "Pooja" ? "Book Pooja" : "Book Consultation"}
-                  <ArrowUpRight />
-                </Button>
-              </div>
-            </article>
+            <ServiceCard key={s.name} service={s} onBook={() => setSelected(s)} />
           ))}
         </div>
       )}
@@ -733,6 +771,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <VastuTeaser />
           <FestivalStrip moonrise={(d) => moonriseOn(d, local.coords)} />
           <BlogTeaser />
+          <HomeFeatureServices onBook={setSelected} />
         </>
       )}
       <p className="demo-note">
