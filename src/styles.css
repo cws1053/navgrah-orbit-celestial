@@ -2681,11 +2681,6 @@ html {
 }
 
 /* Frosted-glass chrome, like iOS bars. */
-.market-header {
-  background: color-mix(in oklch, var(--navy) 86%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-}
 .bottom-nav {
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   backdrop-filter: blur(22px) saturate(170%);
@@ -2747,3 +2742,8 @@ html {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+
+/* Search row slides away while scrolling down. */
+.market-search-row { transition: transform 360ms ease, opacity 280ms ease, max-height 360ms ease, padding 360ms ease; max-height: 90px; }
+.market-search-row-hidden { max-height: 0; padding-bottom: 0; opacity: 0; overflow: hidden; pointer-events: none; transform: translateY(-8px); border-bottom-width: 0; }
+@media (prefers-reduced-motion: reduce) { .market-search-row { transition: none; } }
