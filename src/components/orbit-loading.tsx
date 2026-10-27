@@ -380,9 +380,9 @@ export function OrbitGate({ children }: { children: ReactNode }) {
   const [exiting, setExiting] = useState(false);
   const [bootDone, setBootDone] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
+  const hold = seen ? RETURN_MS : BOOT_MS;
 
   useEffect(() => {
-    const hold = seen ? RETURN_MS : BOOT_MS;
     const a = window.setTimeout(() => setExiting(true), hold);
     const b = window.setTimeout(() => {
       setBootDone(true);
@@ -398,7 +398,7 @@ export function OrbitGate({ children }: { children: ReactNode }) {
       window.clearTimeout(a);
       window.clearTimeout(b);
     };
-  }, [seen]);
+  }, [seen, hold]);
 
   useEffect(() => {
     if (!loading) {
@@ -416,7 +416,7 @@ export function OrbitGate({ children }: { children: ReactNode }) {
       {children}
       {showBoot && (
         <div className="orbit-splash-wrap" data-state={exiting ? "exit" : "show"}>
-          <OrbitSplash ms={BOOT_MS} />
+          <OrbitSplash ms={hold} />
         </div>
       )}
       {transitioning && !showBoot && (
