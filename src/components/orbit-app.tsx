@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -42,7 +42,7 @@ import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
-import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
+import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
@@ -172,29 +172,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
       <div className="workspace">
         <header className={`market-header${browsing && bottomNavHidden ? " market-header-compact" : ""}`}>
           <Logo />
-          {browsing ? (
-            <div className="market-search">
-              <Search />
-              <input
-                aria-label="Search services, poojas"
-                placeholder="Search for poojas, consultations..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Clear search"
-                  onClick={() => setSearch("")}
-                >
-                  <X />
-                </Button>
-              )}
-            </div>
-          ) : (
-            <span className="header-page-title">{title}</span>
-          )}
+          {!browsing && <span className="header-page-title">{title}</span>}
           <nav className="header-navigation" aria-label="Main navigation">
             {nav.slice(0, 4).map((n) => (
               <Button key={n.label} variant="navigation" asChild>
@@ -208,6 +186,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             ))}
           </nav>
           <div className="header-actions">
+            <HeaderSky />
             <Button
               variant="ghost"
               size="icon"
@@ -232,6 +211,29 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             </Button>
           </div>
         </header>
+        {browsing && (
+          <div className={`market-search-row${bottomNavHidden ? " market-search-hidden" : ""}`}>
+            <div className="market-search">
+              <Search />
+              <input
+                aria-label="Search services, poojas"
+                placeholder="Search for poojas, consultations..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Clear search"
+                  onClick={() => setSearch("")}
+                >
+                  <X />
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
         {browsing && (
           <nav className="category-rail" aria-label="Service categories">
             {categories.map(({ value, label, icon: CategoryIcon }) => (
@@ -509,6 +511,7 @@ function ExpertBanner() {
 
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
+  const navigate = useNavigate();
   const [panchang, setPanchang] = useState(false);
   const local = useLocalSky();
   const [budget, setBudget] = useState(false);
@@ -555,6 +558,52 @@ function Marketplace({ full = false }: { full?: boolean }) {
       </div>
       )}
       {home && (
+        <nav className="orbit-shortcuts" aria-label="Home shortcuts">
+          <Button variant="celestial" className="orbit-shortcut" asChild>
+            <Link to="/services">
+              <Grid2X2 aria-hidden="true" />
+              <span>
+                <b>All Services</b>
+                <small>Poojas, consultations, gems</small>
+              </span>
+            </Link>
+          </Button>
+          <Button
+            variant="celestial"
+            className="orbit-shortcut"
+            onClick={() => {
+              setCategory("Astrology");
+              setSearch("");
+              navigate({ to: "/services" });
+            }}
+          >
+            <Sparkles aria-hidden="true" />
+            <span>
+              <b>Astrology</b>
+              <small>Kundli, horoscope, doshas</small>
+            </span>
+          </Button>
+          <Button variant="celestial" className="orbit-shortcut" asChild>
+            <Link to="/muhurat">
+              <Sun aria-hidden="true" />
+              <span>
+                <b>Pandit's Daily Desk</b>
+                <small>Muhurat, kaal, panchang</small>
+              </span>
+            </Link>
+          </Button>
+          <Button variant="celestial" className="orbit-shortcut" asChild>
+            <Link to="/muhurat">
+              <CalendarDays aria-hidden="true" />
+              <span>
+                <b>Festivals &amp; Events</b>
+                <small>Dates, reminders, sharing</small>
+              </span>
+            </Link>
+          </Button>
+        </nav>
+      )}
+      {home && (
         <div className="panchang-strip" aria-label="Today's muhurat at a glance">
           <span className="panchang-date">
             <Sun /> {local.sky ? local.sky.tithi : "Today"}
@@ -572,6 +621,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           </Button>
         </div>
       )}
+      {home && <FreeTools onSelect={selectService} />}
       {full && <ExpertBanner />}
       {full && <ExploreLinks />}
       {full && (
@@ -703,7 +753,6 @@ function Marketplace({ full = false }: { full?: boolean }) {
       )}
       {home && (
         <>
-          <FreeTools onSelect={selectService} />
           <nav className="quick-menu" aria-label="Quick tools">
             {quickTools.map(({ label, to, icon: Icon }) => (
               <Button key={label} variant="navigation" asChild>
