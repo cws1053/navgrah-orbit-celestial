@@ -30,3 +30,5 @@
 - [x] Verify the new bottom section on desktop and phone, its booking dialog, and that no service appears twice.
 - [x] Move the "Sacred services, personal guidance" grid (filters, heading, cards) to the very bottom of the home page, below the traditional guidance section.
 - [x] Books tab in bottom menu with Coming soon page
+- [x] Astrology shortcut: all free horoscope and astrology tools in a detailed 2-column grid.
+- [x] Verify the astrology tools grid on desktop and phone, calculator dialog and bottom dock clearance.
