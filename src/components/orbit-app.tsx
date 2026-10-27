@@ -42,7 +42,7 @@ import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
-import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
+import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
@@ -186,7 +186,6 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             ))}
           </nav>
           <div className="header-actions">
-            <HeaderSky />
             <Button
               variant="ghost"
               size="icon"
