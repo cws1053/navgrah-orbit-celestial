@@ -42,7 +42,7 @@ import havan from "@/assets/havan.jpg";
 import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
-import { FreeTools, BrahminDaily, FestivalStrip, HinduCalendar } from "@/components/orbit-free";
+import { FreeTools, BrahminDaily, FestivalStrip, HinduCalendar, AstrologyTools } from "@/components/orbit-free";
 import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
@@ -608,7 +608,10 @@ function Marketplace({ full = false }: { full?: boolean }) {
     setShort(false);
     setSort("featured");
   };
-  const servicesBlock = (
+  const astroView = category === "Astrology" && !search.trim();
+  const servicesBlock = astroView ? (
+    <AstrologyTools onSelect={selectService} />
+  ) : (
     <>
       <div className="market-filterbar">
         <div className="market-filters">
