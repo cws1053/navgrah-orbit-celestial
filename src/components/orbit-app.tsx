@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -568,7 +568,6 @@ function RouteChip<T extends OrbitRoute>({ to, label, icon: Icon }: { to: T; lab
 
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
-  const navigate = useNavigate();
   const [panchang, setPanchang] = useState(false);
   const local = useLocalSky();
   const [budget, setBudget] = useState(false);
