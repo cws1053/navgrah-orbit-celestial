@@ -39,7 +39,7 @@ export const fmtMin = (m: number | null) => {
   const v = ((m % 1440) + 1440) % 1440, h = Math.floor(v / 60), mm = Math.floor(v % 60);
   return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 };
-const fmtTime = (d: Date | undefined) => fmtMin(mins(d));
+const fmtTime = (d: Date | null | undefined) => fmtMin(mins(d));
 
 export function skyFor(date: Date, c: Coords) {
   const s = SunCalc.getTimes(date, c.lat, c.lng);

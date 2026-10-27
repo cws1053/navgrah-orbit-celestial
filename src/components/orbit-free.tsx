@@ -105,7 +105,7 @@ function ToolBody({ tool }: { tool: Tool }) {
     return <div className="free-calc"><div className="free-calc-row"><label>Your sign<select value={a} onChange={e => setA(Number(e.target.value))}>{signs.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label><label>Partner's sign<select value={b} onChange={e => setB(Number(e.target.value))}>{signs.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label></div><div className="free-result"><strong>{score}% harmony</strong><p>{signs[a]} & {signs[b]} · For fun only. Real matching uses full Kundli Gun Milan.</p></div></div>;
   }
   if (tool.calc === "baby") {
-    return <div className="free-calc"><label>Baby's Nakshatra<select value={nak} onChange={e => setNak(Number(e.target.value))}>{nakshatraSyllables.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select></label><div className="free-result"><strong>{nakshatraSyllables[nak][1]}</strong><p>Traditional starting syllables for a name.</p></div></div>;
+    return <div className="free-calc"><label>Baby's Nakshatra<select value={nak} onChange={e => setNak(Number(e.target.value))}>{nakshatraSyllables.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select></label><div className="free-result"><strong>{nakshatraSyllables[nak]?.[1]}</strong><p>Traditional starting syllables for a name.</p></div></div>;
   }
   if (tool.calc === "rahu") {
     const wd = day ? (day.index + 4) % 7 : 0;
