@@ -56,12 +56,6 @@ export function skyFor(date: Date, c: Coords) {
     rahu: range(rahuSeg[wd] ?? 0), yamaganda: range(yamaSeg[wd] ?? 0), gulika: range(gulikaSeg[wd] ?? 0),
     abhijit: `${fmtMin(noon - muhurta / 2)} – ${fmtMin(noon + muhurta / 2)}`,
     brahma: `${fmtMin(rise - 96)} – ${fmtMin(rise - 48)}`,
-    windows: [
-      { name: "Brahma Muhurat", good: true, from: rise - 96, to: rise - 48 },
-      { name: "Abhijit Muhurat", good: true, from: noon - muhurta / 2, to: noon + muhurta / 2 },
-      { name: "Rahu Kaal", good: false, from: rise + seg * (rahuSeg[wd] ?? 0), to: rise + seg * ((rahuSeg[wd] ?? 0) + 1) },
-      { name: "Yamaganda", good: false, from: rise + seg * (yamaSeg[wd] ?? 0), to: rise + seg * ((yamaSeg[wd] ?? 0) + 1) },
-    ],
     illumination: Math.round(illum.fraction * 100),
     ...moonInfo(date),
   };
@@ -163,88 +157,4 @@ export function LocalSkyDetail() {
     ].map(([l, v]) => <article key={l} className={String(l).includes("Muhurat") ? "free-good" : ""}><small>{l}</small><strong>{v}</strong></article>)}</div>
     <p className="orbit-caption">Sun and Moon times are calculated for your location. Moon sign, Nakshatra and Tithi are close approximations — confirm exact muhurat with Bhaishree.</p>
   </section>;
-}
-
-const pad2 = (n: number) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
-
-/** "1h 12m 05s" — the countdown wording used by the home strip. */
-export function countdownText(secs: number) {
-  const s = Math.max(0, Math.round(secs));
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  if (h > 0) return `${h}h ${pad2(m)}m ${pad2(sec)}s`;
-  if (m > 0) return `${m}m ${pad2(sec)}s`;
-  return `${sec}s`;
-}
-
-export type SkyWindow = { name: string; good: boolean; from: number; to: number };
-
-/**
- * Which auspicious window the strip should announce right now: the one that is
- * live, the next one due today, or tomorrow's Brahma Muhurat once both have passed.
- */
-export function muhuratState(windows: SkyWindow[], nowMin: number, sunriseMin: number) {
-  const good = windows.filter((w) => w.good);
-  const live = good.find((w) => nowMin >= w.from && nowMin < w.to);
-  if (live) {
-    return { label: "Happening now", name: live.name, secs: (live.to - nowMin) * 60, note: `until ${fmtMin(live.to)}`, progress: (nowMin - live.from) / (live.to - live.from), live: true };
-  }
-  const next = good.find((w) => nowMin < w.from);
-  if (next) {
-    return { label: "Next auspicious window", name: next.name, secs: (next.from - nowMin) * 60, note: `${fmtMin(next.from)} – ${fmtMin(next.to)}`, progress: 0, live: false };
-  }
-  return { label: "Next auspicious window", name: "Brahma Muhurat", secs: (1440 - nowMin + sunriseMin - 96) * 60, note: `tomorrow, ${fmtMin(sunriseMin - 96)} – ${fmtMin(sunriseMin - 48)}`, progress: 0, live: false };
-}
-
-/**
- * Live countdown to the next auspicious window for the visitor's own location.
- * Ticks every second; Brahma and Abhijit Muhurat are the auspicious windows used.
- */
-export function MuhuratCountdown() {
-  const { sky, coords, status, locate } = useLocalSky();
-  const [tick, setTick] = useState(() => Date.now());
-  useEffect(() => {
-    const t = window.setInterval(() => setTick(Date.now()), 1000);
-    return () => window.clearInterval(t);
-  }, []);
-  if (!sky) return null;
-  const d = new Date(tick);
-  const nowMin = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
-  const state = muhuratState(sky.windows, nowMin, sky.sunriseMin);
-  const where = status === "local" ? "Your location" : coords.label;
-  return (
-    <section className="muhurat-count" aria-label="Countdown to the next auspicious window">
-      <div className="muhurat-count-main">
-        <span className="eyebrow">{state.label}</span>
-        <h2>{state.name}</h2>
-        <div className={state.live ? "muhurat-timer muhurat-live" : "muhurat-timer"}>
-          <Clock3 aria-hidden="true" />
-          <span>{state.live ? "ends in" : "starts in"}</span>
-          <strong>{countdownText(state.secs)}</strong>
-        </div>
-        <p className="muhurat-note">{state.note} · {where}</p>
-        {state.live && (
-          <div className="muhurat-progress" aria-hidden="true">
-            <span style={{ width: `${Math.min(100, Math.max(0, state.progress * 100))}%` }} />
-          </div>
-        )}
-        <div className="muhurat-count-actions">
-          <Button variant="gold" size="sm" onClick={locate}>
-            <LocateFixed aria-hidden="true" />
-            {status === "asking" ? "Locating…" : status === "local" ? "Refresh location" : "Use my location"}
-          </Button>
-          <Button variant="celestial" size="sm" asChild>
-            <Link to="/muhurat">Full muhurat detail <ArrowRight aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </div>
-      <div className="muhurat-count-side">
-        <span><Sunrise aria-hidden="true" /><small>Sunrise</small><strong>{sky.sunrise}</strong></span>
-        <span><Sunset aria-hidden="true" /><small>Sunset</small><strong>{sky.sunset}</strong></span>
-        <span><Moon aria-hidden="true" /><small>Moonrise</small><strong>{sky.moonrise}</strong></span>
-        <span><Sparkles aria-hidden="true" /><small>Moon in</small><strong>{sky.rashi.split(" ")[0]}</strong></span>
-        <span><Sparkles aria-hidden="true" /><small>Nakshatra</small><strong>{sky.nakshatra}</strong></span>
-        <span className="sky-avoid"><Clock3 aria-hidden="true" /><small>Rahu Kaal</small><strong>{sky.rahu}</strong></span>
-      </div>
-    </section>
-  );
 }

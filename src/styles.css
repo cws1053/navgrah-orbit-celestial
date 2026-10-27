@@ -2651,186 +2651,66 @@ body {
   height: 15px;
   color: var(--primary);
 }
-/* Slim scrollable icon chip row (home). */
-.orbit-chips {
+.orbit-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.orbit-shortcut {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 2px 14px;
-  margin-bottom: 14px;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-.orbit-chips::-webkit-scrollbar {
-  display: none;
-}
-.orbit-chips > .navigation-button {
-  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  width: auto;
-  height: 38px;
-  padding: 0 14px;
-  flex-shrink: 0;
-  scroll-snap-align: start;
-  border-radius: 19px;
-  border: 1px solid color-mix(in oklch, var(--primary) 30%, var(--border));
-  background: var(--card);
-  color: var(--gold-soft);
-  font: 700 12px/1 var(--font-sans);
-  white-space: nowrap;
-  box-shadow: 0 1px 3px color-mix(in oklch, var(--navy) 12%, transparent);
-  transition: border-color 220ms, box-shadow 220ms, background 220ms, color 220ms, transform 220ms;
+  justify-content: flex-start;
+  gap: 11px;
+  height: auto;
+  min-height: 70px;
+  padding: 13px 16px;
+  border-radius: 20px;
+  white-space: normal;
+  text-align: left;
+  color: var(--on-navy);
+  background: var(--navy-gradient);
+  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  transition: border-color 240ms, box-shadow 240ms, transform 240ms;
 }
-.orbit-chips > .navigation-button > svg {
-  width: 16px;
-  height: 16px;
+.orbit-shortcut > svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
   color: var(--primary);
 }
-.orbit-chips > .orbit-chip-active {
-  background: var(--gold-gradient);
-  border-color: var(--primary);
-  color: var(--navy);
-  box-shadow: var(--breath-low);
+.orbit-shortcut b {
+  display: block;
+  font: 600 13px/1.25 var(--font-sans);
 }
-.orbit-chips > .orbit-chip-active > svg {
-  color: var(--navy);
+.orbit-shortcut small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: color-mix(in oklch, var(--gold-soft) 78%, transparent);
+}
+.orbit-shortcut:hover {
+  border-color: var(--primary);
+  box-shadow: var(--breath-low);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .orbit-chips > .navigation-button:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary);
-    box-shadow: var(--breath-high);
-  }
-}
-
-/* Live countdown to the next auspicious window. */
-.muhurat-count {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: center;
-  padding: 22px 24px;
-  margin-bottom: 26px;
-  border-radius: 28px;
-  border: 1px solid color-mix(in oklch, var(--primary) 40%, transparent);
-  background: var(--navy-gradient);
-  box-shadow: var(--breath-low);
-  color: var(--on-navy);
-}
-.muhurat-count .eyebrow {
-  color: var(--gold-soft);
-}
-.muhurat-count h2 {
-  margin: 6px 0 12px;
-  font: 600 27px/1.15 var(--font-serif);
-  color: var(--gold-soft);
-}
-.muhurat-timer {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-}
-.muhurat-timer > svg {
-  width: 16px;
-  height: 16px;
-  color: var(--primary);
-}
-.muhurat-timer > span {
-  font: 700 10px/1 var(--font-sans);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: color-mix(in oklch, var(--gold-soft) 70%, transparent);
-}
-.muhurat-timer > strong {
-  font: 600 30px/1 var(--font-serif);
-  font-variant-numeric: tabular-nums;
-  color: var(--gold-soft);
-}
-.muhurat-live > strong {
-  animation: gold-breathe 3.6s ease-in-out infinite;
-}
-.muhurat-note {
-  margin: 10px 0 0;
-  font-size: 11px;
-  color: color-mix(in oklch, var(--on-navy) 72%, transparent);
-}
-.muhurat-progress {
-  height: 4px;
-  margin-top: 12px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: color-mix(in oklch, var(--on-navy) 14%, transparent);
-}
-.muhurat-progress > span {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--gold-gradient);
-  transition: width 900ms linear;
-}
-.muhurat-count-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 16px;
-}
-.muhurat-count-side {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-}
-.muhurat-count-side > span {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  border: 1px solid color-mix(in oklch, var(--primary) 26%, transparent);
-  background: color-mix(in oklch, var(--primary) 8%, var(--navy));
-}
-.muhurat-count-side > span > svg {
-  width: 14px;
-  height: 14px;
-  color: var(--primary);
-}
-.muhurat-count-side small {
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: color-mix(in oklch, var(--on-navy) 80%, transparent);
-}
-.muhurat-count-side strong {
-  font: 600 13px/1.2 var(--font-sans);
-  color: var(--gold-soft);
-}
-.muhurat-count-side .sky-avoid strong {
-  color: color-mix(in oklch, var(--on-navy) 88%, transparent);
-}
-@media (max-width: 900px) {
-  .muhurat-count {
-    grid-template-columns: 1fr;
-  }
+  .orbit-shortcut:hover { transform: translateY(-2px); }
 }
 @media (max-width: 950px) {
   .market-search-row { padding: 0 24px 12px; }
+}
+@media (max-width: 900px) {
+  .orbit-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .market-search-row { top: 0; padding: 0 18px 12px; }
   .header-actions > .header-sky { display: inline-flex; }
   .header-sky { height: 30px; padding: 0 9px; font-size: 10px; }
-  .orbit-chips { gap: 7px; padding-bottom: 12px; margin-bottom: 12px; }
-  .orbit-chips > .navigation-button { height: 34px; padding: 0 12px; font-size: 11px; }
-  .muhurat-count { padding: 18px; border-radius: 22px; gap: 16px; margin-bottom: 20px; }
-  .muhurat-count h2 { font-size: 22px; margin-bottom: 8px; }
-  .muhurat-timer > strong { font-size: 24px; }
-  .muhurat-count-side { gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .muhurat-count-actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .muhurat-count-actions > * { width: 100%; }
+  .orbit-shortcuts { gap: 9px; margin-bottom: 16px; }
+  .orbit-shortcut { min-height: 62px; padding: 11px 12px; border-radius: 16px; }
+  .orbit-shortcut b { font-size: 12px; }
+  .orbit-shortcut small { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orbit-chips > .navigation-button { transition: none; }
-  .muhurat-live > strong { animation: none; }
-  .muhurat-progress > span { transition: none; }
+  .orbit-shortcut { transition: none; }
 }
