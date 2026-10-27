@@ -29,3 +29,4 @@
 - [x] Move Vedic Vastu Consultation, Palmistry Reading, Laxmi Pooja, Diwali Pooja and Kundli Pooja into one section at the bottom of the home page; the middle grid now shows the other services only.
 - [x] Verify the new bottom section on desktop and phone, its booking dialog, and that no service appears twice.
 - [x] Move the "Sacred services, personal guidance" grid (filters, heading, cards) to the very bottom of the home page, below the traditional guidance section.
+- [x] Books tab in bottom menu with Coming soon page

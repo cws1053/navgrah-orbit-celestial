@@ -27,7 +27,7 @@ export const posts: Post[] = [
   {
     slug: "diwali-2026-lakshmi-puja-muhurat-vidhi", date: "2026-11-08", tag: "Diwali",
     copy: {
-      en: { title: "Diwali 2026: Lakshmi Puja muhurat and step-by-step vidhi", description: "Diwali Lakshmi Puja is on 8 November 2026. Pradosh kaal and Sthir Lagna timing, samagri list and puja steps.", body: ["Diwali Lakshmi Puja is performed on Kartik Amavasya, Sunday, 8 November 2026. The most auspicious window is Pradosh kaal combined with Vrishabha (a fixed, Sthir lagna), approximately 5:55–7:50 PM in North India — local times vary.", "Samagri: a red cloth on a chowki, Lakshmi–Ganesh idols, kalash with mango leaves, coins, rice, kumkum, flowers, lotus, sweets, 11 or 21 diyas and khil-batashe.", "Steps: purify the space, invoke Ganesha first, establish the kalash, perform Lakshmi shodashopachara puja, recite Shri Suktam, offer aarti and light diyas throughout the home. Bhaishree can perform the complete Diwali Pooja for your family."] },
+      en: { title: "Diwali 2026: Lakshmi Puja muhurat and step-by-step vidhi", description: "Diwali Lakshmi Puja is on 8 November 2026. Pradosh kaal and Sthir Lagna timing, samagri list and puja steps.", body: ["Diwali Lakshmi Puja is performed on Kartik Amavasya, Sunday, 8 November 2026. The most auspicious window is Pradosh kaal combined with Vrishabha (a fixed, Sthir lagna), approximately 5:55–7:50 PM in North India — local times vary.", "Samagri: a red cloth on a chowki, Lakshmi–Ganesh idols, kalash with mango leaves, coins, rice, kumkum, flowers, lotus, sweets, 11 or 21 diyas and khil-batashe.", "Steps: purify the space, invoke Ganesha first, establish the kalash, perform Lakshmi shodashopachara puja, recite Shri Suktam, offer aarti and light diyas throughout the home."] },
       hi: { title: "दीपावली 2026: लक्ष्मी पूजा मुहूर्त और विधि", description: "दीपावली लक्ष्मी पूजा 8 नवंबर 2026 को है। प्रदोष काल, स्थिर लग्न, सामग्री और पूजा विधि।", body: ["लक्ष्मी पूजा कार्तिक अमावस्या, रविवार, 8 नवंबर 2026 को होगी। प्रदोष काल और वृषभ स्थिर लग्न का समय सबसे शुभ है, उत्तर भारत में लगभग शाम 5:55 से 7:50 बजे तक — स्थान अनुसार समय बदलता है।", "सामग्री: चौकी पर लाल वस्त्र, लक्ष्मी-गणेश प्रतिमा, आम के पत्तों वाला कलश, सिक्के, अक्षत, कुमकुम, कमल, मिठाई, 11 या 21 दीपक और खील-बताशे।", "विधि: स्थान शुद्ध करें, पहले गणेश पूजन, कलश स्थापना, लक्ष्मी षोडशोपचार पूजा, श्री सूक्त पाठ, आरती और पूरे घर में दीप जलाएं। भाईश्री आपके परिवार के लिए संपूर्ण दीपावली पूजा करा सकते हैं।"] },
       gu: { title: "દિવાળી 2026: લક્ષ્મી પૂજા મુહૂર્ત અને વિધિ", description: "દિવાળી લક્ષ્મી પૂજા 8 નવેમ્બર 2026 ના રોજ. પ્રદોષ કાળ, સ્થિર લગ્ન, સામગ્રી અને વિધિ.", body: ["લક્ષ્મી પૂજા આસો અમાસ, રવિવાર, 8 નવેમ્બર 2026 ના રોજ થશે. પ્રદોષ કાળ અને વૃષભ સ્થિર લગ્નનો સમય સૌથી શુભ છે, આશરે સાંજે 5:55 થી 7:50 — સ્થાન મુજબ સમય બદલાય છે.", "સામગ્રી: બાજઠ પર લાલ કપડું, લક્ષ્મી-ગણેશ મૂર્તિ, આંબાના પાન સાથે કળશ, સિક્કા, ચોખા, કંકુ, કમળ, મીઠાઈ અને 11 કે 21 દીવા.", "વિધિ: સ્થાન શુદ્ધ કરો, પહેલાં ગણેશ પૂજન, કળશ સ્થાપના, લક્ષ્મી ષોડશોપચાર પૂજા, શ્રી સૂક્ત પાઠ, આરતી અને આખા ઘરમાં દીવા. ભાઈશ્રી તમારા પરિવાર માટે સંપૂર્ણ દિવાળી પૂજા કરાવી શકે છે."] },
     },
@@ -52,7 +52,8 @@ function LangSwitch({ lang, to, slug }: { lang: Lang; to: "/blog" | "/blog/$slug
 export function BlogTeaser() {
   return <section className="orbit-section" aria-labelledby="blog-teaser-title">
     <div className="orbit-section-title"><div><span className="eyebrow">FESTIVAL GUIDES · BLOG</span><h2 id="blog-teaser-title">Upcoming pooja & vrat guides</h2></div><Button variant="link" asChild><Link to="/blog" search={{ lang: "en" }}>All articles <ArrowRight /></Link></Button></div>
-    <div className="blog-grid">{posts.map(p => <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} search={{ lang: "en" }} className="blog-card"><span className="eyebrow">{p.tag}</span><strong>{p.copy.en.title}</strong><small><CalendarDays aria-hidden="true" />{fmtDate(p.date, "en")}</small></Link>)}</div>
+    <div className="blog-grid">{posts.slice(0, 3).map(p => <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} search={{ lang: "en" }} className="blog-card"><span className="eyebrow">{p.tag}</span><strong>{p.copy.en.title}</strong><small><CalendarDays aria-hidden="true" />{fmtDate(p.date, "en")}</small></Link>)}</div>
+    <div className="free-more"><Button variant="celestial" asChild><Link to="/blog" search={{ lang: "en" }}>View all guides <ArrowRight /></Link></Button></div>
   </section>;
 }
 
@@ -63,7 +64,7 @@ export function BlogList({ lang }: { lang: Lang }) {
   </div>;
 }
 
-export function BlogArticle({ post, lang, onBook }: { post: Post; lang: Lang; onBook: () => void }) {
+export function BlogArticle({ post, lang }: { post: Post; lang: Lang; onBook?: () => void }) {
   const c = post.copy[lang];
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: post.date, inLanguage: lang, author: { "@type": "Person", name: "Shastri Shri Manojbhai Shukal (Bhaishree)" } };
   return <article className="orbit-detail blog-article" lang={lang}>
@@ -71,7 +72,39 @@ export function BlogArticle({ post, lang, onBook }: { post: Post; lang: Lang; on
     <header className="orbit-detail-intro"><span className="eyebrow">{post.tag} · {fmtDate(post.date, lang)}</span><h1>{c.title}</h1><p>{c.description}</p></header>
     <LangSwitch lang={lang} to="/blog/$slug" slug={post.slug} />
     {c.body.map((b, i) => <p key={i}>{b}</p>)}
-    <div className="fest-actions"><Button variant="gold" asChild><Link to="/consult" onClick={onBook}>Book this pooja with Bhaishree <ArrowRight /></Link></Button><Button variant="celestial" asChild><Link to="/muhurat">Today's muhurat</Link></Button></div>
+    <section className="blog-tips" aria-labelledby="tips-title"><h2 id="tips-title">{tipHeading[lang]}</h2><ol>{[...(postTips[post.slug] ?? []), ...commonTips].map(([t, d]) => <li key={t}><strong>{t}</strong><p>{d}</p></li>)}</ol></section>
+    <div className="fest-actions"><Button variant="celestial" asChild><Link to="/calendar">Hindu calendar</Link></Button><Button variant="celestial" asChild><Link to="/muhurat">Today's muhurat</Link></Button></div>
     <p className="orbit-caption">Timings are approximate traditional guidance; confirm local muhurat before the ritual.</p>
   </article>;
 }
+
+const tipHeading: Record<Lang, string> = { en: "Top tips for a meaningful pooja", hi: "पूजा के लिए मुख्य सुझाव (Top tips)", gu: "પૂજા માટે મુખ્ય સૂચનો (Top tips)" };
+const commonTips: [string, string][] = [
+  ["Sankalp before you begin", "Sit facing east or north, take water in the right palm and state your name, gotra, place, date and the purpose of the pooja. A clear sankalp gives the ritual its direction."],
+  ["Purity of space and self", "Bathe, wear clean (ideally unstitched or fresh) clothes, sweep and sprinkle Gangajal on the pooja area. Keep footwear, leather and phones away from the altar."],
+  ["Ganesha first, always", "Begin every pooja with Ganesh vandana and a small offering to remove obstacles, then invoke the main deity. Close with aarti, pradakshina and a kshama prarthana for any mistakes."],
+  ["Respect the muhurat and Rahu Kaal", "Start the main puja inside the auspicious window and avoid starting during Rahu Kaal. Times shift by city, so check sunrise, sunset and moonrise for your own location."],
+  ["Offer with intention, not excess", "Fresh flowers, pure ghee diyas, clean water and simple homemade naivedya are more traditional than costly items. Do not reuse wilted flowers or offer broken rice (akshat must be whole)."],
+];
+const postTips: Record<string, [string, string][]> = {
+  "karva-chauth-2026-moonrise-puja-vidhi": [
+    ["Plan the sargi well", "Eat fruits, dry fruits, coconut water and light sweets before sunrise. Avoid very salty or fried food — it makes the nirjala fast harder."],
+    ["Prepare the karva and thali early", "Fill the karva with water, keep a sieve (chhalni), diya, roli, rice, sweets and the katha book ready before Pradosh kaal so you are not rushed."],
+    ["Arghya at local moonrise", "Look at the Moon through the chhalni, offer arghya with water mixed with a little milk and rice, then see your husband's face and break the fast with water from his hands."],
+  ],
+  "dhanteras-2026-puja-muhurat-what-to-buy": [
+    ["Clean before you buy", "Clean the entrance and kitchen in the morning; Lakshmi is welcomed into a tidy, lit home."],
+    ["Yama deepam facing south", "After sunset, light a four-wick mustard-oil diya facing south outside the main door for the protection of the family."],
+    ["Buy in a good window", "Prefer purchases in the Pradosh kaal or Sthir lagna; avoid Rahu Kaal. Even a small silver coin, brass vessel, broom or whole coriander is enough."],
+  ],
+  "diwali-2026-lakshmi-puja-muhurat-vidhi": [
+    ["Set the chowki correctly", "Place the chowki in the north-east or north, with Ganesha on the left of Lakshmi (from your view) and the kalash on the right."],
+    ["Recite Shri Suktam with care", "Chant slowly; quality matters more than speed. If unsure, play a recitation and offer flowers at each verse."],
+    ["Keep one diya burning all night", "Keep the akhand ghee diya near the altar safely through the night and leave the main door slightly open for Lakshmi's arrival."],
+  ],
+  "chhath-puja-2026-arghya-time": [
+    ["Keep the prasad pure", "Thekua and other prasad are made in a cleaned kitchen with new or dedicated utensils, without onion or garlic."],
+    ["Reach the ghat before sunset", "Stand in water facing the Sun and offer arghya from the soop as the Sun touches the horizon; local sunset time matters."],
+    ["Usha arghya completes the vrat", "The next morning offer arghya to the rising Sun, then break the 36-hour fast with prasad and ginger water."],
+  ],
+};
