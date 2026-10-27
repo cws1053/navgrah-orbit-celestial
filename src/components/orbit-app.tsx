@@ -750,12 +750,12 @@ const quickTools = [
 ] as const;
 export function MuhuratPage() {
   const { selectService } = useContext(AppContext);
-  const { sky } = useLocalSky();
+  const { sky, coords } = useLocalSky();
   return (
     <Shell title="Pandit's daily desk">
       <LocalSkyDetail />
       <BrahminDaily onSelect={selectService} local={sky} />
-      <FestivalStrip />
+      <FestivalStrip moonrise={(d) => moonriseOn(d, coords)} />
     </Shell>
   );
 }
