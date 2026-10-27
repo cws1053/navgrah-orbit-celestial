@@ -557,50 +557,22 @@ function Marketplace({ full = false }: { full?: boolean }) {
         </Button>
       </div>
       )}
-      {home && (
-        <nav className="orbit-shortcuts" aria-label="Home shortcuts">
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/services">
-              <Grid2X2 aria-hidden="true" />
-              <span>
-                <b>All Services</b>
-                <small>Poojas, consultations, gems</small>
-              </span>
-            </Link>
-          </Button>
-          <Button
-            variant="celestial"
-            className="orbit-shortcut"
-            onClick={() => {
-              setCategory("Astrology");
-              setSearch("");
-              navigate({ to: "/services" });
-            }}
-          >
-            <Sparkles aria-hidden="true" />
-            <span>
-              <b>Astrology</b>
-              <small>Kundli, horoscope, doshas</small>
-            </span>
-          </Button>
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/muhurat">
-              <Sun aria-hidden="true" />
-              <span>
-                <b>Pandit's Daily Desk</b>
-                <small>Muhurat, kaal, panchang</small>
-              </span>
-            </Link>
-          </Button>
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/muhurat">
-              <CalendarDays aria-hidden="true" />
-              <span>
-                <b>Festivals &amp; Events</b>
-                <small>Dates, reminders, sharing</small>
-              </span>
-            </Link>
-          </Button>
+      {!full && (
+        <nav className="orbit-chips" aria-label="Quick browse">
+          <FilterChip label="All services" icon={Grid2X2} value="All" />
+          <FilterChip label="Astrology" icon={Sparkles} value="Astrology" />
+          <RouteChip to="/kundli" label="Kundli & charts" icon={OrbitIcon} />
+          <SearchChip label="Horoscope" icon={Moon} term="horoscope" />
+          <FilterChip label="Pooja & hawan" icon={Flower2} value="Pooja" />
+          <RouteChip to="/vastu" label="Vastu shastra" icon={Compass} />
+          <RouteChip to="/palm-reading" label="Palm reading" icon={Hand} />
+          <RouteChip to="/face-reading" label="Face reading" icon={ScanFace} />
+          <SearchChip label="Gems" icon={Gem} term="gem" />
+          <SearchChip label="Rudraksha" icon={CircleDot} term="rudraksha" />
+          <FilterChip label="Daily panchang" icon={Sun} value="Panchang" />
+          <RouteChip to="/muhurat" label="Muhurat & kaal" icon={Clock3} />
+          <FilterChip label="Bhagwad katha" icon={MessagesSquare} value="Katha" />
+          <RouteChip to="/muhurat" label="Festivals" icon={CalendarDays} />
         </nav>
       )}
       {home && <MuhuratCountdown />}
