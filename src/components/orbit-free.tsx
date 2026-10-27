@@ -189,11 +189,12 @@ export function FestivalStrip({ moonrise, compact }: { moonrise?: (d: Date) => D
     try { if (navigator.share) await navigator.share({ title: e.name, text }); else { await navigator.clipboard.writeText(text); setMsg("Muhurat details copied — paste to share."); } } catch { /* cancelled */ }
   };
   return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS & MUHURAT</span><h2 id="festival-title">Add to your calendar</h2></div><span className="orbit-caption"><CalendarDays aria-hidden="true" />Reminder 1 hour before</span></div>
-    <div className="fest-list">{festivalEvents.map(e => {
+    <div className="fest-list">{(compact ? festivalEvents.filter(e => !ready || new Date(e.iso).getTime() > Date.now() - 3600000).slice(0, 3) : festivalEvents).map(e => {
       const start = ready ? eventStart(e, moonrise) : new Date(e.iso);
       return <article key={e.name}><Flower2 aria-hidden="true" /><div><strong>{e.name}</strong><small>{ready ? when(start) : e.iso.slice(0, 10)}{e.moon && " · at your location"}</small>{!compact && <p>{e.note}</p>}</div>
         <div className="fest-actions"><Button variant="gold" size="sm" onClick={() => downloadIcs(e, start)}>{compact ? "Set reminder" : "Add + remind"}</Button>{!compact && <><Button variant="celestial" size="sm" asChild><a href={googleLink(e, start)} target="_blank" rel="noreferrer">Google</a></Button><Button variant="celestial" size="sm" onClick={() => share(e, start)}>Share</Button></>}</div></article>;
     })}</div>
+    {compact && <div className="free-more"><Button variant="celestial" asChild><Link to="/calendar">Open Hindu calendar <ArrowRight /></Link></Button></div>}
     {msg && <p className="orbit-caption" role="status">{msg}</p>}
     {!compact && <p className="orbit-caption">"Add + remind" works with iPhone, Android, Outlook and other calendars and sets an alert 1 hour before. Times are approximate (IST); regional observance can differ by a day.</p>}</section>;
 }

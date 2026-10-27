@@ -52,7 +52,8 @@ function LangSwitch({ lang, to, slug }: { lang: Lang; to: "/blog" | "/blog/$slug
 export function BlogTeaser() {
   return <section className="orbit-section" aria-labelledby="blog-teaser-title">
     <div className="orbit-section-title"><div><span className="eyebrow">FESTIVAL GUIDES · BLOG</span><h2 id="blog-teaser-title">Upcoming pooja & vrat guides</h2></div><Button variant="link" asChild><Link to="/blog" search={{ lang: "en" }}>All articles <ArrowRight /></Link></Button></div>
-    <div className="blog-grid">{posts.map(p => <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} search={{ lang: "en" }} className="blog-card"><span className="eyebrow">{p.tag}</span><strong>{p.copy.en.title}</strong><small><CalendarDays aria-hidden="true" />{fmtDate(p.date, "en")}</small></Link>)}</div>
+    <div className="blog-grid">{posts.slice(0, 3).map(p => <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} search={{ lang: "en" }} className="blog-card"><span className="eyebrow">{p.tag}</span><strong>{p.copy.en.title}</strong><small><CalendarDays aria-hidden="true" />{fmtDate(p.date, "en")}</small></Link>)}</div>
+    <div className="free-more"><Button variant="celestial" asChild><Link to="/blog" search={{ lang: "en" }}>View all guides <ArrowRight /></Link></Button></div>
   </section>;
 }
 
@@ -63,7 +64,7 @@ export function BlogList({ lang }: { lang: Lang }) {
   </div>;
 }
 
-export function BlogArticle({ post, lang, onBook }: { post: Post; lang: Lang; onBook: () => void }) {
+export function BlogArticle({ post, lang }: { post: Post; lang: Lang; onBook?: () => void }) {
   const c = post.copy[lang];
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: post.date, inLanguage: lang, author: { "@type": "Person", name: "Shastri Shri Manojbhai Shukal (Bhaishree)" } };
   return <article className="orbit-detail blog-article" lang={lang}>
@@ -71,7 +72,39 @@ export function BlogArticle({ post, lang, onBook }: { post: Post; lang: Lang; on
     <header className="orbit-detail-intro"><span className="eyebrow">{post.tag} · {fmtDate(post.date, lang)}</span><h1>{c.title}</h1><p>{c.description}</p></header>
     <LangSwitch lang={lang} to="/blog/$slug" slug={post.slug} />
     {c.body.map((b, i) => <p key={i}>{b}</p>)}
-    <div className="fest-actions"><Button variant="gold" asChild><Link to="/consult" onClick={onBook}>Book this pooja with Bhaishree <ArrowRight /></Link></Button><Button variant="celestial" asChild><Link to="/muhurat">Today's muhurat</Link></Button></div>
+    <section className="blog-tips" aria-labelledby="tips-title"><h2 id="tips-title">{tipHeading[lang]}</h2><ol>{[...(postTips[post.slug] ?? []), ...commonTips].map(([t, d]) => <li key={t}><strong>{t}</strong><p>{d}</p></li>)}</ol></section>
+    <div className="fest-actions"><Button variant="celestial" asChild><Link to="/calendar">Hindu calendar</Link></Button><Button variant="celestial" asChild><Link to="/muhurat">Today's muhurat</Link></Button></div>
     <p className="orbit-caption">Timings are approximate traditional guidance; confirm local muhurat before the ritual.</p>
   </article>;
 }
+
+const tipHeading: Record<Lang, string> = { en: "Top tips for a meaningful pooja", hi: "पूजा के लिए मुख्य सुझाव (Top tips)", gu: "પૂજા માટે મુખ્ય સૂચનો (Top tips)" };
+const commonTips: [string, string][] = [
+  ["Sankalp before you begin", "Sit facing east or north, take water in the right palm and state your name, gotra, place, date and the purpose of the pooja. A clear sankalp gives the ritual its direction."],
+  ["Purity of space and self", "Bathe, wear clean (ideally unstitched or fresh) clothes, sweep and sprinkle Gangajal on the pooja area. Keep footwear, leather and phones away from the altar."],
+  ["Ganesha first, always", "Begin every pooja with Ganesh vandana and a small offering to remove obstacles, then invoke the main deity. Close with aarti, pradakshina and a kshama prarthana for any mistakes."],
+  ["Respect the muhurat and Rahu Kaal", "Start the main puja inside the auspicious window and avoid starting during Rahu Kaal. Times shift by city, so check sunrise, sunset and moonrise for your own location."],
+  ["Offer with intention, not excess", "Fresh flowers, pure ghee diyas, clean water and simple homemade naivedya are more traditional than costly items. Do not reuse wilted flowers or offer broken rice (akshat must be whole)."],
+];
+const postTips: Record<string, [string, string][]> = {
+  "karva-chauth-2026-moonrise-puja-vidhi": [
+    ["Plan the sargi well", "Eat fruits, dry fruits, coconut water and light sweets before sunrise. Avoid very salty or fried food — it makes the nirjala fast harder."],
+    ["Prepare the karva and thali early", "Fill the karva with water, keep a sieve (chhalni), diya, roli, rice, sweets and the katha book ready before Pradosh kaal so you are not rushed."],
+    ["Arghya at local moonrise", "Look at the Moon through the chhalni, offer arghya with water mixed with a little milk and rice, then see your husband's face and break the fast with water from his hands."],
+  ],
+  "dhanteras-2026-puja-muhurat-what-to-buy": [
+    ["Clean before you buy", "Clean the entrance and kitchen in the morning; Lakshmi is welcomed into a tidy, lit home."],
+    ["Yama deepam facing south", "After sunset, light a four-wick mustard-oil diya facing south outside the main door for the protection of the family."],
+    ["Buy in a good window", "Prefer purchases in the Pradosh kaal or Sthir lagna; avoid Rahu Kaal. Even a small silver coin, brass vessel, broom or whole coriander is enough."],
+  ],
+  "diwali-2026-lakshmi-puja-muhurat-vidhi": [
+    ["Set the chowki correctly", "Place the chowki in the north-east or north, with Ganesha on the left of Lakshmi (from your view) and the kalash on the right."],
+    ["Recite Shri Suktam with care", "Chant slowly; quality matters more than speed. If unsure, play a recitation and offer flowers at each verse."],
+    ["Keep one diya burning all night", "Keep the akhand ghee diya near the altar safely through the night and leave the main door slightly open for Lakshmi's arrival."],
+  ],
+  "chhath-puja-2026-arghya-time": [
+    ["Keep the prasad pure", "Thekua and other prasad are made in a cleaned kitchen with new or dedicated utensils, without onion or garlic."],
+    ["Reach the ghat before sunset", "Stand in water facing the Sun and offer arghya from the soop as the Sun touches the horizon; local sunset time matters."],
+    ["Usha arghya completes the vrat", "The next morning offer arghya to the rising Sun, then break the 36-hour fast with prasad and ginger water."],
+  ],
+};
