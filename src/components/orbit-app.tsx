@@ -32,6 +32,7 @@ import {
   ShieldCheck,
   MapPin,
   LogOut,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -42,7 +43,7 @@ import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
-import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
+import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, MuhuratCountdown, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
@@ -234,7 +235,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             </div>
           </div>
         )}
-        {browsing && (
+        {path === "/services" && (
           <nav className="category-rail" aria-label="Service categories">
             {categories.map(({ value, label, icon: CategoryIcon }) => (
               <Button
@@ -506,6 +507,62 @@ function ExpertBanner() {
           <span>Bhaishree</span>
         </div>
     </section>
+  );
+}
+
+type OrbitRoute = "/kundli" | "/palm-reading" | "/face-reading" | "/vastu" | "/muhurat";
+
+const chipClass = (active: boolean) => `orbit-chip${active ? " orbit-chip-active" : ""}`;
+
+/** Slim pill that filters the marketplace by category. */
+function FilterChip({ label, icon: Icon, value }: { label: string; icon: LucideIcon; value: string }) {
+  const { category, setCategory, search, setSearch } = useContext(AppContext);
+  const active = category === value && !search;
+  return (
+    <Button
+      variant="navigation"
+      className={chipClass(active)}
+      aria-pressed={active}
+      onClick={() => {
+        setCategory(value);
+        setSearch("");
+      }}
+    >
+      <Icon aria-hidden="true" />
+      {label}
+    </Button>
+  );
+}
+
+/** Slim pill that searches the catalogue for one topic. */
+function SearchChip({ label, icon: Icon, term }: { label: string; icon: LucideIcon; term: string }) {
+  const { search, setSearch, setCategory } = useContext(AppContext);
+  const active = search.toLowerCase() === term;
+  return (
+    <Button
+      variant="navigation"
+      className={chipClass(active)}
+      aria-pressed={active}
+      onClick={() => {
+        setCategory("All");
+        setSearch(active ? "" : term);
+      }}
+    >
+      <Icon aria-hidden="true" />
+      {label}
+    </Button>
+  );
+}
+
+/** Slim pill that opens one of the dedicated tools. */
+function RouteChip<T extends OrbitRoute>({ to, label, icon: Icon }: { to: T; label: string; icon: LucideIcon }) {
+  return (
+    <Button variant="navigation" className="orbit-chip" asChild>
+      <Link to={to}>
+        <Icon aria-hidden="true" />
+        {label}
+      </Link>
+    </Button>
   );
 }
 
