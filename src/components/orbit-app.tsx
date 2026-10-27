@@ -615,7 +615,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
       )}
       {!full && (
         <nav className="orbit-chips" aria-label="Quick browse">
-          <FilterChip label="All services" icon={Grid2X2} value="All" />
+          <RouteChip to="/services" label="All services" icon={Grid2X2} />
           <FilterChip label="Astrology" icon={Sparkles} value="Astrology" />
           <RouteChip to="/kundli" label="Kundli & charts" icon={OrbitIcon} />
           <SearchChip label="Horoscope" icon={Moon} term="horoscope" />

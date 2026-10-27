@@ -176,6 +176,25 @@ export function countdownText(secs: number) {
   return `${sec}s`;
 }
 
+export type SkyWindow = { name: string; good: boolean; from: number; to: number };
+
+/**
+ * Which auspicious window the strip should announce right now: the one that is
+ * live, the next one due today, or tomorrow's Brahma Muhurat once both have passed.
+ */
+export function muhuratState(windows: SkyWindow[], nowMin: number, sunriseMin: number) {
+  const good = windows.filter((w) => w.good);
+  const live = good.find((w) => nowMin >= w.from && nowMin < w.to);
+  if (live) {
+    return { label: "Happening now", name: live.name, secs: (live.to - nowMin) * 60, note: `until ${fmtMin(live.to)}`, progress: (nowMin - live.from) / (live.to - live.from), live: true };
+  }
+  const next = good.find((w) => nowMin < w.from);
+  if (next) {
+    return { label: "Next auspicious window", name: next.name, secs: (next.from - nowMin) * 60, note: `${fmtMin(next.from)} – ${fmtMin(next.to)}`, progress: 0, live: false };
+  }
+  return { label: "Next auspicious window", name: "Brahma Muhurat", secs: (1440 - nowMin + sunriseMin - 96) * 60, note: `tomorrow, ${fmtMin(sunriseMin - 96)} – ${fmtMin(sunriseMin - 48)}`, progress: 0, live: false };
+}
+
 /**
  * Live countdown to the next auspicious window for the visitor's own location.
  * Ticks every second; Brahma and Abhijit Muhurat are the auspicious windows used.
