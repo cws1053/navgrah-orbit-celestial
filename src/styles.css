@@ -2326,3 +2326,45 @@ body {
 @media (max-width: 1000px) { .free-grid { grid-template-columns: repeat(3, 1fr); } .free-kaal { grid-template-columns: repeat(3, 1fr); } .free-chog { grid-template-columns: repeat(4, 1fr); } .free-muhurat { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .free-grid { grid-template-columns: 1fr 1fr; } .free-kaal { grid-template-columns: 1fr 1fr; } .free-chog, .free-hora { grid-template-columns: repeat(3, 1fr); } .free-muhurat, .free-calc-row { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .free-tile.navigation-button { transition: none; } .free-tile.navigation-button:hover { transform: none; } }
+
+/* Collapsing search header, quick menu, local sky, festival calendar, blog */
+.market-search { transition: border-color 240ms, box-shadow 240ms, max-height 320ms ease, opacity 240ms ease, margin 320ms ease; max-height: 60px; }
+.market-header-compact .market-search { max-height: 0; opacity: 0; margin-top: 0; overflow: hidden; pointer-events: none; border-width: 0; }
+@media (max-width: 760px) { .market-header { height: auto; min-height: 64px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; transition: padding 320ms ease; } }
+.quick-menu { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 2px; scrollbar-width: none; }
+.quick-menu a { display: grid; justify-items: center; gap: 6px; min-width: 64px; font-size: 12px; font-weight: 600; color: var(--navy); height: auto; padding: 4px; }
+.quick-menu .category-icon { width: 48px; height: 48px; }
+.sky-strip { display: grid; gap: 12px; padding: 18px; border-radius: var(--radius-surface); background: var(--navy-gradient); color: var(--paper-muted); box-shadow: var(--shadow-soft); animation: gentle-arrival 650ms ease both; }
+.sky-strip-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sky-strip-head h2 { font: 600 22px/1.1 var(--font-serif); color: var(--gold-highlight); margin: 2px 0 0; }
+.sky-strip-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.sky-strip-row > span { flex: 0 0 auto; display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid color-mix(in oklch, var(--gold-soft) 28%, transparent); min-width: 104px; }
+.sky-strip-row svg { width: 16px; height: 16px; color: var(--gold-soft); }
+.sky-strip-row small { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.sky-strip-row strong { font-size: 13px; color: var(--gold-highlight); white-space: nowrap; }
+.sky-strip-row .sky-good { border-color: var(--gold-soft); }
+.sky-strip-row .sky-avoid strong { color: var(--paper-muted); }
+.sky-strip > .gold-button { justify-self: start; }
+.sky-glimpse .free-kaal { grid-template-columns: repeat(4, 1fr); margin-bottom: 12px; }
+.fest-list { display: grid; gap: 10px; }
+.fest-list article { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--radius-control); background: var(--navy-gradient); color: var(--paper-muted); }
+.fest-list article > svg { color: var(--gold-soft); width: 22px; height: 22px; }
+.fest-list strong { color: var(--gold-highlight); font-size: 15px; display: block; }
+.fest-list small { font-size: 12px; opacity: .85; }
+.fest-list p { margin: 4px 0 0; font-size: 12px; opacity: .75; }
+.fest-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.blog-card { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: var(--radius-control); border: 1px solid var(--paper-border); background: var(--paper-muted); color: var(--navy); transition: box-shadow 240ms, border-color 240ms; }
+.blog-card:hover { border-color: var(--gold-soft); box-shadow: var(--shadow-soft); }
+.blog-card strong { font: 600 18px/1.2 var(--font-serif); }
+.blog-card p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.blog-card small { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-muted); }
+.blog-card small svg { width: 14px; height: 14px; }
+.blog-article { max-width: 760px; }
+.blog-article > p { font-size: 16px; line-height: 1.7; color: var(--navy); }
+@media (max-width: 600px) {
+  .fest-list article { grid-template-columns: auto 1fr; }
+  .fest-actions { grid-column: 1 / -1; }
+  .sky-glimpse .free-kaal { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .market-search, .sky-strip { transition: none; animation: none; } }
