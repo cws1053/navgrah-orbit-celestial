@@ -607,6 +607,91 @@ function Marketplace({ full = false }: { full?: boolean }) {
     setShort(false);
     setSort("featured");
   };
+  const servicesBlock = (
+    <>
+      <div className="market-filterbar">
+        <div className="market-filters">
+          <Button
+            variant="celestial"
+            className={!budget && !short ? "filter-selected" : ""}
+            onClick={clear}
+          >
+            All Categories
+          </Button>
+          <Button
+            variant="celestial"
+            aria-pressed={budget}
+            className={budget ? "filter-selected" : ""}
+            onClick={() => setBudget(!budget)}
+          >
+            {budget && <Check />}Under ₹2,000
+          </Button>
+          <Button
+            variant="celestial"
+            aria-pressed={short}
+            className={short ? "filter-selected" : ""}
+            onClick={() => setShort(!short)}
+          >
+            <Clock3 />
+            Short sessions
+          </Button>
+          <Button variant="celestial" onClick={() => setPanchang(true)}>
+            <Sun />
+            Today's Muhurat
+          </Button>
+        </div>
+        <label className="market-sort">
+          Sort by:
+          <select aria-label="Sort services" value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="featured">Featured</option>
+            <option value="price">Price: low to high</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div className="market-section-heading">
+        <h2>
+          {category === "Panchang"
+            ? "Daily Panchang"
+            : search
+              ? `Results for “${search}”`
+              : full
+                ? "Services & Pooja"
+                : "Sacred services, personal guidance"}
+        </h2>
+        <span aria-live="polite">
+          {category === "Panchang" ? "Daily guide" : `${filtered.length} services`}
+        </span>
+      </div>
+      {category === "Panchang" ? (
+        <section className="daily-guide">
+          <Sun />
+          <h2>Today's auspicious moments</h2>
+          <p>Abhijit Muhurat · 11:58 AM – 12:45 PM</p>
+          <p>Amrit Kaal · 04:32 PM – 06:10 PM</p>
+          <Button variant="gold" onClick={() => setPanchang(true)}>
+            View full Panchang <ArrowRight />
+          </Button>
+        </section>
+      ) : (
+        <div className="marketplace-grid">
+          {filtered.map((s) => (
+            <ServiceCard key={s.name} service={s} onBook={() => setSelected(s)} />
+          ))}
+        </div>
+      )}
+      {filtered.length === 0 && category !== "Panchang" && (
+        <div className="empty-state">
+          <Search />
+          <h2>No services found</h2>
+          <p>Try another search or category.</p>
+          <Button variant="gold" onClick={clear}>
+            Clear filters
+          </Button>
+        </div>
+      )}
+    </>
+  );
   return (
     <Shell title={full ? "Services & Pooja" : "Home"}>
       {!home && (
@@ -692,6 +777,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <FestivalStrip moonrise={(d) => moonriseOn(d, local.coords)} />
           <BlogTeaser />
           <HomeFeatureServices onBook={setSelected} />
+          {servicesBlock}
         </>
       )}
       <p className="demo-note">
