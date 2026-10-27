@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import * as SunCalcNs from "suncalc";
 const SunCalc = ((SunCalcNs as unknown as { default?: typeof SunCalcNs }).default ?? SunCalcNs) as typeof SunCalcNs;
-import { ArrowRight, MapPin, Moon, Sunrise, Sunset, Sparkles, LocateFixed } from "lucide-react";
+import { ArrowRight, Clock3, MapPin, Moon, Sunrise, Sunset, Sparkles, LocateFixed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export type Coords = { lat: number; lng: number; label: string };
@@ -87,6 +87,33 @@ export function useLocalSky() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return { coords, now, status, locate, sky: now ? skyFor(now, coords) : null };
+}
+
+/**
+ * Small header button: shows sunrise or sunset while it is within an hour,
+ * otherwise the visitor's own clock. Opens the daily desk for the full detail.
+ */
+export function HeaderSky() {
+  const { sky, now, coords, status } = useLocalSky();
+  const nowMin = mins(now);
+  const near = (t: number) => nowMin !== null && Math.abs(nowMin - t) <= 60;
+  const close = sky && near(sky.sunriseMin) ? "rise" : sky && near(sky.sunsetMin) ? "set" : "clock";
+  const Icon = close === "rise" ? Sunrise : close === "set" ? Sunset : Clock3;
+  const text =
+    close === "rise"
+      ? `Sunrise ${sky?.sunrise}`
+      : close === "set"
+        ? `Sunset ${sky?.sunset}`
+        : fmtMin(nowMin);
+  const where = status === "local" ? "Your location" : coords.label;
+  return (
+    <Button variant="celestial" size="sm" className="header-sky" asChild>
+      <Link to="/muhurat" title={`${text} · ${where} · today's muhurat`}>
+        <Icon aria-hidden="true" />
+        <span>{text}</span>
+      </Link>
+    </Button>
+  );
 }
 
 export function TodaySkyStrip() {

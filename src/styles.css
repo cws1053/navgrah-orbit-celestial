@@ -2613,3 +2613,111 @@ body {
     transition: none;
   }
 }
+
+/* Header search row and home shortcut buttons. */
+.header-actions {
+  margin-left: auto;
+}
+.market-search-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-height: 76px;
+  padding: 0 32px 14px;
+  background: var(--navy-gradient);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  transition: max-height 320ms ease, opacity 320ms ease, padding 320ms ease;
+}
+.market-search-row > .market-search {
+  flex: 1;
+  min-width: 0;
+}
+.market-search-hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-bottom: 0;
+  border-bottom-width: 0;
+  pointer-events: none;
+}
+.header-sky {
+  height: 32px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--gold-soft);
+  background: color-mix(in oklch, var(--primary) 14%, var(--navy));
+  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+}
+.header-sky svg {
+  width: 15px;
+  height: 15px;
+  color: var(--primary);
+}
+.orbit-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.orbit-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  height: auto;
+  min-height: 70px;
+  padding: 13px 16px;
+  border-radius: 20px;
+  white-space: normal;
+  text-align: left;
+  color: var(--on-navy);
+  background: var(--navy-gradient);
+  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  transition: border-color 240ms, box-shadow 240ms, transform 240ms;
+}
+.orbit-shortcut > svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.orbit-shortcut b {
+  display: block;
+  font: 600 13px/1.25 var(--font-sans);
+}
+.orbit-shortcut small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: color-mix(in oklch, var(--gold-soft) 78%, transparent);
+}
+.orbit-shortcut:hover {
+  border-color: var(--primary);
+  box-shadow: var(--breath-low);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .orbit-shortcut:hover { transform: translateY(-2px); }
+}
+@media (max-width: 950px) {
+  .market-search-row { padding: 0 24px 12px; }
+}
+@media (max-width: 900px) {
+  .orbit-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .market-search-row { padding: 0 18px 12px; }
+  .header-actions > .header-sky { display: inline-flex; }
+  .header-sky { height: 30px; padding: 0 9px; font-size: 10px; }
+  .orbit-shortcuts { gap: 9px; margin-bottom: 16px; }
+  .orbit-shortcut { min-height: 62px; padding: 11px 12px; border-radius: 16px; }
+  .orbit-shortcut b { font-size: 12px; }
+  .orbit-shortcut small { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-search-row { transition: none; }
+  .orbit-shortcut { transition: none; }
+}
