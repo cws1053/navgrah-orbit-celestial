@@ -365,14 +365,15 @@ export function OrbitSplash({ loop = false, ms = BOOT_MS }: { loop?: boolean; ms
 export function OrbitGate({ children }: { children: ReactNode }) {
   const firstVisit = useFirstVisit();
   const loading = useRouterState({ select: (s) => s.isLoading });
-  const [bootPhase, setBootPhase] = useState<"show" | "exit" | "gone">(firstVisit ? "show" : "gone");
+  const [exiting, setExiting] = useState(false);
+  const [bootDone, setBootDone] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
   useEffect(() => {
     if (!firstVisit) return;
-    const a = window.setTimeout(() => setBootPhase("exit"), BOOT_MS);
+    const a = window.setTimeout(() => setExiting(true), BOOT_MS);
     const b = window.setTimeout(() => {
-      setBootPhase("gone");
+      setBootDone(true);
       try {
         window.localStorage.setItem(BOOT_FLAG, "1");
       } catch {
@@ -394,15 +395,17 @@ export function OrbitGate({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(id);
   }, [loading]);
 
+  const showBoot = firstVisit && !bootDone;
+
   return (
     <>
       {children}
-      {bootPhase !== "gone" && (
-        <div className="orbit-splash-wrap" data-state={bootPhase}>
+      {showBoot && (
+        <div className="orbit-splash-wrap" data-state={exiting ? "exit" : "show"}>
           <OrbitSplash ms={BOOT_MS} />
         </div>
       )}
-      {transitioning && bootPhase === "gone" && (
+      {transitioning && !showBoot && (
         <div className="orbit-splash-wrap orbit-splash-overlay">
           <OrbitSplash loop />
         </div>
