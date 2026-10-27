@@ -2799,7 +2799,7 @@ body {
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in oklch, var(--on-navy) 62%, transparent);
+  color: color-mix(in oklch, var(--on-navy) 80%, transparent);
 }
 .muhurat-count-side strong {
   font: 600 13px/1.2 var(--font-sans);
@@ -2826,6 +2826,8 @@ body {
   .muhurat-count h2 { font-size: 22px; margin-bottom: 8px; }
   .muhurat-timer > strong { font-size: 24px; }
   .muhurat-count-side { gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .muhurat-count-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .muhurat-count-actions > * { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-chips > .navigation-button { transition: none; }
