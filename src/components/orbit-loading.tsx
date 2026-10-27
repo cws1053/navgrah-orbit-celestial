@@ -3,6 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 const BOOT_FLAG = "orbit-boot-seen";
 const BOOT_MS = 2600;
+const RETURN_MS = 300;
 const EXIT_MS = 700;
 
 const steps = [
@@ -363,8 +364,9 @@ export function OrbitSplash({ loop = false, ms = BOOT_MS }: { loop?: boolean; ms
 }
 
 /**
- * Shows the loading screen on a device's first visit, and again whenever the
- * router is busy loading a page. Everything else stays untouched underneath.
+ * Keeps the loading screen over the app while it starts up: the full cinematic
+ * beat the first time a device opens it, a brief one on every later load, and
+ * again whenever the router is busy loading a page.
  */
 export function OrbitGate({ children }: { children: ReactNode }) {
   const seen = useBootSeen();
