@@ -2571,24 +2571,6 @@ body {
   flex: 1;
   min-width: 0;
 }
-.header-actions > .header-sky {
-  width: auto;
-  height: 32px;
-  padding: 0 12px;
-  gap: 6px;
-  border-radius: 16px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--gold-soft);
-  background: color-mix(in oklch, var(--primary) 14%, var(--navy));
-  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
-}
-.header-sky svg {
-  width: 15px;
-  height: 15px;
-  color: var(--primary);
-}
 .orbit-shortcuts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2642,8 +2624,6 @@ body {
 }
 @media (max-width: 600px) {
   .market-search-row { top: 0; padding: 0 18px 12px; }
-  .header-actions > .header-sky { display: inline-flex; }
-  .header-sky { height: 30px; padding: 0 9px; font-size: 10px; }
   .orbit-shortcuts { gap: 9px; margin-bottom: 16px; }
   .orbit-shortcut { min-height: 62px; padding: 11px 12px; border-radius: 16px; }
   .orbit-shortcut b { font-size: 12px; }
