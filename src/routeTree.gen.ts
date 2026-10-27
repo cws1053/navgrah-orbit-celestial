@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingsRouteImport } from './routes/bookings'
+import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ConsultRouteImport } from './routes/consult'
 import { Route as FaceReadingRouteImport } from './routes/face-reading'
 import { Route as KundliRouteImport } from './routes/kundli'
@@ -31,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const BookingsRoute = BookingsRouteImport.update({
   id: '/bookings',
   path: '/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsultRoute = ConsultRouteImport.update({
@@ -92,6 +98,7 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bookings': typeof BookingsRoute
+  '/calendar': typeof CalendarRoute
   '/consult': typeof ConsultRoute
   '/face-reading': typeof FaceReadingRoute
   '/kundli': typeof KundliRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bookings': typeof BookingsRoute
+  '/calendar': typeof CalendarRoute
   '/consult': typeof ConsultRoute
   '/face-reading': typeof FaceReadingRoute
   '/kundli': typeof KundliRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bookings': typeof BookingsRoute
+  '/calendar': typeof CalendarRoute
   '/consult': typeof ConsultRoute
   '/face-reading': typeof FaceReadingRoute
   '/kundli': typeof KundliRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bookings'
+    | '/calendar'
     | '/consult'
     | '/face-reading'
     | '/kundli'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bookings'
+    | '/calendar'
     | '/consult'
     | '/face-reading'
     | '/kundli'
@@ -170,6 +181,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/bookings'
+    | '/calendar'
     | '/consult'
     | '/face-reading'
     | '/kundli'
@@ -186,6 +198,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingsRoute: typeof BookingsRoute
+  CalendarRoute: typeof CalendarRoute
   ConsultRoute: typeof ConsultRoute
   FaceReadingRoute: typeof FaceReadingRoute
   KundliRoute: typeof KundliRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/bookings'
       fullPath: '/bookings'
       preLoaderRoute: typeof BookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/consult': {
@@ -298,6 +318,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingsRoute: BookingsRoute,
+  CalendarRoute: CalendarRoute,
   ConsultRoute: ConsultRoute,
   FaceReadingRoute: FaceReadingRoute,
   KundliRoute: KundliRoute,
