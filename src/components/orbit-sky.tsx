@@ -62,7 +62,7 @@ export function skyFor(date: Date, c: Coords) {
 }
 
 export function moonriseOn(date: Date, c: Coords) {
-  return SunCalc.getMoonTimes(date, c.lat, c.lng).rise;
+  return SunCalc.getMoonTimes(date, c.lat, c.lng).rise ?? undefined;
 }
 
 /** Device location after hydration (asks permission once), with a Delhi fallback. */
