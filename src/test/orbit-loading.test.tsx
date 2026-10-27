@@ -14,7 +14,7 @@ function mountApp() {
   const home = createRoute({ getParentRoute: () => root, path: "/", component: () => <div>the app underneath</div> });
   const router = createRouter({
     routeTree: root.addChildren([home]),
-    history: createMemoryHistory({ initialRoute: "/" }),
+    history: createMemoryHistory({ initialEntries: ["/"] }),
   });
   return render(<RouterProvider router={router} />);
 }
