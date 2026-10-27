@@ -190,14 +190,7 @@ export function MuhuratCountdown() {
   if (!sky) return null;
   const d = new Date(tick);
   const nowMin = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
-  const good = sky.windows.filter((w) => w.good);
-  const live = good.find((w) => nowMin >= w.from && nowMin < w.to);
-  const next = good.find((w) => nowMin < w.from);
-  const state = live
-    ? { label: "Happening now", name: live.name, secs: (live.to - nowMin) * 60, note: `until ${fmtMin(live.to)}`, progress: (nowMin - live.from) / (live.to - live.from), live: true }
-    : next
-      ? { label: "Next auspicious window", name: next.name, secs: (next.from - nowMin) * 60, note: `${fmtMin(next.from)} – ${fmtMin(next.to)}`, progress: 0, live: false }
-      : { label: "Next auspicious window", name: "Brahma Muhurat", secs: (1440 - nowMin + sky.sunriseMin - 96) * 60, note: `tomorrow, ${fmtMin(sky.sunriseMin - 96)} – ${fmtMin(sky.sunriseMin - 48)}`, progress: 0, live: false };
+  const state = muhuratState(sky.windows, nowMin, sky.sunriseMin);
   const where = status === "local" ? "Your location" : coords.label;
   return (
     <section className="muhurat-count" aria-label="Countdown to the next auspicious window">

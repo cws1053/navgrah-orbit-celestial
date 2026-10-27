@@ -510,7 +510,7 @@ function ExpertBanner() {
   );
 }
 
-type OrbitRoute = "/kundli" | "/palm-reading" | "/face-reading" | "/vastu" | "/muhurat";
+type OrbitRoute = "/services" | "/kundli" | "/palm-reading" | "/face-reading" | "/vastu" | "/muhurat";
 
 const chipClass = (active: boolean) => `orbit-chip${active ? " orbit-chip-active" : ""}`;
 
