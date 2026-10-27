@@ -41,7 +41,7 @@ import havan from "@/assets/havan.jpg";
 import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
-import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
+import { FreeTools, BrahminDaily, FestivalStrip, HinduCalendar } from "@/components/orbit-free";
 import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
@@ -114,8 +114,8 @@ const bottomNav = [
   { label: "Home", to: "/", icon: House },
   { label: "Kundli", to: "/kundli", icon: OrbitIcon },
   { label: "Consult", to: "/consult", icon: MessagesSquare },
-  { label: "Pooja", to: "/services", icon: Flower2 },
-  { label: "Bookings", to: "/bookings", icon: CalendarDays },
+  { label: "Bookings", to: "/bookings", icon: Flower2 },
+  { label: "Calendar", to: "/calendar", icon: CalendarDays },
 ] as const;
 function Logo() {
   return (
@@ -774,7 +774,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <Discovery onSelect={selectService} part="rest" />
           <PanditGlimpse />
           <VastuTeaser />
-          <FestivalStrip moonrise={(d) => moonriseOn(d, local.coords)} />
+          <FestivalStrip compact moonrise={(d) => moonriseOn(d, local.coords)} />
           <BlogTeaser />
           <HomeFeatureServices onBook={setSelected} />
           {servicesBlock}
@@ -1308,4 +1308,8 @@ export function ProfilePage() {
       </Button>
     </Shell>
   );
+}
+
+export function CalendarPage() {
+  return <Shell title="Hindu calendar"><HinduCalendar /></Shell>;
 }

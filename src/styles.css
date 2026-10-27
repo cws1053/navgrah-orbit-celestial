@@ -2790,3 +2790,13 @@ html {
     border-radius: 22px;
   }
 }
+.hcal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hcal-head h2 { margin: 0; color: var(--navy); }
+.hcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 14px 0; }
+.hcal-wd { text-align: center; font-size: 11px; font-weight: 700; color: var(--gold-deep, var(--navy)); }
+.hcal-day { position: relative; aspect-ratio: 1; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--navy) 12%, transparent); background: var(--paper-muted); color: var(--navy); font-weight: 600; cursor: pointer; transition: transform .2s ease; }
+.hcal-day i { position: absolute; bottom: 5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--gold-soft); }
+.hcal-event { border-color: var(--gold-soft); }
+.hcal-sel { outline: 2px solid var(--gold-soft); }
+.hcal-today { background: var(--navy-gradient); color: var(--gold-highlight); box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold-soft) 45%, transparent); }
+.hcal-day:active { transform: scale(.94); }
