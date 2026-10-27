@@ -603,24 +603,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           </Button>
         </nav>
       )}
-      {home && (
-        <div className="panchang-strip" aria-label="Today's muhurat at a glance">
-          <span className="panchang-date">
-            <Sun /> {local.sky ? local.sky.tithi : "Today"}
-          </span>
-          <span>
-            Nakshatra: <strong>{local.sky?.nakshatra ?? "—"}</strong>
-          </span>
-          <span className="strip-nakshatra">
-            Moon in <strong>{local.sky?.rashi.split(" ")[0] ?? "—"}</strong>
-          </span>
-          <Button variant="celestial" asChild>
-            <Link to="/muhurat">
-              Abhijit Muhurat: {local.sky?.abhijit ?? "—"} <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      )}
+      {home && <MuhuratCountdown />}
       {home && <FreeTools onSelect={selectService} />}
       {full && <ExpertBanner />}
       {full && <ExploreLinks />}
