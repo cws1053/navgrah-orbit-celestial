@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import SunCalc from "suncalc";
+import * as SunCalcNs from "suncalc";
+const SunCalc = ((SunCalcNs as unknown as { default?: typeof SunCalcNs }).default ?? SunCalcNs) as typeof SunCalcNs;
 import { ArrowRight, MapPin, Moon, Sunrise, Sunset, Sparkles, LocateFixed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
