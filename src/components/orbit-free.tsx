@@ -220,6 +220,6 @@ export function BrahminDaily({ onSelect, local }: Props & { local?: LocalTimes |
     <h3 className="free-sub">Shubh Muhurat · Nov – Dec 2026</h3>
     <div className="free-muhurat">{muhurats.map(({ name, icon: Icon, dates }) => <article key={name}><Icon aria-hidden="true" /><div><strong>{name}</strong><small>{dates}</small></div><Button variant="celestial" size="sm" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Confirm</Link></Button></article>)}</div>
     <div className="free-result"><strong>Today's vrat & puja</strong><p>{vratByDay[wd]}</p></div>
-    <p className="orbit-caption">Approximate times for an Indian sunrise of 6:30 AM. Confirm exact local muhurat with Bhaishree before any sanskar.</p>
+    <p className="orbit-caption">{local ? "Calculated from sunrise and sunset at your location." : "Approximate times for an Indian sunrise of 6:30 AM."} Confirm exact local muhurat with Bhaishree before any sanskar.</p>
   </section>;
 }
