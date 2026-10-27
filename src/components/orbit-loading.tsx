@@ -367,28 +367,30 @@ export function OrbitSplash({ loop = false, ms = BOOT_MS }: { loop?: boolean; ms
  * router is busy loading a page. Everything else stays untouched underneath.
  */
 export function OrbitGate({ children }: { children: ReactNode }) {
-  const firstVisit = useFirstVisit();
+  const seen = useBootSeen();
   const loading = useRouterState({ select: (s) => s.isLoading });
   const [exiting, setExiting] = useState(false);
   const [bootDone, setBootDone] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
   useEffect(() => {
-    if (!firstVisit) return;
-    const a = window.setTimeout(() => setExiting(true), BOOT_MS);
+    const hold = seen ? RETURN_MS : BOOT_MS;
+    const a = window.setTimeout(() => setExiting(true), hold);
     const b = window.setTimeout(() => {
       setBootDone(true);
-      try {
-        window.localStorage.setItem(BOOT_FLAG, "1");
-      } catch {
-        /* storage unavailable — the splash simply shows again next time */
+      if (!seen) {
+        try {
+          window.localStorage.setItem(BOOT_FLAG, "1");
+        } catch {
+          /* storage unavailable — the splash simply shows again next time */
+        }
       }
-    }, BOOT_MS + EXIT_MS);
+    }, hold + EXIT_MS);
     return () => {
       window.clearTimeout(a);
       window.clearTimeout(b);
     };
-  }, [firstVisit]);
+  }, [seen]);
 
   useEffect(() => {
     if (!loading) {
@@ -399,7 +401,7 @@ export function OrbitGate({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(id);
   }, [loading]);
 
-  const showBoot = firstVisit && !bootDone;
+  const showBoot = !bootDone;
 
   return (
     <>
