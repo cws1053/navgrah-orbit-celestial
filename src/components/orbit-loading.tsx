@@ -34,7 +34,7 @@ const grahas: Graha[] = [
   { id: "prithvi", name: "Prithvi", vedic: "पृथ्वी", ring: 2, speed: 0.65 },
 ];
 
-const RINGS = [104, 168, 232];
+const RINGS: [number, number, number] = [104, 168, 232];
 const color = (id: string) => `var(--graha-${id})`;
 const glow = (id: string) => `var(--graha-${id}-glow)`;
 
