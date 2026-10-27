@@ -78,8 +78,13 @@ describe("Astrology shortcut tools", () => {
   it("opens the Rahu Kaal calculator with its approximate time", async () => {
     const router = await mountAstrologyTools();
     await router.load();
-    fireEvent.click(screen.getByText("Today's Rahu Kaal"));
+    await act(async () => {
+      fireEvent.click(screen.getByText("Today's Rahu Kaal"));
+    });
     expect(await screen.findByText(/approximate, from a 6:00 AM sunrise/)).toBeInTheDocument();
     expect(screen.getByText("Ask Bhaishree personally")).toBeInTheDocument();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
   });
 });
