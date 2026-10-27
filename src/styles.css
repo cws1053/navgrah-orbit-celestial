@@ -2397,14 +2397,32 @@ body {
   inset: 0;
   z-index: 100;
   opacity: 1;
-  transition: opacity 680ms ease;
+  animation: orbit-splash-enter 900ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  transition:
+    opacity 640ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 640ms cubic-bezier(0.32, 0.72, 0, 1),
+    filter 640ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes orbit-splash-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
 }
 .orbit-splash-wrap[data-state="exit"] {
   opacity: 0;
+  transform: scale(1.035);
+  filter: blur(12px);
   pointer-events: none;
 }
 .orbit-splash-overlay {
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary) 25%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary) 22%, transparent);
 }
 .orbit-splash {
   position: absolute;
@@ -2412,9 +2430,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: clamp(22px, 5vh, 46px) clamp(16px, 5vw, 40px) clamp(18px, 4vh, 34px);
+  justify-content: center;
+  gap: clamp(30px, 7vh, 64px);
+  padding: clamp(24px, 6vh, 56px) clamp(20px, 6vw, 48px);
   background: var(--navy-gradient);
   color: var(--on-navy);
   overflow: hidden;
@@ -2425,69 +2443,31 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 44%, color-mix(in oklch, var(--secondary) 60%, transparent), transparent 62%);
-}
-.orbit-splash-yantra {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.08;
-  stroke: var(--primary);
-  fill: none;
-}
-.orbit-splash-stars {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.orbit-splash-stars circle {
-  fill: var(--gold-highlight);
-}
-.orbit-splash-twinkle {
-  animation: orbit-twinkle 3.4s ease-in-out infinite;
-}
-.orbit-splash-pill {
-  position: relative;
-  z-index: 2;
-  padding: 6px 16px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in oklch, var(--primary) 32%, transparent);
-  background: color-mix(in oklch, var(--navy-lit) 80%, transparent);
-  color: var(--gold-soft);
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  background: radial-gradient(circle at 50% 42%, color-mix(in oklch, var(--secondary) 55%, transparent), transparent 60%);
 }
 .orbit-splash-stage {
   position: relative;
   z-index: 1;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .orbit-splash-orrery {
-  width: min(430px, 84vw, 62vh);
+  width: min(340px, 74vw, 44vh);
   height: auto;
   overflow: visible;
 }
 .orbit-splash-om {
   fill: oklch(from #472e00 l c h);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   font-family: var(--font-serif);
 }
 .orbit-splash-label {
   fill: var(--gold-soft);
   font-size: 8px;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
 }
 .orbit-splash-foot {
   position: relative;
@@ -2495,15 +2475,15 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
 }
 .orbit-splash-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(24px, 6vw, 34px);
-  font-weight: 700;
-  letter-spacing: 0.34em;
+  font-size: clamp(22px, 5.4vw, 30px);
+  font-weight: 600;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   line-height: 1.2;
   background: linear-gradient(100deg, var(--gold-soft), var(--gold-highlight) 45%, var(--primary));
@@ -2513,18 +2493,18 @@ body {
 }
 .orbit-splash-tagline {
   margin: 0;
-  color: color-mix(in oklch, var(--primary) 82%, transparent);
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  color: color-mix(in oklch, var(--gold-soft) 70%, transparent);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 .orbit-splash-bar {
   position: relative;
-  width: min(220px, 62vw);
-  height: 2px;
-  margin-top: 10px;
+  width: min(200px, 56vw);
+  height: 2.5px;
+  margin-top: 12px;
   border-radius: 999px;
-  background: color-mix(in oklch, var(--secondary) 80%, transparent);
+  background: color-mix(in oklch, var(--secondary) 85%, transparent);
   overflow: hidden;
 }
 .orbit-splash-bar > span {
@@ -2532,85 +2512,43 @@ body {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--primary), var(--gold-highlight), var(--primary));
-  transition: width 200ms linear;
-}
-.orbit-splash-bar > i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--on-navy) 45%, transparent), transparent);
-  animation: orbit-shimmer 2s linear infinite;
+  transition: width 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 .orbit-splash-step {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   min-height: 18px;
-  color: color-mix(in oklch, var(--gold-soft) 88%, transparent);
+  color: color-mix(in oklch, var(--gold-soft) 82%, transparent);
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  animation: orbit-step-in 700ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
-.orbit-splash-dots {
-  display: flex;
-  gap: 8px;
-}
-.orbit-splash-dots span {
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--primary);
-  opacity: 0.3;
-  transition: opacity 320ms ease, transform 320ms ease;
-}
-.orbit-splash-dots .orbit-splash-dot-on {
-  opacity: 1;
-  transform: scale(1.4);
-  box-shadow: var(--breath-high);
-}
-.orbit-splash-note {
-  margin: 4px 0 0;
-  color: color-mix(in oklch, var(--gold-ink) 85%, transparent);
-  font-family: var(--font-serif);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-@keyframes orbit-shimmer {
+@keyframes orbit-step-in {
   from {
-    transform: translateX(-110%);
+    opacity: 0;
+    transform: translateY(6px);
   }
   to {
-    transform: translateX(260%);
-  }
-}
-@keyframes orbit-twinkle {
-  0%,
-  100% {
-    opacity: 0.18;
-  }
-  50% {
-    opacity: 0.85;
+    opacity: 1;
+    transform: none;
   }
 }
 @media (max-width: 600px) {
   .orbit-splash-orrery {
-    width: min(340px, 82vw, 52vh);
+    width: min(290px, 76vw, 42vh);
   }
   .orbit-splash-title {
-    letter-spacing: 0.24em;
-  }
-  .orbit-splash-note {
-    display: none;
+    letter-spacing: 0.2em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-splash-wrap {
-    transition: none;
-  }
-  .orbit-splash-bar > i,
-  .orbit-splash-twinkle {
     animation: none;
+    transition: none;
   }
   .orbit-splash-bar > span,
-  .orbit-splash-dots span {
+  .orbit-splash-step {
     transition: none;
+    animation: none;
   }
 }
 
@@ -2713,4 +2651,119 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-shortcut { transition: none; }
+}
+
+/* ---------- Apple-inspired motion & material polish ---------- */
+:root {
+  --apple-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --apple-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Each screen eases in like a native app: content rises, sections stagger. */
+.page-content {
+  animation: page-enter 620ms var(--apple-ease) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-content > * {
+    animation: page-enter 680ms var(--apple-ease) both;
+  }
+  .page-content > *:nth-child(1) { animation-delay: 30ms; }
+  .page-content > *:nth-child(2) { animation-delay: 70ms; }
+  .page-content > *:nth-child(3) { animation-delay: 110ms; }
+  .page-content > *:nth-child(4) { animation-delay: 150ms; }
+  .page-content > *:nth-child(5) { animation-delay: 190ms; }
+  .page-content > *:nth-child(6) { animation-delay: 230ms; }
+  .page-content > *:nth-child(7) { animation-delay: 270ms; }
+  .page-content > *:nth-child(8) { animation-delay: 300ms; }
+  .page-content > *:nth-child(n + 9) { animation-delay: 330ms; }
+}
+
+/* Frosted-glass chrome, like iOS bars. */
+.market-header {
+  background: color-mix(in oklch, var(--navy) 86%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+.bottom-nav {
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+
+/* Springy, pressable controls: everything responds to touch like glass. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .inline-flex {
+    transition:
+      transform 360ms var(--apple-spring),
+      box-shadow 360ms var(--apple-ease),
+      border-color 360ms var(--apple-ease),
+      background-color 360ms var(--apple-ease),
+      color 360ms var(--apple-ease),
+      opacity 360ms var(--apple-ease);
+  }
+}
+.inline-flex:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .inline-flex:active {
+    transform: none;
+  }
+}
+
+/* Cards and links breathe gently on hover instead of snapping. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .orbit-shortcut,
+  .blog-card,
+  .fest-list article,
+  .category-rail .inline-flex,
+  .orbit-signs > .navigation-button {
+    transition:
+      transform 420ms var(--apple-ease),
+      box-shadow 420ms var(--apple-ease),
+      border-color 420ms var(--apple-ease),
+      background-color 420ms var(--apple-ease);
+  }
+  .orbit-shortcut:hover,
+  .blog-card:hover,
+  .fest-list article:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* The floating mobile dock glides away and back with a soft spring. */
+@media (prefers-reduced-motion: no-preference) {
+  .bottom-nav {
+    transition:
+      transform 520ms var(--apple-spring),
+      opacity 380ms var(--apple-ease);
+  }
+}
+
+/* Dialogs and sheets settle in softly. */
+[data-slot="dialog-overlay"],
+[data-radix-dialog-overlay] {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
