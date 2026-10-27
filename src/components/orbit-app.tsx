@@ -110,7 +110,7 @@ const nav = [
 ] as const;
 const bottomNav = [
   { label: "Home", to: "/", icon: House },
-  { label: "Kundli", to: "/kundli", icon: Orbit },
+  { label: "Kundli", to: "/kundli", icon: OrbitIcon },
   { label: "Consult", to: "/consult", icon: MessagesSquare },
   { label: "Pooja", to: "/services", icon: Flower2 },
   { label: "Bookings", to: "/bookings", icon: CalendarDays },
