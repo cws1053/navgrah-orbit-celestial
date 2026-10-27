@@ -2819,3 +2819,20 @@ html {
 .blog-tips ol { display: grid; gap: 12px; padding-left: 20px; }
 .blog-tips li strong { color: var(--navy); }
 .blog-tips li p { margin: 2px 0 0; color: var(--ink-muted); font-size: 14px; line-height: 1.65; }
+
+/* Astrology shortcut: every free tool explained, two cards per row */
+.astro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.astro-card.navigation-button { position: relative; height: auto; min-height: 0; align-items: flex-start; justify-content: flex-start; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--paper-border); border-radius: var(--radius-lg); background: var(--paper-muted); color: var(--navy); white-space: normal; text-align: left; transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+.astro-card.navigation-button:hover { border-color: var(--primary); background: var(--paper-muted); box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+.astro-card-top { display: flex; align-items: center; gap: 12px; width: 100%; padding-right: 44px; }
+.astro-icon { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius-control); background: var(--navy-gradient); color: var(--gold-soft); }
+.astro-icon svg { width: 21px; height: 21px; }
+.astro-kind { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+.astro-card > strong { font-family: var(--font-serif); font-size: 23px; line-height: 1.15; color: var(--navy); }
+.astro-about { font-size: 13.5px; line-height: 1.75; color: var(--ink-muted); }
+.astro-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding-top: 12px; border-top: 1px solid var(--paper-border); }
+.astro-foot em { font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .09em; color: var(--gold-ink); }
+.astro-foot > span { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--gold-ink); }
+.astro-foot svg { width: 15px; height: 15px; }
+@media (max-width: 700px) { .astro-grid { gap: 10px; } .astro-card.navigation-button { padding: 16px; } .astro-card > strong { font-size: 19px; } .astro-about { font-size: 12.5px; } .astro-icon { flex: 0 0 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .astro-card.navigation-button { transition: none; } .astro-card.navigation-button:hover { transform: none; } }
