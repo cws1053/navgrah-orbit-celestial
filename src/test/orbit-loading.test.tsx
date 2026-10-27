@@ -9,20 +9,21 @@ const FIRST_VISIT_HOLD = 2600;
 const RETURN_HOLD = 300;
 const FADE = 700;
 
-function mountApp() {
+async function flush(ms = 0) {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+}
+
+async function mountApp() {
   const root = createRootRoute({ component: () => <OrbitGate><Outlet /></OrbitGate> });
   const home = createRoute({ getParentRoute: () => root, path: "/", component: () => <div>the app underneath</div> });
   const router = createRouter({
     routeTree: root.addChildren([home]),
     history: createMemoryHistory({ initialEntries: ["/"] }),
   });
-  return render(<RouterProvider router={router} />);
-}
-
-async function advance(ms: number) {
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(ms);
-  });
+  render(<RouterProvider router={router} />);
+  await flush();
 }
 
 describe("Loading screen", () => {
@@ -40,8 +41,8 @@ describe("Loading screen", () => {
     vi.restoreAllMocks();
   });
 
-  it("covers the app with the nine grahas on a device's first visit", () => {
-    mountApp();
+  it("covers the app with the nine grahas on a device's first visit", async () => {
+    await mountApp();
 
     expect(document.querySelector(".orbit-splash-wrap")).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Navgrah Orbit" })).toBeInTheDocument();
@@ -50,9 +51,9 @@ describe("Loading screen", () => {
   });
 
   it("finishes the first loading screen and remembers the device", async () => {
-    mountApp();
+    await mountApp();
 
-    await advance(FIRST_VISIT_HOLD + FADE + 50);
+    await flush(FIRST_VISIT_HOLD + FADE + 50);
 
     expect(document.querySelector(".orbit-splash-wrap")).toBeNull();
     expect(window.localStorage.getItem(BOOT_FLAG)).toBe("1");
@@ -61,12 +62,12 @@ describe("Loading screen", () => {
 
   it("shows a brief loading screen again on every later load", async () => {
     window.localStorage.setItem(BOOT_FLAG, "1");
-    mountApp();
+    await mountApp();
 
     expect(document.querySelector(".orbit-splash-wrap")).not.toBeNull();
     expect(document.querySelector(".orbit-splash-wrap")?.dataset.state).toBe("show");
 
-    await advance(RETURN_HOLD + FADE + 50);
+    await flush(RETURN_HOLD + FADE + 50);
 
     expect(document.querySelector(".orbit-splash-wrap")).toBeNull();
     expect(window.localStorage.getItem(BOOT_FLAG)).toBe("1");
