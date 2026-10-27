@@ -62,19 +62,22 @@ function mountAstrologyTools() {
     history: createMemoryHistory({ initialEntries: ["/"] }),
   });
   render(<RouterProvider router={router} />);
+  return router;
 }
 
 describe("Astrology shortcut tools", () => {
   afterEach(cleanup);
 
-  it("lists all 26 free horoscope and astrology tools", () => {
-    mountAstrologyTools();
+  it("lists all 26 free horoscope and astrology tools", async () => {
+    const router = await mountAstrologyTools();
+    await router.load();
     toolNames.forEach((name) => expect(screen.getByText(name)).toBeInTheDocument());
     expect(toolNames).toHaveLength(26);
   });
 
   it("opens the Rahu Kaal calculator with its approximate time", async () => {
-    mountAstrologyTools();
+    const router = await mountAstrologyTools();
+    await router.load();
     fireEvent.click(screen.getByText("Today's Rahu Kaal"));
     expect(await screen.findByText(/approximate, from a 6:00 AM sunrise/)).toBeInTheDocument();
     expect(screen.getByText("Ask Bhaishree personally")).toBeInTheDocument();
