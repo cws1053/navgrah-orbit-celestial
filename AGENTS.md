@@ -21,3 +21,4 @@
 - Keep free tools and the pandit daily desk in the browser-safe orbit-free module (no imports from other orbit modules); timings are approximate weekday tables, not live calculations.
 - Keep location-based sun/moon/muhurat math in the browser-safe orbit-sky module (suncalc + low-precision Moon formulas, device geolocation with a Delhi fallback); results are approximate and labelled so.
 - Keep the multilingual blog (en/hi/gu) as static data in orbit-blog with per-article head() metadata; no automated web-sourced publishing without a backend.
+- Keep the startup loading screen in the browser-safe orbit-loading module and mount it through OrbitGate in the root route so it ships in the first HTML; the browser's own storage answer then decides how long it stays, so no flash of hidden content or hydration mismatch.

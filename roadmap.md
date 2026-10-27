@@ -19,3 +19,7 @@
 - [x] Verify new screens, browsing, demo booking handoffs and mobile layouts.
 - [x] Add today's zodiac predictions and Sanskrit mantras with expandable meanings on home.
 - [x] Verify sign switching, mantra meanings and page layout.- [x] Add free astrology tools, period horoscopes, festivals, pandit daily desk (muhurat, choghadiya, hora) and new bottom menu.
+- [x] Add the navagraha orbit loading screen for first visit, every later load and slow page loads.
+- [ ] Verify the loading screen on first visit, reload, mobile and reduced motion.
+- [x] Verify the loading screen on first visit, reload, mobile and reduced motion.
+- [x] Re-order home: header (sunrise/sunset or local time button, then notification), search bar below header, four shortcut buttons (All Services, Astrology, Pandit's Daily Desk, Festivals & Events), then today's muhurat strip, then free horoscope section.

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -42,7 +42,7 @@ import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
-import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
+import { HeaderSky, TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
@@ -172,29 +172,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
       <div className="workspace">
         <header className={`market-header${browsing && bottomNavHidden ? " market-header-compact" : ""}`}>
           <Logo />
-          {browsing ? (
-            <div className="market-search">
-              <Search />
-              <input
-                aria-label="Search services, poojas"
-                placeholder="Search for poojas, consultations..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Clear search"
-                  onClick={() => setSearch("")}
-                >
-                  <X />
-                </Button>
-              )}
-            </div>
-          ) : (
-            <span className="header-page-title">{title}</span>
-          )}
+          {!browsing && <span className="header-page-title">{title}</span>}
           <nav className="header-navigation" aria-label="Main navigation">
             {nav.slice(0, 4).map((n) => (
               <Button key={n.label} variant="navigation" asChild>
@@ -208,6 +186,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             ))}
           </nav>
           <div className="header-actions">
+            <HeaderSky />
             <Button
               variant="ghost"
               size="icon"
@@ -232,6 +211,29 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             </Button>
           </div>
         </header>
+        {browsing && (
+          <div className="market-search-row">
+            <div className="market-search">
+              <Search />
+              <input
+                aria-label="Search services, poojas"
+                placeholder="Search for poojas, consultations..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Clear search"
+                  onClick={() => setSearch("")}
+                >
+                  <X />
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
         {browsing && (
           <nav className="category-rail" aria-label="Service categories">
             {categories.map(({ value, label, icon: CategoryIcon }) => (
@@ -470,10 +472,48 @@ function PanchangDialog({
     </Dialog>
   );
 }
+function ExpertBanner() {
+  const { selectService } = useContext(AppContext);
+  return (
+    <section className="market-expert-banner">
+        <img
+          className="market-banner-cosmos"
+          src={celestial}
+          alt="Golden zodiac wheel"
+          width={1536}
+          height={768}
+        />
+        <div className="market-banner-copy">
+          <span className="eyebrow">YOUR SPIRITUAL GUIDE</span>
+          <h1>
+            Private Consultation
+            <br />
+            with <em>Bhaishree</em>
+          </h1>
+          <p>
+            Shastri Shri Manojbhai Shukal
+            <br />
+            Astrologer, Palmist & Vedic Vastu Consultant
+          </p>
+          <Button variant="gold" asChild>
+            <Link to="/consult" onClick={() => selectService("Consultation with Bhaishree")}>
+              Book Appointment <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        <div className="market-banner-portrait">
+          <img src={expert.url} alt="Shastri Shri Manojbhai Shukal (Bhaishree)" />
+          <span>Bhaishree</span>
+        </div>
+    </section>
+  );
+}
+
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
+  const navigate = useNavigate();
   const [panchang, setPanchang] = useState(false);
-  const sky = useLocalSky();
+  const local = useLocalSky();
   const [budget, setBudget] = useState(false);
   const [short, setShort] = useState(false);
   const [sort, setSort] = useState("featured");
@@ -517,45 +557,72 @@ function Marketplace({ full = false }: { full?: boolean }) {
         </Button>
       </div>
       )}
-      {home && <>
-        <nav className="quick-menu" aria-label="Quick tools">{quickTools.map(({ label, to, icon: Icon }) => <Button key={label} variant="navigation" asChild><Link to={to}><span className="category-icon"><Icon aria-hidden="true" /></span><span>{label}</span></Link></Button>)}</nav>
-        <TodaySkyStrip />
-        <FreeTools onSelect={selectService} />
-        <Discovery onSelect={selectService} part="explore" />
-        <PanditGlimpse />
-      </>}
-      <section className="market-expert-banner">
-        <img
-          className="market-banner-cosmos"
-          src={celestial}
-          alt="Golden zodiac wheel"
-          width={1536}
-          height={768}
-        />
-        <div className="market-banner-copy">
-          <span className="eyebrow">YOUR SPIRITUAL GUIDE</span>
-          <h1>
-            Private Consultation
-            <br />
-            with <em>Bhaishree</em>
-          </h1>
-          <p>
-            Shastri Shri Manojbhai Shukal
-            <br />
-            Astrologer, Palmist & Vedic Vastu Consultant
-          </p>
-          <Button variant="gold" asChild>
-            <Link to="/consult" onClick={() => selectService("Consultation with Bhaishree")}>
-              Book Appointment <ArrowRight />
+      {home && (
+        <nav className="orbit-shortcuts" aria-label="Home shortcuts">
+          <Button variant="celestial" className="orbit-shortcut" asChild>
+            <Link to="/services">
+              <Grid2X2 aria-hidden="true" />
+              <span>
+                <b>All Services</b>
+                <small>Poojas, consultations, gems</small>
+              </span>
+            </Link>
+          </Button>
+          <Button
+            variant="celestial"
+            className="orbit-shortcut"
+            onClick={() => {
+              setCategory("Astrology");
+              setSearch("");
+              navigate({ to: "/services" });
+            }}
+          >
+            <Sparkles aria-hidden="true" />
+            <span>
+              <b>Astrology</b>
+              <small>Kundli, horoscope, doshas</small>
+            </span>
+          </Button>
+          <Button variant="celestial" className="orbit-shortcut" asChild>
+            <Link to="/muhurat">
+              <Sun aria-hidden="true" />
+              <span>
+                <b>Pandit's Daily Desk</b>
+                <small>Muhurat, kaal, panchang</small>
+              </span>
+            </Link>
+          </Button>
+          <Button variant="celestial" className="orbit-shortcut" asChild>
+            <Link to="/muhurat">
+              <CalendarDays aria-hidden="true" />
+              <span>
+                <b>Festivals &amp; Events</b>
+                <small>Dates, reminders, sharing</small>
+              </span>
+            </Link>
+          </Button>
+        </nav>
+      )}
+      {home && (
+        <div className="panchang-strip" aria-label="Today's muhurat at a glance">
+          <span className="panchang-date">
+            <Sun /> {local.sky ? local.sky.tithi : "Today"}
+          </span>
+          <span>
+            Nakshatra: <strong>{local.sky?.nakshatra ?? "—"}</strong>
+          </span>
+          <span className="strip-nakshatra">
+            Moon in <strong>{local.sky?.rashi.split(" ")[0] ?? "—"}</strong>
+          </span>
+          <Button variant="celestial" asChild>
+            <Link to="/muhurat">
+              Abhijit Muhurat: {local.sky?.abhijit ?? "—"} <ArrowRight />
             </Link>
           </Button>
         </div>
-        <div className="market-banner-portrait">
-          <img src={expert.url} alt="Shastri Shri Manojbhai Shukal (Bhaishree)" />
-          <span>Bhaishree</span>
-        </div>
-      </section>
-      {home && <Discovery onSelect={selectService} part="rest" />}
+      )}
+      {home && <FreeTools onSelect={selectService} />}
+      {full && <ExpertBanner />}
       {full && <ExploreLinks />}
       {full && (
         <div className="primary-services">
@@ -684,7 +751,30 @@ function Marketplace({ full = false }: { full?: boolean }) {
           </Button>
         </div>
       )}
-      {home && <><FestivalStrip moonrise={(d) => moonriseOn(d, sky.coords)} /><BlogTeaser /></>}
+      {home && (
+        <>
+          <nav className="quick-menu" aria-label="Quick tools">
+            {quickTools.map(({ label, to, icon: Icon }) => (
+              <Button key={label} variant="navigation" asChild>
+                <Link to={to}>
+                  <span className="category-icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span>{label}</span>
+                </Link>
+              </Button>
+            ))}
+          </nav>
+          <TodaySkyStrip />
+          <ExpertBanner />
+          <Discovery onSelect={selectService} part="explore" />
+          <Discovery onSelect={selectService} part="rest" />
+          <PanditGlimpse />
+          <VastuTeaser />
+          <FestivalStrip moonrise={(d) => moonriseOn(d, local.coords)} />
+          <BlogTeaser />
+        </>
+      )}
       <p className="demo-note">
         Illustrative services and rates · Requests are demos, not confirmed appointments · No
         payment required
@@ -737,6 +827,46 @@ function Marketplace({ full = false }: { full?: boolean }) {
         </DialogContent>
       </Dialog>
     </Shell>
+  );
+}
+function VastuTeaser() {
+  const { selectService } = useContext(AppContext);
+  return (
+    <section className="orbit-section" aria-labelledby="vastu-teaser-title">
+      <div className="orbit-section-title">
+        <div>
+          <span className="eyebrow">VEDIC VASTU SHASTRA</span>
+          <h2 id="vastu-teaser-title">Harmony in your home, plot &amp; workspace</h2>
+        </div>
+        <Button variant="celestial" size="sm" asChild>
+          <Link to="/vastu">
+            Open Vastu guide <ArrowRight />
+          </Link>
+        </Button>
+      </div>
+      <div className="orbit-info-grid">
+        {[
+          ["Home & entrance", "Main door, kitchen, prayer corner and the rooms you use every day."],
+          ["Office & workplace", "Seating, cabins, storage and the movement of people and money."],
+          ["Plot & construction", "Orientation, shape and layout to review before you build."],
+          ["Practical remedies", "Simple, non-demolition changes, discussed without fear or pressure."],
+        ].map(([title, text]) => (
+          <article key={title}>
+            <Compass />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <p className="orbit-caption">
+        Vastu is a traditional spatial practice · Safety, building rules and structural advice come first.
+      </p>
+      <Button variant="gold" asChild>
+        <Link to="/vastu" onClick={() => selectService("Vedic Vastu Consultation")}>
+          Plan your space with Bhaishree <ArrowRight />
+        </Link>
+      </Button>
+    </section>
   );
 }
 const quickTools = [
