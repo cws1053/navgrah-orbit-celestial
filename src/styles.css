@@ -2368,3 +2368,248 @@ body {
   .sky-glimpse .free-kaal { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .market-search, .sky-strip { transition: none; animation: none; } }
+
+/* ---------- Loading screen: the nine navagrahas orbiting Surya ---------- */
+:root {
+  --graha-chandra: oklch(from #f4ecd8 l c h);
+  --graha-chandra-glow: color-mix(in oklch, #f4ecd8 65%, transparent);
+  --graha-budha: oklch(from #e5c158 l c h);
+  --graha-budha-glow: color-mix(in oklch, #e5c158 60%, transparent);
+  --graha-shukra: oklch(from #fff2b2 l c h);
+  --graha-shukra-glow: color-mix(in oklch, #fff2b2 80%, transparent);
+  --graha-mangala: oklch(from #e59866 l c h);
+  --graha-mangala-glow: color-mix(in oklch, #e59866 70%, transparent);
+  --graha-brihaspati: oklch(from #f9d342 l c h);
+  --graha-brihaspati-glow: color-mix(in oklch, #f9d342 75%, transparent);
+  --graha-shani: oklch(from #d4af37 l c h);
+  --graha-shani-glow: color-mix(in oklch, #d4af37 60%, transparent);
+  --graha-rahu: oklch(from #bfa15f l c h);
+  --graha-rahu-core: oklch(from #242e3b l c h);
+  --graha-rahu-glow: color-mix(in oklch, #78642d 70%, transparent);
+  --graha-ketu: oklch(from #d6b480 l c h);
+  --graha-ketu-glow: color-mix(in oklch, #d6b480 65%, transparent);
+  --graha-prithvi: oklch(from #e8d28a l c h);
+  --graha-prithvi-glow: color-mix(in oklch, #e8d28a 70%, transparent);
+  --splash-shadow: 0 30px 90px color-mix(in oklch, var(--navy-night) 60%, transparent);
+}
+.orbit-splash-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  opacity: 1;
+  transition: opacity 680ms ease;
+}
+.orbit-splash-wrap[data-state="exit"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.orbit-splash-overlay {
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary) 25%, transparent);
+}
+.orbit-splash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(22px, 5vh, 46px) clamp(16px, 5vw, 40px) clamp(18px, 4vh, 34px);
+  background: var(--navy-gradient);
+  color: var(--on-navy);
+  overflow: hidden;
+  text-align: center;
+  box-shadow: var(--splash-shadow);
+}
+.orbit-splash-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 44%, color-mix(in oklch, var(--secondary) 60%, transparent), transparent 62%);
+}
+.orbit-splash-yantra {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.08;
+  stroke: var(--primary);
+  fill: none;
+}
+.orbit-splash-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.orbit-splash-stars circle {
+  fill: var(--gold-highlight);
+}
+.orbit-splash-twinkle {
+  animation: orbit-twinkle 3.4s ease-in-out infinite;
+}
+.orbit-splash-pill {
+  position: relative;
+  z-index: 2;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--primary) 32%, transparent);
+  background: color-mix(in oklch, var(--navy-lit) 80%, transparent);
+  color: var(--gold-soft);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.orbit-splash-stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbit-splash-orrery {
+  width: min(430px, 84vw, 62vh);
+  height: auto;
+  overflow: visible;
+}
+.orbit-splash-om {
+  fill: oklch(from #472e00 l c h);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-serif);
+}
+.orbit-splash-label {
+  fill: var(--gold-soft);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+.orbit-splash-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.orbit-splash-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 6vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  background: linear-gradient(100deg, var(--gold-soft), var(--gold-highlight) 45%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.orbit-splash-tagline {
+  margin: 0;
+  color: color-mix(in oklch, var(--primary) 82%, transparent);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.orbit-splash-bar {
+  position: relative;
+  width: min(220px, 62vw);
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--secondary) 80%, transparent);
+  overflow: hidden;
+}
+.orbit-splash-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--gold-highlight), var(--primary));
+  transition: width 200ms linear;
+}
+.orbit-splash-bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--on-navy) 45%, transparent), transparent);
+  animation: orbit-shimmer 2s linear infinite;
+}
+.orbit-splash-step {
+  margin: 6px 0 0;
+  min-height: 18px;
+  color: color-mix(in oklch, var(--gold-soft) 88%, transparent);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.orbit-splash-dots {
+  display: flex;
+  gap: 8px;
+}
+.orbit-splash-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--primary);
+  opacity: 0.3;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+.orbit-splash-dots .orbit-splash-dot-on {
+  opacity: 1;
+  transform: scale(1.4);
+  box-shadow: var(--breath-high);
+}
+.orbit-splash-note {
+  margin: 4px 0 0;
+  color: color-mix(in oklch, var(--gold-ink) 85%, transparent);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+@keyframes orbit-shimmer {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+@keyframes orbit-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@media (max-width: 600px) {
+  .orbit-splash-orrery {
+    width: min(340px, 82vw, 52vh);
+  }
+  .orbit-splash-title {
+    letter-spacing: 0.24em;
+  }
+  .orbit-splash-note {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-splash-wrap {
+    transition: none;
+  }
+  .orbit-splash-bar > i,
+  .orbit-splash-twinkle {
+    animation: none;
+  }
+  .orbit-splash-bar > span,
+  .orbit-splash-dots span {
+    transition: none;
+  }
+}
