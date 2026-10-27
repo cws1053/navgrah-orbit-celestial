@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { useSpiritualDay } from "@/components/orbit-features";
 
 type Props = { onSelect: (service: string) => void };
 type Tool = { name: string; icon: ComponentType<{ className?: string }>; about: string; to?: string; calc?: "numerology" | "love" | "baby" | "rahu" };
@@ -70,6 +69,14 @@ const muhurats = [
   { name: "Naamkaran", icon: Gift, dates: "29 Oct · 5, 12, 23 Nov 2026" },
 ];
 
+function useSpiritualDay() {
+  const [day, setDay] = useState<{ index: number } | null>(null);
+  useEffect(() => {
+    const read = () => { const p = new Intl.DateTimeFormat("en", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()); const g = (t: string) => Number(p.find(x => x.type === t)?.value ?? 0); setDay({ index: Math.floor(Date.UTC(g("year"), g("month") - 1, g("day")) / 86400000) }); };
+    read(); const t = window.setInterval(read, 60000); return () => window.clearInterval(t);
+  }, []);
+  return day;
+}
 const fmt = (mins: number) => { const h = Math.floor(mins / 60) % 24, m = Math.round(mins % 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 
 function useIstMinutes() {

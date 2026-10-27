@@ -41,6 +41,7 @@ import havan from "@/assets/havan.jpg";
 import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
+import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
 export function pageHead(title: string, description: string) {
@@ -102,10 +103,17 @@ export function OrbitProvider({ children }: { children: ReactNode }) {
 }
 const nav = [
   { label: "Home", to: "/", icon: House },
-  { label: "Consult", to: "/consult", icon: MessagesSquare },
   { label: "Services", to: "/services", icon: Grid2X2 },
+  { label: "Consult", to: "/consult", icon: MessagesSquare },
   { label: "Bookings", to: "/bookings", icon: CalendarDays },
   { label: "Profile", to: "/profile", icon: UserRound },
+] as const;
+const bottomNav = [
+  { label: "Home", to: "/", icon: House },
+  { label: "Kundli", to: "/kundli", icon: Orbit },
+  { label: "Consult", to: "/consult", icon: MessagesSquare },
+  { label: "Pooja", to: "/services", icon: Flower2 },
+  { label: "Bookings", to: "/bookings", icon: CalendarDays },
 ] as const;
 function Logo() {
   return (
@@ -249,9 +257,9 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
           inert={bottomNavHidden}
           onFocusCapture={() => setBottomNavHidden(false)}
         >
-          {nav.map((n) => (
+          {bottomNav.map((n) => (
             <Button variant="navigation" asChild key={n.label}>
-              <Link to={n.to} className={path === n.to ? "nav-active" : ""}>
+              <Link to={n.to} className={`${path === n.to ? "nav-active" : ""}${n.label === "Consult" ? " bottom-nav-center" : ""}`}>
                 <n.icon />
                 <span>{n.label}</span>
               </Link>
@@ -534,7 +542,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <span>Bhaishree</span>
         </div>
       </section>
-      {!full && !search && category === "All" && <Discovery onSelect={selectService} />}
+      {!full && !search && category === "All" && <><BrahminDaily onSelect={selectService} /><FreeTools onSelect={selectService} /><Discovery onSelect={selectService} /><FestivalStrip /></>}
       {full && <ExploreLinks />}
       {full && (
         <div className="primary-services">
