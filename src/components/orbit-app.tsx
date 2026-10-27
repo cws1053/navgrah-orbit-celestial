@@ -42,6 +42,8 @@ import celestial from "@/assets/celestial.jpg";
 import pooja from "@/assets/pooja.jpg";
 import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip } from "@/components/orbit-free";
+import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
+import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
 export function pageHead(title: string, description: string) {
@@ -168,7 +170,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
   return (
     <div className="app-shell">
       <div className="workspace">
-        <header className="market-header">
+        <header className={`market-header${browsing && bottomNavHidden ? " market-header-compact" : ""}`}>
           <Logo />
           {browsing ? (
             <div className="market-search">
@@ -471,6 +473,7 @@ function PanchangDialog({
 function Marketplace({ full = false }: { full?: boolean }) {
   const { search, setSearch, category, setCategory, selectService } = useContext(AppContext);
   const [panchang, setPanchang] = useState(false);
+  const sky = useLocalSky();
   const [budget, setBudget] = useState(false);
   const [short, setShort] = useState(false);
   const [sort, setSort] = useState("featured");
@@ -488,6 +491,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
   );
   if (sort === "price") filtered.sort((a, b) => (a.cost || Infinity) - (b.cost || Infinity));
   if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+  const home = !full && !search && category === "All";
   const clear = () => {
     setSearch("");
     setCategory("All");
@@ -497,6 +501,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
   };
   return (
     <Shell title={full ? "Services & Pooja" : "Home"}>
+      {!home && (
       <div className="panchang-strip">
         <span className="panchang-date">
           <Sun /> Thursday, 8 Oct 2026
@@ -511,6 +516,14 @@ function Marketplace({ full = false }: { full?: boolean }) {
           Abhijit Muhurat: 11:58 AM – 12:45 PM <ChevronRight />
         </Button>
       </div>
+      )}
+      {home && <>
+        <nav className="quick-menu" aria-label="Quick tools">{quickTools.map(({ label, to, icon: Icon }) => <Button key={label} variant="navigation" asChild><Link to={to}><span className="category-icon"><Icon aria-hidden="true" /></span><span>{label}</span></Link></Button>)}</nav>
+        <TodaySkyStrip />
+        <FreeTools onSelect={selectService} />
+        <Discovery onSelect={selectService} part="explore" />
+        <PanditGlimpse />
+      </>}
       <section className="market-expert-banner">
         <img
           className="market-banner-cosmos"
@@ -542,7 +555,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           <span>Bhaishree</span>
         </div>
       </section>
-      {!full && !search && category === "All" && <><BrahminDaily onSelect={selectService} /><FreeTools onSelect={selectService} /><Discovery onSelect={selectService} /><FestivalStrip /></>}
+      {home && <Discovery onSelect={selectService} part="rest" />}
       {full && <ExploreLinks />}
       {full && (
         <div className="primary-services">
@@ -671,6 +684,7 @@ function Marketplace({ full = false }: { full?: boolean }) {
           </Button>
         </div>
       )}
+      {home && <><FestivalStrip moonrise={(d) => moonriseOn(d, sky.coords)} /><BlogTeaser /></>}
       <p className="demo-note">
         Illustrative services and rates · Requests are demos, not confirmed appointments · No
         payment required
@@ -724,6 +738,33 @@ function Marketplace({ full = false }: { full?: boolean }) {
       </Dialog>
     </Shell>
   );
+}
+const quickTools = [
+  { label: "Muhurat", to: "/muhurat", icon: Sun },
+  { label: "Kundli", to: "/kundli", icon: OrbitIcon },
+  { label: "Palm", to: "/palm-reading", icon: Hand },
+  { label: "Face", to: "/face-reading", icon: ScanFace },
+  { label: "Vastu", to: "/vastu", icon: Compass },
+  { label: "Pooja", to: "/services", icon: Flower2 },
+  { label: "Blog", to: "/blog", icon: CalendarDays },
+] as const;
+export function MuhuratPage() {
+  const { selectService } = useContext(AppContext);
+  const { sky } = useLocalSky();
+  return (
+    <Shell title="Pandit's daily desk">
+      <LocalSkyDetail />
+      <BrahminDaily onSelect={selectService} local={sky} />
+      <FestivalStrip />
+    </Shell>
+  );
+}
+export function BlogPage({ lang }: { lang: Lang }) {
+  return <Shell title="Blog"><BlogList lang={lang} /></Shell>;
+}
+export function BlogPostPage({ post, lang }: { post: Post; lang: Lang }) {
+  const { selectService } = useContext(AppContext);
+  return <Shell title="Blog"><BlogArticle post={post} lang={lang} onBook={() => selectService(post.tag === "Diwali" ? "Diwali Pooja" : "Personalized Astrology")} /></Shell>;
 }
 export function HomePage() {
   return <Marketplace />;
