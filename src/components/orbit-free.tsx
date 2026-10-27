@@ -105,7 +105,7 @@ function ToolBody({ tool }: { tool: Tool }) {
     return <div className="free-calc"><div className="free-calc-row"><label>Your sign<select value={a} onChange={e => setA(Number(e.target.value))}>{signs.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label><label>Partner's sign<select value={b} onChange={e => setB(Number(e.target.value))}>{signs.map((s, i) => <option key={s} value={i}>{s}</option>)}</select></label></div><div className="free-result"><strong>{score}% harmony</strong><p>{signs[a]} & {signs[b]} · For fun only. Real matching uses full Kundli Gun Milan.</p></div></div>;
   }
   if (tool.calc === "baby") {
-    return <div className="free-calc"><label>Baby's Nakshatra<select value={nak} onChange={e => setNak(Number(e.target.value))}>{nakshatraSyllables.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select></label><div className="free-result"><strong>{nakshatraSyllables[nak][1]}</strong><p>Traditional starting syllables for a name.</p></div></div>;
+    return <div className="free-calc"><label>Baby's Nakshatra<select value={nak} onChange={e => setNak(Number(e.target.value))}>{nakshatraSyllables.map(([n], i) => <option key={n} value={i}>{n}</option>)}</select></label><div className="free-result"><strong>{nakshatraSyllables[nak]?.[1]}</strong><p>Traditional starting syllables for a name.</p></div></div>;
   }
   if (tool.calc === "rahu") {
     const wd = day ? (day.index + 4) % 7 : 0;
@@ -151,23 +151,68 @@ export function PeriodHoroscope({ sign, signName }: { sign: number; signName: st
     {p !== "Daily" && <div className="free-result" aria-live="polite"><strong>{signName} · {p} horoscope</strong><p>{periodLines[p][sign % 3]} {periodLines[p][(sign + 1) % 3]}</p></div>}</>;
 }
 
-export function FestivalStrip() {
-  return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS</span><h2 id="festival-title">Vrat & festival calendar</h2></div></div>
-    <div className="free-festivals">{festivals.map(f => <article key={f.name}><Flower2 aria-hidden="true" /><strong>{f.name}</strong><small>{f.date}</small></article>)}</div>
-    <p className="orbit-caption">Dates follow the common North Indian calendar; regional observance can differ by a day.</p></section>;
+// Approximate key muhurat in IST for each festival (moonrise for Karva Chauth is recalculated locally when available).
+export const festivalEvents = [
+  { name: "Karva Chauth · Moonrise", iso: "2026-10-29T20:15:00+05:30", mins: 60, note: "Moon darshan and arghya, then break the fast.", moon: true },
+  { name: "Dhanteras Puja", iso: "2026-11-06T18:05:00+05:30", mins: 90, note: "Pradosh kaal puja of Dhanvantari, Kubera and Lakshmi." },
+  { name: "Narak Chaturdashi · Abhyang Snan", iso: "2026-11-07T05:10:00+05:30", mins: 75, note: "Pre-dawn oil bath and Yama deepam." },
+  { name: "Diwali · Lakshmi Puja", iso: "2026-11-08T17:55:00+05:30", mins: 120, note: "Pradosh kaal with Sthir Lagna for Lakshmi–Ganesh puja." },
+  { name: "Govardhan Puja", iso: "2026-11-09T06:35:00+05:30", mins: 120, note: "Morning Annakut and Govardhan parikrama." },
+  { name: "Bhai Dooj", iso: "2026-11-10T13:10:00+05:30", mins: 135, note: "Afternoon tilak muhurat for brothers." },
+  { name: "Chhath Puja · Sandhya Arghya", iso: "2026-11-15T17:25:00+05:30", mins: 30, note: "Evening arghya to the setting Sun." },
+  { name: "Dev Uthani Ekadashi", iso: "2026-11-20T06:40:00+05:30", mins: 120, note: "Tulsi vivah and Vishnu prabodhan." },
+  { name: "Kartik Purnima", iso: "2026-11-24T05:00:00+05:30", mins: 120, note: "Sacred bath and Dev Deepawali lamps." },
+];
+type FestivalEvent = (typeof festivalEvents)[number];
+const icsStamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+function eventStart(e: FestivalEvent, moonrise?: (d: Date) => Date | undefined) {
+  const base = new Date(e.iso);
+  if (e.moon && moonrise) { const r = moonrise(new Date(base.getTime() - 6 * 3600000)); if (r && Math.abs(r.getTime() - base.getTime()) < 6 * 3600000) return r; }
+  return base;
+}
+function downloadIcs(e: FestivalEvent, start: Date) {
+  const end = new Date(start.getTime() + e.mins * 60000);
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Navgrah Orbit//Muhurat//EN", "BEGIN:VEVENT", `UID:${icsStamp(start)}-${e.name.length}@navgrah-orbit`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`, `SUMMARY:${e.name}`, `DESCRIPTION:${e.note} Approximate muhurat — confirm with Bhaishree.`, "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${e.name} in 1 hour`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  const a = document.createElement("a"); a.href = url; a.download = `${e.name.split(" ·")[0]?.replace(/\s+/g, "-").toLowerCase()}.ics`; a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const googleLink = (e: FestivalEvent, start: Date) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.name)}&dates=${icsStamp(start)}/${icsStamp(new Date(start.getTime() + e.mins * 60000))}&details=${encodeURIComponent(e.note)}`;
+const when = (d: Date) => d.toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+export function FestivalStrip({ moonrise }: { moonrise?: (d: Date) => Date | undefined }) {
+  const [ready, setReady] = useState(false);
+  const [msg, setMsg] = useState("");
+  useEffect(() => setReady(true), []);
+  const share = async (e: FestivalEvent, start: Date) => {
+    const text = `${e.name} — ${when(start)}. ${e.note} (via Navgrah Orbit)`;
+    try { if (navigator.share) await navigator.share({ title: e.name, text }); else { await navigator.clipboard.writeText(text); setMsg("Muhurat details copied — paste to share."); } } catch { /* cancelled */ }
+  };
+  return <section className="orbit-section" aria-labelledby="festival-title"><div className="orbit-section-title"><div><span className="eyebrow">UPCOMING FESTIVALS & MUHURAT</span><h2 id="festival-title">Add to your calendar</h2></div><span className="orbit-caption"><CalendarDays aria-hidden="true" />Reminder 1 hour before</span></div>
+    <div className="fest-list">{festivalEvents.map(e => {
+      const start = ready ? eventStart(e, moonrise) : new Date(e.iso);
+      return <article key={e.name}><Flower2 aria-hidden="true" /><div><strong>{e.name}</strong><small>{ready ? when(start) : e.iso.slice(0, 10)}{e.moon && " · at your location"}</small><p>{e.note}</p></div>
+        <div className="fest-actions"><Button variant="gold" size="sm" onClick={() => downloadIcs(e, start)}>Add + remind</Button><Button variant="celestial" size="sm" asChild><a href={googleLink(e, start)} target="_blank" rel="noreferrer">Google</a></Button><Button variant="celestial" size="sm" onClick={() => share(e, start)}>Share</Button></div></article>;
+    })}</div>
+    {msg && <p className="orbit-caption" role="status">{msg}</p>}
+    <p className="orbit-caption">"Add + remind" works with iPhone, Android, Outlook and other calendars and sets an alert 1 hour before. Times are approximate (IST); regional observance can differ by a day.</p></section>;
 }
 
-export function BrahminDaily({ onSelect }: Props) {
+export type LocalTimes = { sunriseMin: number; sunsetMin: number; rahu: string; yamaganda: string; gulika: string; abhijit: string; brahma: string };
+export function BrahminDaily({ onSelect, local }: Props & { local?: LocalTimes | null }) {
   const day = useSpiritualDay();
-  const now = useIstMinutes();
-  const wd = day ? (day.index + 4) % 7 : 0;
-  const sunrise = 6 * 60 + 30, sunset = 17 * 60 + 50, slot = (sunset - sunrise) / 8, horaLen = (sunset - sunrise) / 12;
+  const ist = useIstMinutes();
+  const [deviceNow, setDeviceNow] = useState<number | null>(null);
+  useEffect(() => { const r = () => { const d = new Date(); setDeviceNow(d.getHours() * 60 + d.getMinutes()); }; r(); const t = window.setInterval(r, 60000); return () => window.clearInterval(t); }, []);
+  const now = local ? deviceNow : ist;
+  const wd = local ? new Date().getDay() : day ? (day.index + 4) % 7 : 0;
+  const sunrise = local?.sunriseMin ?? 6 * 60 + 30, sunset = local?.sunsetMin ?? 17 * 60 + 50, slot = (sunset - sunrise) / 8, horaLen = (sunset - sunrise) / 12;
   const chog = Array.from({ length: 8 }, (_, i) => ({ name: choghadiyaCycle[((choghadiyaStart[wd] ?? 0) + i) % 7] ?? "", from: sunrise + i * slot, to: sunrise + (i + 1) * slot }));
   const horas = Array.from({ length: 12 }, (_, i) => ({ lord: horaOrder[((horaStart[wd] ?? 0) + i) % 7] ?? "", from: sunrise + i * horaLen, to: sunrise + (i + 1) * horaLen }));
   const active = (f: number, t: number) => now !== null && now >= f && now < t;
   return <section className="orbit-section" aria-labelledby="pandit-title">
     <div className="orbit-section-title"><div><span className="eyebrow">PANDIT'S DAILY DESK</span><h2 id="pandit-title">Muhurat, Choghadiya & Hora</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{weekdays[wd]}</span></div>
-    <div className="free-kaal">{[{ l: "Rahu Kaal", v: rahu[wd] }, { l: "Yamaganda", v: yamaganda[wd] }, { l: "Gulika Kaal", v: gulika[wd] }, { l: "Abhijit Muhurat", v: "11:47 AM – 12:33 PM" }, { l: "Brahma Muhurat", v: "4:54 – 5:42 AM" }].map(k => <article key={k.l} className={k.l.includes("Muhurat") ? "free-good" : ""}><ShieldAlert aria-hidden="true" /><small>{k.l}</small><strong>{k.v}</strong></article>)}</div>
+    <div className="free-kaal">{[{ l: "Rahu Kaal", v: local?.rahu ?? rahu[wd] }, { l: "Yamaganda", v: local?.yamaganda ?? yamaganda[wd] }, { l: "Gulika Kaal", v: local?.gulika ?? gulika[wd] }, { l: "Abhijit Muhurat", v: local?.abhijit ?? "11:47 AM – 12:33 PM" }, { l: "Brahma Muhurat", v: local?.brahma ?? "4:54 – 5:42 AM" }].map(k => <article key={k.l} className={k.l.includes("Muhurat") ? "free-good" : ""}><ShieldAlert aria-hidden="true" /><small>{k.l}</small><strong>{k.v}</strong></article>)}</div>
     <h3 className="free-sub">Day Choghadiya</h3>
     <div className="free-chog">{chog.map((c, i) => <div key={i} className={`${goodChoghadiya.includes(c.name) ? "free-good" : "free-avoid"}${active(c.from, c.to) ? " free-now" : ""}`}><strong>{c.name}</strong><small>{fmt(c.from)} – {fmt(c.to)}</small>{active(c.from, c.to) && <em>NOW</em>}</div>)}</div>
     <h3 className="free-sub">Planetary Hora</h3>
@@ -175,6 +220,6 @@ export function BrahminDaily({ onSelect }: Props) {
     <h3 className="free-sub">Shubh Muhurat · Nov – Dec 2026</h3>
     <div className="free-muhurat">{muhurats.map(({ name, icon: Icon, dates }) => <article key={name}><Icon aria-hidden="true" /><div><strong>{name}</strong><small>{dates}</small></div><Button variant="celestial" size="sm" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Confirm</Link></Button></article>)}</div>
     <div className="free-result"><strong>Today's vrat & puja</strong><p>{vratByDay[wd]}</p></div>
-    <p className="orbit-caption">Approximate times for an Indian sunrise of 6:30 AM. Confirm exact local muhurat with Bhaishree before any sanskar.</p>
+    <p className="orbit-caption">{local ? "Calculated from sunrise and sunset at your location." : "Approximate times for an Indian sunrise of 6:30 AM."} Confirm exact local muhurat with Bhaishree before any sanskar.</p>
   </section>;
 }

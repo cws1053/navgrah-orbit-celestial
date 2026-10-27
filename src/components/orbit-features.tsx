@@ -69,24 +69,24 @@ export function DailyMantras() {
     })}</div>
   </section>;
 }
-export function Discovery({ onSelect }: BookingProps) {
+export function Discovery({ onSelect, part = "all" }: BookingProps & { part?: "all" | "explore" | "rest" }) {
   const [sign, setSign] = useState(0);
   const day = useSpiritualDay();
   return <>
-    <section className="orbit-section">
+    {part !== "rest" && <section className="orbit-section">
       <div className="orbit-section-title"><div><span className="eyebrow">EXPLORE YOUR ORBIT</span><h2>A little clarity, in every direction</h2></div></div>
       <div className="orbit-pathways">{pathways.map(({ title, sub, to, icon: Icon }) => <Button variant="navigation" asChild key={to}><Link to={to}><span className="orbit-path-icon"><Icon /></span><strong>{title}</strong><small>{sub}</small><ArrowRight /></Link></Button>)}</div>
-    </section>
-    <section className="orbit-section orbit-horoscope">
+    </section>}
+    {part !== "explore" && <><section className="orbit-section orbit-horoscope">
       <div className="orbit-section-title"><div><span className="eyebrow">YOUR DAILY HOROSCOPE</span><h2>Today's zodiac predictions</h2></div><span className="orbit-caption"><Sun aria-hidden="true" />{day ? `${day.label} · IST` : "Today · IST"}</span></div>
       <div className="orbit-signs" role="group" aria-label="Zodiac sign">{signs.map((s, i) => <Button key={s} variant="navigation" aria-label={s} aria-pressed={sign === i} onClick={() => setSign(i)} className={sign === i ? "orbit-selected" : ""}><span aria-hidden="true">{signGlyphs[i]}</span>{s}</Button>)}</div>
-      <PeriodHoroscope sign={sign} signName={signs[sign]} />
+      <PeriodHoroscope sign={sign} signName={signs[sign] ?? ""} />
       <div className="orbit-reflection" aria-live="polite"><span className="orbit-zodiac-glyph" aria-hidden="true">{signGlyphs[sign]}</span><div><h3>{signs[sign]} · Today</h3><p>{dailyOutlooks[((day?.index ?? 0) + sign) % dailyOutlooks.length]} {reflections[sign]}</p></div><Button variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}>Personal guidance <ArrowRight /></Link></Button></div>
       <div className="orbit-prediction-grid">{[{ label: "Love & relationships", icon: Heart }, { label: "Career & focus", icon: BriefcaseBusiness }, { label: "Wellbeing & balance", icon: Flower2 }].map(({label, icon: Icon}, i) => <article key={label}><Icon aria-hidden="true" /><h3>{label}</h3><p>{zodiacDetails[sign]?.[i]}</p></article>)}</div>
       <p className="orbit-caption orbit-daily-note">Sample daily horoscope · Rotating editorial guidance for entertainment, not live planetary calculations or a personalized forecast.</p>
     </section>
     <DailyMantras />
-    <section className="orbit-section"><div className="orbit-section-title"><div><span className="eyebrow">WHAT'S ON YOUR MIND?</span><h2>Guidance for life's turning points</h2></div></div><div className="orbit-concerns">{[{name:"Career & business",icon:BriefcaseBusiness},{name:"Love & marriage",icon:Heart},{name:"Family & home",icon:House},{name:"Education & growth",icon:GraduationCap}].map(({name,icon:Icon}) => <Button key={name} variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}><Icon />{name}<ArrowRight /></Link></Button>)}</div></section>
+    <section className="orbit-section"><div className="orbit-section-title"><div><span className="eyebrow">WHAT'S ON YOUR MIND?</span><h2>Guidance for life's turning points</h2></div></div><div className="orbit-concerns">{[{name:"Career & business",icon:BriefcaseBusiness},{name:"Love & marriage",icon:Heart},{name:"Family & home",icon:House},{name:"Education & growth",icon:GraduationCap}].map(({name,icon:Icon}) => <Button key={name} variant="celestial" asChild><Link to="/consult" onClick={() => onSelect("Personalized Astrology")}><Icon />{name}<ArrowRight /></Link></Button>)}</div></section></>}
   </>;
 }
 
