@@ -161,8 +161,8 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
   const categories = [
     { value: "All", label: "All services", icon: Grid2X2 },
     { value: "Astrology", label: "Astrology", icon: Sparkles },
-    { value: "Vastu", label: "Vastu Shastra", icon: Compass },
-    { value: "Pooja", label: "Pooja & Hawan", icon: Flower2 },
+    { value: "Desk", label: "Pandit's Daily Desk", icon: Sun, to: "/muhurat" },
+    { value: "Festivals", label: "Festivals", icon: CalendarDays, to: "/muhurat", hash: "festival-title" },
     { value: "Palmistry", label: "Palm Reading", icon: Hand },
     { value: "Panchang", label: "Daily Panchang", icon: Sun },
     { value: "Katha", label: "Bhagwad Katha", icon: MessagesSquare },
@@ -211,7 +211,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
           </div>
         </header>
         {browsing && (
-          <div className="market-search-row">
+          <div className={`market-search-row${bottomNavHidden ? " market-search-row-hidden" : ""}`}>
             <div className="market-search">
               <Search />
               <input
@@ -235,7 +235,14 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
         )}
         {browsing && (
           <nav className="category-rail" aria-label="Service categories">
-            {categories.map(({ value, label, icon: CategoryIcon }) => (
+            {categories.map(({ value, label, icon: CategoryIcon, to, hash }) => to ? (
+              <Button key={value} variant="navigation" asChild>
+                <Link to={to} hash={hash}>
+                  <span className="category-icon"><CategoryIcon aria-hidden="true" /></span>
+                  <span>{label}</span>
+                </Link>
+              </Button>
+            ) : (
               <Button
                 key={value}
                 variant="navigation"
@@ -555,52 +562,6 @@ function Marketplace({ full = false }: { full?: boolean }) {
           Abhijit Muhurat: 11:58 AM – 12:45 PM <ChevronRight />
         </Button>
       </div>
-      )}
-      {home && (
-        <nav className="orbit-shortcuts" aria-label="Home shortcuts">
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/services">
-              <Grid2X2 aria-hidden="true" />
-              <span>
-                <b>All Services</b>
-                <small>Poojas, consultations, gems</small>
-              </span>
-            </Link>
-          </Button>
-          <Button
-            variant="celestial"
-            className="orbit-shortcut"
-            onClick={() => {
-              setCategory("Astrology");
-              setSearch("");
-              navigate({ to: "/services" });
-            }}
-          >
-            <Sparkles aria-hidden="true" />
-            <span>
-              <b>Astrology</b>
-              <small>Kundli, horoscope, doshas</small>
-            </span>
-          </Button>
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/muhurat">
-              <Sun aria-hidden="true" />
-              <span>
-                <b>Pandit's Daily Desk</b>
-                <small>Muhurat, kaal, panchang</small>
-              </span>
-            </Link>
-          </Button>
-          <Button variant="celestial" className="orbit-shortcut" asChild>
-            <Link to="/muhurat">
-              <CalendarDays aria-hidden="true" />
-              <span>
-                <b>Festivals &amp; Events</b>
-                <small>Dates, reminders, sharing</small>
-              </span>
-            </Link>
-          </Button>
-        </nav>
       )}
       {home && (
         <div className="panchang-strip" aria-label="Today's muhurat at a glance">
