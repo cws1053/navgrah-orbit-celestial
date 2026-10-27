@@ -22,4 +22,4 @@
 - [x] Add the navagraha orbit loading screen for first visit, every later load and slow page loads.
 - [ ] Verify the loading screen on first visit, reload, mobile and reduced motion.
 - [x] Verify the loading screen on first visit, reload, mobile and reduced motion.
-- [ ] Re-order home: header (sunrise/sunset or local time button, then notification), search bar below header, four shortcut buttons (All Services, Astrology, Pandit's Daily Desk, Festivals & Events), then today's muhurat strip, then free horoscope section.
+- [x] Re-order home: header (sunrise/sunset or local time button, then notification), search bar below header, four shortcut buttons (All Services, Astrology, Pandit's Daily Desk, Festivals & Events), then today's muhurat strip, then free horoscope section.
