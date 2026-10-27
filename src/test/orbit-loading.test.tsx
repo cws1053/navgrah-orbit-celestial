@@ -64,8 +64,9 @@ describe("Loading screen", () => {
     window.localStorage.setItem(BOOT_FLAG, "1");
     await mountApp();
 
-    expect(document.querySelector(".orbit-splash-wrap")).not.toBeNull();
-    expect(document.querySelector(".orbit-splash-wrap")?.dataset.state).toBe("show");
+    const wrap = document.querySelector<HTMLElement>(".orbit-splash-wrap");
+    expect(wrap).not.toBeNull();
+    expect(wrap?.dataset.state).toBe("show");
 
     await flush(RETURN_HOLD + FADE + 50);
 
