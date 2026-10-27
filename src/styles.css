@@ -2825,7 +2825,7 @@ body {
   .muhurat-count { padding: 18px; border-radius: 22px; gap: 16px; margin-bottom: 20px; }
   .muhurat-count h2 { font-size: 22px; margin-bottom: 8px; }
   .muhurat-timer > strong { font-size: 24px; }
-  .muhurat-count-side { gap: 7px; }
+  .muhurat-count-side { gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-chips > .navigation-button { transition: none; }
