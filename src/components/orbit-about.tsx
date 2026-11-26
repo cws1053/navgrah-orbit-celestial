@@ -1,10 +1,28 @@
-import { Play, MessageCircle, Phone, Mail, Star, Globe2, Quote } from "lucide-react";
+import { useState } from "react";
+import { Play, X, Instagram, Youtube, Facebook, MessageCircle, Phone, Mail, Star, Globe2, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import temple from "@/assets/bhaishree_temple.jpeg.asset.json";
+import hero from "@/assets/bhaishree_hero.png.asset.json";
+import picture from "@/assets/bhaishree_picture.jpg.asset.json";
+import horoscope from "@/assets/bhaishree_horoscope.jpg.asset.json";
+
+const gallery = [
+  { src: hero.url, alt: "Bhaishree Manojbhai Shukal" },
+  { src: picture.url, alt: "Bhaishree portrait" },
+  { src: temple.url, alt: "Bhaishree at the temple" },
+  { src: horoscope.url, alt: "Bhaishree reading a horoscope" },
+];
+const socials = [
+  { label: "Instagram reels", href: "https://www.instagram.com/navgrah_.orbit/", icon: Instagram },
+  { label: "YouTube channel", href: "https://www.youtube.com/@Navgrah_orbit", icon: Youtube },
+  { label: "Facebook", href: "https://www.facebook.com/manoj.shukal/", icon: Facebook },
+];
 
 const WA = "https://wa.me/971588759551?text=Hello,%20I%20am%20looking%20for%20an%20astrological%20consultation.";
 
 export const aboutVideos = [
+  { id: "-GkQAv-T8mk", title: "Navgrah Orbit — featured video" },
+  { id: "KvWlbbuFbHE", title: "Navgrah Orbit — introduction" },
   { id: "Vus4O0OBTos", title: "Dainik Panchang · 26 November 2026" },
   { id: "e-JVyFavqA0", title: "कोई भी माला में मणके क्यों १०८ ही होते है?" },
   { id: "5ur4JQesqrc", title: "Dainik Panchang · 25 November 2026" },
@@ -37,6 +55,7 @@ const reviews = [
 const countries = ["Dubai", "Oman", "Qatar", "Jordan", "Kenya", "Uganda", "Georgia", "Belgium", "Tanzania", "Ethiopia", "Indonesia", "Singapore", "Malaysia", "Sri Lanka", "Zimbabwe", "New Zealand", "Australia"];
 
 export function AboutContent() {
+  const [playing, setPlaying] = useState<string | null>(null);
   return (
     <div className="about-page">
       <section className="about-hero">
@@ -56,7 +75,7 @@ export function AboutContent() {
       </section>
 
       <section className="orbit-section about-founder">
-        <img src={temple.url} alt="Bhaishree Manojbhai Shukal" loading="lazy" />
+        <img src={picture.url} alt="Bhaishree Manojbhai Shukal" loading="lazy" />
         <div>
           <h3>About Bhaishree (Founder)</h3>
           <p>Born in Saurashtra, Gujarat, into an Audichya Brahmin family of the Vedic tradition, Bhaishree received his first religious and astrological learning from his grandfather, Guru Shri Dayashankarji Shukal, a great astrologer of his time.</p>
@@ -81,12 +100,28 @@ export function AboutContent() {
         <h3 className="about-title">Words of wisdom — watch now</h3>
         <div className="about-videos">
           {aboutVideos.map((v) => (
-            <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className="about-video">
-              <span className="about-thumb"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" /><Play aria-hidden="true" /></span>
+            <div key={v.id} className="about-video">
+              {playing === v.id ? (
+                <span className="about-thumb"><iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1`} title={v.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /><button type="button" className="about-close" aria-label="Close video" onClick={() => setPlaying(null)}><X /></button></span>
+              ) : (
+                <button type="button" className="about-thumb" aria-label={`Play ${v.title}`} onClick={() => setPlaying(v.id)}><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" /><Play aria-hidden="true" /></button>
+              )}
               <span className="about-video-title">{v.title}</span>
-            </a>
+            </div>
           ))}
         </div>
+      </section>
+
+      <section className="orbit-section">
+        <h3 className="about-title">Reels & social</h3>
+        <div className="about-actions about-socials">
+          {socials.map((x) => <Button key={x.label} variant="celestial" asChild><a href={x.href} target="_blank" rel="noreferrer"><x.icon /> {x.label}</a></Button>)}
+        </div>
+      </section>
+
+      <section className="orbit-section">
+        <h3 className="about-title">Photo gallery</h3>
+        <div className="about-gallery">{gallery.map((g) => <img key={g.src} src={g.src} alt={g.alt} loading="lazy" />)}</div>
       </section>
 
       <section className="orbit-section">
