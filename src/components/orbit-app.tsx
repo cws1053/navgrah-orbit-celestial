@@ -45,6 +45,7 @@ import expert from "@/assets/bhaishree-portrait.png.asset.json";
 import { FreeTools, BrahminDaily, FestivalStrip, HinduCalendar, AstrologyTools } from "@/components/orbit-free";
 import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn } from "@/components/orbit-sky";
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
+import { AboutContent } from "@/components/orbit-about";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
 
 export function pageHead(title: string, description: string) {
@@ -158,6 +159,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
     { label: "Palm reading", to: "/palm-reading", icon: Hand },
     { label: "Face reading", to: "/face-reading", icon: ScanFace },
     { label: "Vastu Shastra", to: "/vastu", icon: Compass },
+    { label: "About Bhaishree", to: "/about", icon: Star },
   ] as const;
   const categories = [
     { value: "All", label: "All services", icon: Grid2X2 },
@@ -1320,4 +1322,8 @@ export function CalendarPage() {
 
 export function BooksPage() {
   return <Shell title="Books"><section className="orbit-section orbit-mind" style={{ textAlign: "center" }}><BookOpenText aria-hidden="true" /><h3>Coming soon</h3><p>Sacred books and spiritual reading will be available here shortly.</p></section></Shell>;
+}
+
+export function AboutPage() {
+  return <Shell title="About Bhaishree"><AboutContent /></Shell>;
 }
