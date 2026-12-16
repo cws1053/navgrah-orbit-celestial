@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { PwaInstall } from "@/components/pwa-install";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpenText,
@@ -189,6 +190,7 @@ function Shell({ children, title }: { children: ReactNode; title: string }) {
             ))}
           </nav>
           <div className="header-actions">
+            <PwaInstall />
             <Button
               variant="ghost"
               size="icon"
