@@ -88,6 +88,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Astrology, Vastu and sacred rituals with Bhaishree.",
       },
       { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#152943" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Navgrah Orbit" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -95,6 +99,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Karla:wght@400;500;600;700&display=swap",
       },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "icon", href: "/icons/icon-192.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/icons/icon-192.svg" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -123,6 +130,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+    const register = () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error) => {
+      console.error("Navgrah Orbit service worker registration failed:", error);
+    });
+    if (document.readyState === "complete") void register();
+    else window.addEventListener("load", register, { once: true });
+    return () => window.removeEventListener("load", register);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
