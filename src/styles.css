@@ -2883,3 +2883,20 @@ button.about-thumb { cursor: pointer; width: 100%; border: 1px solid var(--paper
 @media (min-width: 900px) { .about-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .about-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: var(--radius-lg); border: 1px solid var(--paper-border); }
 .about-socials a, .about-socials a svg { color: var(--gold) !important; }
+
+/* ---------- PWA install experience ---------- */
+.pwa-install-button { gap: 7px; min-height: 38px; padding-inline: 12px; white-space: nowrap; border-color: color-mix(in oklch, var(--primary) 55%, transparent); color: var(--gold-soft); }
+.pwa-install-button svg { color: var(--gold-highlight); }
+.pwa-installed { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-soft); font-size: 12px; white-space: nowrap; opacity: .82; }
+.pwa-help-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(3, 10, 20, .76); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.pwa-help-dialog { position: relative; width: min(100%, 430px); padding: 30px; border: 1px solid color-mix(in oklch, var(--primary) 42%, transparent); border-radius: 26px; background: var(--navy-gradient); color: var(--on-navy); box-shadow: 0 24px 80px rgba(0,0,0,.4); }
+.pwa-help-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid color-mix(in oklch, var(--gold-soft) 30%, transparent); border-radius: 50%; background: transparent; color: var(--gold-soft); cursor: pointer; }
+.pwa-help-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 16px; color: var(--gold-highlight); background: color-mix(in oklch, var(--primary) 16%, transparent); border: 1px solid color-mix(in oklch, var(--primary) 38%, transparent); }
+.pwa-help-dialog .eyebrow { color: var(--gold-highlight); font-size: 10px; letter-spacing: .16em; }
+.pwa-help-dialog h2 { margin: 8px 28px 18px 0; color: var(--gold-soft); font: 600 29px/1.12 var(--font-serif); }
+.pwa-help-dialog ol { display: grid; gap: 13px; padding-left: 22px; color: var(--on-navy); font-size: 14px; line-height: 1.6; }
+.pwa-help-dialog li::marker { color: var(--gold-highlight); font-weight: 700; }
+.pwa-help-dialog li svg { display: inline-block; vertical-align: -3px; color: var(--gold-highlight); }
+.pwa-help-note { margin: 18px 0 22px; padding: 12px 14px; border-radius: 14px; color: var(--gold-soft); background: color-mix(in oklch, var(--primary) 10%, transparent); font-size: 12px; line-height: 1.6; }
+@media (max-width: 600px) { .pwa-install-button { min-height: 35px; padding-inline: 9px; font-size: 11px; } .pwa-help-dialog { padding: 25px 22px; } }
+@media (prefers-reduced-motion: reduce) { .pwa-help-backdrop, .pwa-help-dialog { animation: none !important; transition: none !important; } }

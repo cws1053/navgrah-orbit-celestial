@@ -80,3 +80,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Installable web app (PWA)
+
+Navgrah Orbit includes a Progressive Web App install experience.
+
+- On supported Chromium browsers, use **Install App** in the app header to open the native installation prompt.
+- On iPhone and iPad, open the site in Safari, tap **Share**, choose **Add to Home Screen**, and confirm.
+- The web app manifest is at `public/manifest.webmanifest`; app icons are in `public/icons/`.
+- The service worker at `public/sw.js` caches the app shell and same-origin static assets to improve repeat visits and basic offline resilience.
+- Serve the application over HTTPS in production (localhost is also accepted for local development).
+
+This is a PWA/web-app installation, not an App Store or Google Play release. Native iOS/Android packaging can be planned after client approval, using the completed web app as the starting point.
