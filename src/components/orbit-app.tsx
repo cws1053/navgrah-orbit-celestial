@@ -47,6 +47,7 @@ import { TodaySkyStrip, PanditGlimpse, LocalSkyDetail, useLocalSky, moonriseOn }
 import { BlogTeaser, BlogList, BlogArticle, type Lang, type Post } from "@/components/orbit-blog";
 import { AboutContent } from "@/components/orbit-about";
 import { Discovery, ExploreLinks, ReadingExperience, KundliExperience, VastuExperience } from "@/components/orbit-features";
+import { BooksLibrary, BookReader, type Book } from "@/components/orbit-books";
 
 export function pageHead(title: string, description: string) {
   return {
@@ -1321,7 +1322,11 @@ export function CalendarPage() {
 }
 
 export function BooksPage() {
-  return <Shell title="Books"><section className="orbit-section orbit-mind" style={{ textAlign: "center" }}><BookOpenText aria-hidden="true" /><h3>Coming soon</h3><p>Sacred books and spiritual reading will be available here shortly.</p></section></Shell>;
+  return <Shell title="Books"><BooksLibrary /></Shell>;
+}
+
+export function BookReaderPage({ book }: { book: Book }) {
+  return <Shell title={book.title}><BookReader book={book} /></Shell>;
 }
 
 export function AboutPage() {

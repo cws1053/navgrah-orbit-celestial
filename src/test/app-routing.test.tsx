@@ -14,11 +14,21 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
-  it.each(["/muhurat", "/blog", "/services", "/consult", "/bookings", "/profile", "/welcome", "/palm-reading", "/face-reading", "/kundli", "/vastu"])(
+  it.each(["/muhurat", "/blog", "/services", "/consult", "/bookings", "/profile", "/welcome", "/palm-reading", "/face-reading", "/kundli", "/vastu", "/books"])(
     "keeps %s directly accessible",
     (path) => {
       const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
       expect(router.matchRoutes(path).at(-1)?.routeId?.replace(/(.)\/$/, "$1")).toBe(path);
+    },
+  );
+  it.each(["/books/lamp-of-the-nine-grahas", "/books/the-five-great-elements"])(
+    "opens %s in the in-app reader route",
+    (path) => {
+      const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+      const matches = router.matchRoutes(path);
+
+      expect(matches.at(-1)?.routeId).toBe("/books/$bookId");
     },
   );
 });
